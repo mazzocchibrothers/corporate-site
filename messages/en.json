@@ -1155,7 +1155,7 @@
       "date": "November 2026",
       "readTime": "5 min read",
       "title": "November at Skillvue: what’s new in Skillvue Assess, the ADR customer story and events from Zurich to Milan",
-      "subtitle": "How do you evaluate people skills at scale? It’s the question that ties this month’s news together: Skillvue Assess, the ADR customer story and conversations with HR leaders from Zurich to Milan.",
+      "subtitle": "How do you evaluate your people’s skills at scale? It’s the question that ties this month’s news together: Skillvue Assess, the ADR customer story and conversations with HR leaders from Zurich to Milan.",
       "intro": [
         "**People decisions, built on real skills.**",
         "In November, we’re starting there. Who to hire, who to promote, where to invest in reskilling: these decisions need reliable data on what people can actually do, not just impressions. We explore it through Skillvue Assess, ADR’s experience and what we heard from HR leaders in Zurich and Milan."
@@ -1165,7 +1165,7 @@
           "img": "assess",
           "heading": "Skillvue Assess",
           "body": [
-            "With Skillvue Assess you measure what people can actually do. This product module is continuously evolving: you can now create role-specific assessments for candidates and employees, calibrated to your organisation’s context, operating model and goals.",
+            "With Skillvue Assess you measure what people can actually do. Skillvue Assess keeps evolving: you can now create role-specific assessments for candidates and employees, calibrated to your organisation’s context, operating model and goals.",
             "People take them as a conversation or step by step, by text, audio or video, in more than 30 languages, with participation above 80%. Soft skills are scored from 1 to 5 and hard skills from 0 to 100%, with the evidence behind every score. You set the rules; people make the decisions."
           ],
           "cta": {
@@ -1232,14 +1232,14 @@
       "closing": {
         "heading": "Until next month",
         "body": [
-          "November closes with one key question to take into your next planning cycle: how are you evaluating people skills at scale in your organisation? New stories and new data are already on the way. See you in December."
+          "November closes with one key question to take into your next planning cycle: how are you evaluating your people’s skills at scale in your organisation? New stories and new data are already on the way. See you in December."
         ]
       },
       "finalKicker": "Discover Skillvue",
       "finalTitle": "Better talent decisions start with",
       "finalTitleHighlight": "clearer skills.",
-      "finalBody": "Book a demo and see how Skillvue verifies skills and AI readiness across your organisation.",
-      "finalButton": "Book a Demo",
+      "finalBody": "Book a demo and see how Skillvue, the Skills Operating System for your organisation, verifies skills and AI readiness across your teams.",
+      "finalButton": "Book a demo",
       "back": "Back to Blog",
       "imgSoon": "image coming",
       "imgLabels": {
@@ -1250,7 +1250,7 @@
       },
       "meta": {
         "title": "November at Skillvue: what’s new in Skillvue Assess, the ADR customer story and events from Zurich to Milan",
-        "description": "How do you evaluate people skills at scale? What’s new in Skillvue Assess, the Forum HR People & Culture, the Aeroporti di Roma customer story and events from Zurich to Milan."
+        "description": "How do you evaluate your people’s skills at scale? What’s new in Skillvue Assess, the Forum HR People & Culture, the Aeroporti di Roma customer story and events from Zurich to Milan."
       }
     },
     "newsletter-october-2026": {
