@@ -248,7 +248,7 @@ export default function EuropAssistance2StoryPage() {
                       <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-6" style={{ background: 'rgba(6,78,59,0.14)' }}>
                         <Icon className="h-[22px] w-[22px]" style={{ color: '#064e3b' }} />
                       </div>
-                      <h4 className="text-[32px] stat-value text-[#0b3b28] mb-3 leading-[1.3]">{m.value}</h4>
+                      <h4 className="text-[32px] tablet:text-[28px] stat-value text-[#0b3b28] mb-3 leading-[1.3]">{m.value}</h4>
                       <p className="type-body text-[#0b3b28]/60">{m.label}</p>
                     </div>
                   );

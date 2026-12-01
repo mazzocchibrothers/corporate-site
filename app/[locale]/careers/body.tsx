@@ -148,7 +148,7 @@ export default function CareersPage() {
               y={20}
               duration={0.7}
               delay={0.5}
-              className="grid grid-cols-2 lg:grid-cols-4 mt-14 lg:mt-16"
+              className="grid grid-cols-2 lg:grid-cols-4 tablet:grid-cols-2 mt-14 lg:mt-16"
             >
               {stats.map((s, i) => (
                 <div
