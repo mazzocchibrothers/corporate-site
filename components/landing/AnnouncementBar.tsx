@@ -25,7 +25,10 @@ import { announcementClickEvent } from '@/components/landing/announcement';
 // the longer Italian copy needs there. From sm up, text and link sit side by
 // side, the link wrapping under the text only when the line runs out.
 const LINE = 'mx-auto max-w-[1400px] px-4 py-2.5 text-center type-body-sm max-[359px]:type-caption sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-6 sm:gap-y-1 sm:px-6 lg:px-12';
-const LINK = 'inline-flex items-center gap-1 font-medium text-[#4B4DF7] underline decoration-[#4B4DF7]/40 underline-offset-4 transition-colors hover:text-[#3133E7] hover:decoration-[#3133E7]';
+// #3133E7, not the brand #4B4DF7: on the bar's #e1e2ff the brand blue is 4.46:1,
+// short of AA, and #3133E7 is 5.99:1. It is also the links' hover colour, so
+// here the hover is the underline going solid.
+const LINK = 'inline-flex items-center gap-1 font-medium text-[#3133E7] underline decoration-[#3133E7]/40 underline-offset-4 transition-colors hover:decoration-[#3133E7] focus-visible:decoration-[#3133E7]';
 
 /**
  * The banner's one line: its text and its link. The bar and the spacer both
