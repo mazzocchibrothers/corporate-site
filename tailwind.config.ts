@@ -1,4 +1,13 @@
 import type { Config } from 'tailwindcss';
+import plugin from 'tailwindcss/plugin';
+
+// The tablet range, defined once (DESIGN.md §3.1). Portrait: 768–1100px wide.
+// Landscape: up to 1366px, but only on a touch screen at least 600px tall —
+// width alone cannot tell an iPad Pro in landscape from a 1366px laptop, whose
+// layout must not change, and the height keeps landscape phones out.
+export const TABLET_MEDIA =
+  '(min-width: 768px) and (max-width: 1100px) and (orientation: portrait), ' +
+  '(min-width: 768px) and (max-width: 1366px) and (min-height: 600px) and (orientation: landscape) and (hover: none) and (pointer: coarse)';
 
 const config: Config = {
   darkMode: ['class'],
@@ -83,7 +92,15 @@ const config: Config = {
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [
+    require('tailwindcss-animate'),
+    // `tablet:`. Tailwind emits plugin variants before the screen variants, so
+    // on order alone `lg:px-12` would beat `tablet:px-8`. `:root &` adds one
+    // class of specificity, so a `tablet:` utility wins over `md:`/`lg:`/`xl:`
+    // whatever the order (a custom screen would also work, but it would switch
+    // off the `max-*` variants the site uses).
+    plugin(({ addVariant }) => addVariant('tablet', `@media ${TABLET_MEDIA} { :root & }`)),
+  ],
 };
 
 export default config;
