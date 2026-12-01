@@ -100,7 +100,7 @@ export default function InsightsPage() {
         </div>
         <div className="flex flex-col gap-4 p-6 flex-1">
           <div className="flex flex-col gap-2">
-            <h3 className="text-[18px] font-semibold text-[#121212] leading-snug">{t(`${e.copy}.title`)}</h3>
+            <h2 className="text-[18px] font-semibold text-[#121212] leading-snug">{t(`${e.copy}.title`)}</h2>
             <p className="type-body-sm text-[#121212]/60 line-clamp-3">{t(`${e.copy}.shortDesc`)}</p>
           </div>
           {renderTags(e)}
