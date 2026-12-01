@@ -181,7 +181,7 @@ function DayToDayCarousel({
   const cards = () => items.map((item) => <DayToDayCard key={item.id} item={item} t={t} lang={lang} />);
 
   return (
-    <TalentPioneersCarousel>
+    <TalentPioneersCarousel className="px-5 md:px-8 lg:px-12">
       <div className="flex items-stretch gap-5 shrink-0 pr-5">{cards()}</div>
       <div className="flex items-stretch gap-5 shrink-0 pr-5" aria-hidden inert>{cards()}</div>
     </TalentPioneersCarousel>
@@ -271,7 +271,9 @@ export default async function TalentPioneersPage() {
                 })}
               </h2>
             </Reveal>
-            <Reveal y={24} delay={0.1} className="pt-12">
+            {/* The strip runs out to the section's edge, into the gutter, and
+                its padding puts the first card back on the content edge. */}
+            <Reveal y={24} delay={0.1} className="pt-12 -mx-5 md:-mx-8 lg:-mx-12">
               <DayToDayCarousel items={DAY_TO_DAY_ITEMS} t={t} lang={lang} />
             </Reveal>
           </div>
