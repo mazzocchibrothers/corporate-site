@@ -241,7 +241,7 @@ export default function SubduedStoryPage() {
               <h2 className="max-w-[880px] text-[clamp(1.8rem,4vw,3rem)] font-semibold text-[#121212] leading-[1.4] tracking-[-0.02em] mb-4">{t('results.title')}</h2>
               {t.has('results.subtitle') && <p className="type-body text-[#121212]/[0.65] mb-12">{t('results.subtitle')}</p>}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 mb-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-5">
                 {t.raw('results.metrics').map((m, i) => {
                   const ResultIcon = [Clock, CheckCircle, TrendingDown, Globe][i];
                   return (
