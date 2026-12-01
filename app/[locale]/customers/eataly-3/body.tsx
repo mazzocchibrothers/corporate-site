@@ -236,10 +236,9 @@ export default function EatalyStoryPage() {
             </Section>
 
             {/* RESULTS */}
-            <Section>
+            <Section className="mb-24">
               <span className="type-eyebrow block mb-4" style={{ color: '#047857' }}>{t('results.badge')}</span>
-              <h2 className="max-w-[880px] text-[clamp(1.8rem,4vw,3rem)] font-semibold text-[#121212] leading-[1.4] tracking-[-0.02em] mb-4">{t('results.title')}</h2>
-              <p className="type-body text-[#121212]/[0.65] mb-12">{t('results.subtitle')}</p>
+              <h2 className="max-w-[880px] text-[clamp(1.8rem,4vw,3rem)] font-semibold text-[#121212] leading-[1.4] tracking-[-0.02em] mb-10">{t('results.title')}</h2>
 
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-5">
                 {RESULTS_METRICS.map((m) => (
@@ -247,8 +246,11 @@ export default function EatalyStoryPage() {
                     <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-6" style={{ background: 'rgba(6,78,59,0.14)' }}>
                       <m.icon className="h-[22px] w-[22px]" style={{ color: '#064e3b' }} />
                     </div>
-                    <h4 className="text-[32px] stat-value text-[#0b3b28] mb-3 leading-[1.3]">{t.rich(`results.metrics.${m.id}.value`, { br: () => <br /> })}</h4>
-                    <p className="type-body text-[#0b3b28]/60">{t.rich(`results.metrics.${m.id}.label`, { br: () => <br /> })}</p>
+                    <h4 className="text-[32px] stat-value text-[#0b3b28] mb-3 leading-[1.3]">{t(`results.metrics.${m.id}.value`)}</h4>
+                    <p className="type-body text-[#0b3b28]/60">{t.rich(`results.metrics.${m.id}.label`, {
+    b: (chunks) => <strong className="text-[#0b3b28] font-semibold">{chunks}</strong>,
+    br: () => <br />,
+  })}</p>
                   </div>
                 ))}
               </div>

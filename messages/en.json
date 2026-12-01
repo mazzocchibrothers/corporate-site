@@ -3106,7 +3106,7 @@
       }
     },
     "eataly-3": {
-      "breadcrumb": "Customers",
+      "breadcrumb": "Customer Stories",
       "subtitle": "With Skillvue's support, Eataly quickly and effectively selected young candidates for the Eataly NextGen programme, assessing over 300 candidates in under 2 weeks.",
       "heroMetrics": [
         {
@@ -3224,24 +3224,23 @@
       },
       "results": {
         "badge": "RESULTS",
-        "title": "What changed and why it matters.",
-        "subtitle": "Outcomes of the Skillvue × Eataly NextGen project.",
+        "title": "What changed and why it matters",
         "metrics": {
           "candidatesAssessed": {
-            "value": "300+<br></br>candidates",
-            "label": "assessed in under<br></br>2 weeks"
+            "value": "300+",
+            "label": "<b>Candidates assessed</b><br></br>in under 2 weeks"
           },
           "talentsPlaced": {
-            "value": "3<br></br>talents",
-            "label": "placed in New York,<br></br>Flatiron and Downtown"
+            "value": "3",
+            "label": "<b>Talents placed</b><br></br>in the New York stores"
           },
           "timeToHire": {
-            "value": "Time‑to‑hire<br></br>reduced",
-            "label": "with targeted rather<br></br>than generic interviews"
+            "value": "Reduced",
+            "label": "<b>Time-to-hire</b><br></br>with targeted rather than generic interviews"
           },
           "moreData": {
-            "value": "More data<br></br>available",
-            "label": "for the decisions<br></br>that matter most"
+            "value": "More data",
+            "label": "<b>Available</b><br></br>for the decisions that matter most"
           }
         },
         "qualitative": {
