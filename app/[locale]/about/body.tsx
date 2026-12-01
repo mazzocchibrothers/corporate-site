@@ -571,13 +571,15 @@ export default function AboutPage() {
             </div>
 
             {/* Cards. Side by side only from xl: between lg and xl each half
-                left the bio beside the 288px photo about 110-190px wide. */}
+                left the bio beside the 288px photo about 110-190px wide.
+                On tablet (DESIGN.md §3.1) the founders sit side by side and
+                each stacks its photo above its bio. */}
             <div
               style={{ display: 'flex', gap: 64 }}
-              className="flex-col xl:flex-row"
+              className="flex-col xl:flex-row tablet:flex-row"
             >
               {/* Nicolò */}
-              <div style={{ flex: '1 0 0', minWidth: 0, display: 'flex', gap: 32 }} className="flex-col sm:flex-row">
+              <div style={{ flex: '1 0 0', minWidth: 0, display: 'flex', gap: 32 }} className="flex-col sm:flex-row tablet:flex-col">
                 <a
                   href="https://www.linkedin.com/in/nicolo-mazzocchi-16a39215b/"
                   target="_blank"
@@ -616,7 +618,7 @@ export default function AboutPage() {
               </div>
 
               {/* Simone */}
-              <div style={{ flex: '1 0 0', minWidth: 0, display: 'flex', gap: 32 }} className="flex-col sm:flex-row">
+              <div style={{ flex: '1 0 0', minWidth: 0, display: 'flex', gap: 32 }} className="flex-col sm:flex-row tablet:flex-col">
                 <a
                   href="https://www.linkedin.com/in/simone-patera/"
                   target="_blank"
