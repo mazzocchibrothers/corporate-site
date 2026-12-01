@@ -571,10 +571,11 @@ export default function AboutPage() {
               >{t('body13')}</p>
             </div>
 
-            {/* Cards */}
+            {/* Cards. Side by side only from xl: between lg and xl each half
+                left the bio beside the 288px photo about 110-190px wide. */}
             <div
               style={{ display: 'flex', gap: 64 }}
-              className="flex-col lg:flex-row"
+              className="flex-col xl:flex-row"
             >
               {/* Nicolò */}
               <div style={{ flex: '1 0 0', minWidth: 0, display: 'flex', gap: 32 }} className="flex-col sm:flex-row">
@@ -592,7 +593,7 @@ export default function AboutPage() {
                     style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                 </a>
-                <div>
+                <div className="max-w-[600px]">
                   <p
                     style={{
                       fontFamily: 'Mona Sans, sans-serif',
@@ -631,7 +632,7 @@ export default function AboutPage() {
                     style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                 </a>
-                <div>
+                <div className="max-w-[600px]">
                   <p
                     style={{
                       fontFamily: 'Mona Sans, sans-serif',
