@@ -1,104 +1,87 @@
-import React, { useRef } from 'react';
-import { m, useInView } from 'framer-motion';
+'use client';
+
+import React from 'react';
+import { Reveal } from '@/components/ui/reveal';
+import { useLocale, useTranslations } from 'next-intl';
 import { ArrowRight } from 'lucide-react';
-import { useLanguage } from '@/i18n/LanguageContext';
 import { Button } from '@/components/ui/button';
+import { href } from '@/i18n/routes';
 
 const stats = [
-  {
-    value: '4.5M',
-    label: 'saved annually',
-    sublabel: 'in failed hire costs',
-    footnote: 'Based on 300 hires, 30% lower failure rate, 50K average cost per failure',
-  },
-  {
-    value: '6-9',
-    label: 'months faster',
-    sublabel: 'strategic execution',
-    footnote: 'When the right people are in the right roles from day one',
-  },
-  {
-    value: '10-30x',
-    label: 'ROI',
-    sublabel: 'in 18-24 months',
-    footnote: 'With payback typically in 6-12 months',
-  },
+  { id: 'payback', value: '6-12' },
+  { id: 'roi', value: '10x' },
 ];
 
 export default function ROISection() {
-  const { t, lang } = useLanguage();
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const lang = useLocale();
+  const t = useTranslations('shared');
   return (
     <section
       id="roi"
       data-testid="roi-section"
-      className="section-breathe relative pt-12 pb-2 lg:pt-16 lg:pb-2 md:flex md:items-center md:min-h-screen"
-      ref={ref}
+      className="section-breathe relative py-20 lg:py-24 md:flex md:items-center md:min-h-screen"
     >
-      <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
-        {/* Header */}
-        {/* Header row: title left + CTA right */}
-        <m.div
-          className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 md:gap-6 lg:gap-8 mb-10 md:mb-16 lg:mb-20"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-        >
-          <h2 className="text-[clamp(1.5rem,3.5vw,3rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-[#1A1A2E] max-w-4xl">
-            {t('People are your biggest cost.')}{' '}
-            <span className="italic font-bold gradient-text-warm-on-light">
-              {t('They can also be your biggest return.')}
-            </span>
+      <div className="relative w-full max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+        <Reveal duration={0.7} className="mb-10 md:mb-14 lg:mb-16">
+          <h2 className="text-[clamp(1.8rem,4vw,3rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-[#1A1A2E]">
+            {t.rich('roi.heading', {
+              span: (chunks) => (
+                // Deliberately stacked: the return line sits under the cost line.
+                <span className="block">
+                  <span className="font-semibold">{chunks}</span>
+                </span>
+              ),
+            })}
           </h2>
-          <Button asChild variant="primary" mode="light" className="shrink-0">
-            <a
-              href={lang === 'it' ? '/prenota-incontro' : '/book-meeting'}
-              data-testid="roi-cta"
-            >
-              {t('Book a Demo')}
-              <ArrowRight aria-hidden="true" />
-            </a>
-          </Button>
-        </m.div>
+        </Reveal>
 
-        {/* 3-column stat cards — horizontal scroll on mobile, 3-col grid on desktop */}
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4 lg:gap-5 mb-10 md:mb-16">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4 lg:gap-5">
           {stats.map((stat, i) => (
-            <m.div
-              key={stat.value}
-              data-testid={`roi-stat-${stat.value}`}
-              className="group bg-white border border-[#E5E7EB] rounded-2xl p-5 md:p-10 flex flex-col"
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.15 + i * 0.12, ease: 'easeOut' }}
+            <Reveal
+              delay={0.15 + i * 0.12}
+              key={stat.id}
+              data-testid={`roi-stat-${stat.id}`}
+              className="bg-white border border-[#E5E7EB] rounded-2xl p-8 md:p-10 flex flex-col items-center justify-center text-center min-h-[200px] md:min-h-[260px]"
             >
-              {/* Stat number */}
               <span
-                className="block text-[#1A1A2E] text-[32px] md:text-[64px] stat-value mb-6 md:mb-10"
-                style={{
-                  lineHeight: 1,
-                  letterSpacing: '-0.03em',
-                }}
+                className="block font-display text-[#1A1A2E] text-[48px] md:text-[54px] stat-value mb-4 md:mb-6"
+                style={{ lineHeight: 1, letterSpacing: '-0.03em' }}
               >
                 {stat.value}
               </span>
-
-              {/* Label + Sublabel + Footnote */}
-              <div>
-                <h3
-                  className="text-[15px] md:text-[18px] font-semibold text-[#1A1A2E]/80 leading-snug mb-2 md:mb-4"
-                >
-                  {t(stat.label)} <span className="font-normal text-[#7A7A7A]">{t(stat.sublabel)}</span>
-                </h3>
-                <p className="text-[13px] md:text-[15px] text-[#7A7A7A] leading-[1.5] md:leading-relaxed">
-                  {t(stat.footnote)}
-                </p>
-              </div>
-            </m.div>
+              <p className="type-body-lg text-[#707070]">
+                <span className="font-semibold text-[#1A1A2E]/80">{t(`roi.stats.${stat.id}.label`)}</span>{' '}
+                {t(`roi.stats.${stat.id}.sublabel`)}
+              </p>
+            </Reveal>
           ))}
+
+          <Reveal
+            delay={0.39}
+            data-testid="roi-calculator-card"
+            className="bg-[#4B4DF7] rounded-2xl p-8 md:p-10 flex flex-col justify-between gap-8 min-h-[200px] md:min-h-[260px]"
+          >
+            <div>
+              <h3 className="font-display font-semibold text-white text-[28px] md:text-[32px] leading-[1.2] tracking-[-0.01em] mb-3">
+                {t('roi.card.heading')}
+              </h3>
+              <p className="type-body text-white/90">{t('roi.card.body')}</p>
+            </div>
+            <Button
+              asChild
+              variant="primary"
+              mode="light"
+              className="self-start bg-white text-[#121212] hover:bg-white/90"
+            >
+              <a href={href('roi-calculator', lang)} data-testid="roi-cta">
+                {t('roi.card.cta')}
+                <ArrowRight aria-hidden="true" />
+              </a>
+            </Button>
+          </Reveal>
         </div>
 
+        <p className="type-body-sm text-[#707070] mt-4 md:mt-5">{t('roi.note')}</p>
       </div>
     </section>
   );

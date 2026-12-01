@@ -1,0 +1,144 @@
+import React from 'react';
+import { Reveal } from '@/components/ui/reveal';
+import { getLocale, getTranslations } from 'next-intl/server';
+import Footer from '@/components/Footer';
+import Navbar from '@/components/landing/Navbar';
+import { Button } from '@/components/ui/button';
+import { ArrowLeft, ArrowRight, Clock, ImageIcon } from 'lucide-react';
+import { href, localizePath } from '@/i18n/routes';
+import { HeroCopy } from '@/components/ui/hero-copy';
+import { ClosingPanel } from '@/components/shared/ClosingPanel';
+
+// ─── Fill these in when the assets/links are ready ──────────────────────────
+const IMAGES = {
+  vivatech: '/newsletter-july-vivatech.avif',
+  execTa: '/newsletter-july-execta.avif',
+  aiReadiness: '/newsletter-july-ai-readiness.avif',
+  fidia: '/newsletter-july-fidia.webp',
+};
+const LINKS = {
+  vivatech: 'https://www.linkedin.com/posts/skillvue_we-flew-to-france-for-vivatech-and-came-back-activity-7473749153379041280-cxBR?utm_source=share&utm_medium=member_desktop&rcm=ACoAACZSO2IBOJeEW6vWG4-WdHsN9EKvCSEp4DA',
+  execTa: 'https://www.linkedin.com/feed/update/urn:li:activity:7480888533185093632',
+  aiTest: '/lp/ai-competency-newsletter',
+  fidia: '/customers/fidia-farmaceutici',
+};
+// ────────────────────────────────────────────────────────────────────────────
+
+
+// Renders **bold** markers inside a plain string as <strong> spans.
+function renderRich(text) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith('**') && part.endsWith('**')
+      ? <strong key={i} className="font-semibold text-[#121212]">{part.slice(2, -2)}</strong>
+      : part
+  );
+}
+
+function Img({ src, label, soon }) {
+  if (src) return <img src={src} alt={label} loading="lazy" decoding="async" sizes="(min-width: 768px) 780px, 100vw" className="block w-full rounded-2xl my-8" />;
+  return (
+    <div className="my-8 w-full rounded-2xl flex flex-col items-center justify-center gap-2 text-center px-6"
+      style={{ aspectRatio: '16 / 10', background: 'linear-gradient(135deg, #ece9fb 0%, #f7e6dc 100%)', border: '1px dashed rgba(75,77,247,0.25)' }}>
+      <ImageIcon className="h-7 w-7 text-[#4B4DF7]/50" />
+      <span className="type-body-sm font-semibold text-[#4B4DF7]/70">{label}</span>
+      <span className="type-eyebrow text-[#121212]/25">{soon}</span>
+    </div>
+  );
+}
+
+function CtaLink({ label, href, external }) {
+  return (
+    <div className="mt-8">
+      <a
+        href={href}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        className="type-button inline-flex items-center gap-2 rounded-full bg-[#4B4DF7] text-white px-6 py-4 transition-colors duration-300 hover:bg-[#3133E7]"
+      >
+        {label} <ArrowRight className="h-4 w-4" />
+      </a>
+    </div>
+  );
+}
+
+
+
+export default async function JulyNewsletter() {
+  const locale = await getLocale();
+  const t = await getTranslations('blog.newsletter-july-2026');
+  // As in the other newsletters: localizePath leaves an external URL as it is.
+  const localize = (h) => localizePath(h, locale);
+
+  return (
+    <>
+
+      <Navbar />
+      <main>
+        {/* HERO — light (interim standard) */}
+        <section className="section-light relative pt-[80px] overflow-hidden">
+          <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-8 lg:px-12 w-full py-16 lg:py-24">
+            <Button asChild variant="tertiary" mode="light" className="mb-10">
+              <a href={href('blog', locale)}><ArrowLeft aria-hidden />{t('back')}</a>
+            </Button>
+            <Reveal hero duration={0.7} className="max-w-3xl">
+              <div className="flex items-center gap-3 mb-6">
+                <span className="type-caption inline-flex px-4 py-1.5 rounded-full font-semibold text-[#4B4DF7] border border-[#4B4DF7]/[0.2] bg-[#4B4DF7]/[0.08]">{t('tag')}</span>
+                <span className="type-body-sm text-[#707070]">{t('date')}</span>
+                <span className="type-body-sm text-[#707070] flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> {t('readTime')}</span>
+              </div>
+              <HeroCopy>
+                <h1 className="font-semibold text-[#121212] mb-6 text-[40px] md:text-[58px]" style={{ lineHeight: 1.1, letterSpacing: '-0.02em' }}>{t('title')}</h1>
+                <p className="type-body-lg hero-subtitle text-[#4B4B4B]">{t('subtitle')}</p>
+              </HeroCopy>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* BODY — light panel */}
+        <section className="section-breathe">
+          <div className="max-w-[780px] mx-auto px-6 md:px-8 lg:px-12 py-16 lg:py-20">
+            {/* Intro */}
+            <Reveal y={20} duration={0.6} className="space-y-5">
+              {t.raw('intro').map((p, i) => <p key={i} className="type-body text-[#121212]/[0.7]">{renderRich(p)}</p>)}
+            </Reveal>
+
+            {/* Sections */}
+            {t.raw('sections').map((s, i) => (
+              <Reveal y={20} key={i} className="mt-16 pt-10 border-t border-[#121212]/[0.06]">
+                <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] tracking-[-0.02em] mb-1">{s.heading}</h2>
+                <Img src={IMAGES[s.img]} label={t.raw('imgLabels')[s.img]} soon={t('imgSoon')} />
+                <div className="space-y-5">
+                  {s.body.map((p, j) => <p key={j} className="type-body text-[#121212]/[0.7]">{renderRich(p)}</p>)}
+                </div>
+                {/* The catalogue names a link by its key in LINKS; it used to be
+                    rendered as the href itself, so every button here pointed at
+                    a relative "vivatech", "aiTest" or "fidia". */}
+                <CtaLink
+                  label={s.cta.label}
+                  href={localize(LINKS[s.cta.href])}
+                  external={s.cta.external}
+                />
+              </Reveal>
+            ))}
+
+            {/* Closing */}
+            <Reveal y={20} className="mt-16 pt-10 border-t border-[#121212]/[0.06]">
+              <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] tracking-[-0.02em] mb-4">{t('closing.heading')}</h2>
+              <div className="space-y-5">
+                {t.raw('closing.body').map((p, j) => <p key={j} className="type-body text-[#121212]/[0.7]">{renderRich(p)}</p>)}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* CTA: the shared light closing */}
+        <ClosingPanel
+          heading={<>{t('finalTitle')} <span>{t('finalTitleHighlight')}</span></>}
+          body={t('finalBody')}
+          cta={t('finalButton')}
+          href={href('book-meeting', locale)}
+        />
+      <Footer />
+      </main>
+    </>
+  );
+}

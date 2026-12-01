@@ -1,0 +1,439 @@
+'use client';
+
+import React from 'react';
+import { Reveal } from '@/components/ui/reveal';
+import { PressSequence } from '@/components/resources/PressSequence';
+import { useLocale, useTranslations } from 'next-intl';
+import Footer from '@/components/Footer';
+import Navbar from '@/components/landing/Navbar';
+import { ArrowRight, ArrowUpRight, Download, Mail } from 'lucide-react';
+import { useRouter } from '@/i18n/navigation';
+import { Button } from '@/components/ui/button';
+import { HeroCopy } from '@/components/ui/hero-copy';
+import { TOP_STARTUPS_ARTICLE } from '@/data/linkedin-top-startups';
+import { ClosingPanel } from '@/components/shared/ClosingPanel';
+
+const pressArticles = [
+  {
+    publication: 'Tech.eu',
+    logo: '/logos/press-techeu-v2.svg',
+    title: 'Skillvue secures $6.3M to develop comprehensive skills verification agents',
+    url: 'https://tech.eu/2025/05/05/skillvue-secures-6-3m-to-develop-comprehensive-skills-assessment-agents/',
+  },
+  {
+    publication: 'CFOtech UK',
+    logo: '/logos/press-cfotech-v2.svg',
+    title: 'Skillvue raises USD $6.3 million to scale AI skills platform',
+    url: 'https://cfotech.co.uk/story/skillvue-raises-usd-6-3-million-to-scale-ai-skills-platform',
+  },
+  {
+    publication: 'GlobeNewsWire',
+    logo: '/logos/press-globenewswire-v2.svg',
+    title: 'Italian-based Skillvue raises $6.3M to transform how companies discover and develop hidden talent',
+    url: 'https://www.globenewswire.com/NewsRoom/ReleaseNg/402135258',
+  },
+  {
+    publication: 'StartupRise UK',
+    logo: '/logos/press-startuprise.svg',
+    title: 'HRtech Startup Skillvue Raises €5.5 Mn Seed Funding',
+    url: 'https://startuprise.co.uk/hrtech-startup-skillvue-raises-e5-5-mn-seed-funding/',
+  },
+  {
+    publication: 'AI World EU',
+    logo: '/logos/press-aiworld-v2.svg',
+    title: 'Skillvue to rediscover the talent in your company',
+    url: 'https://aiworld.eu/story/skillvue-to-rediscover-the-talent-in-your-company',
+  },
+  {
+    publication: 'LinkedIn',
+    logo: '/logos/press-linkedin.svg',
+    title: 'Skillvue is in the LinkedIn Top 10 Startups 2026 Italy',
+    // The article itself is in Italian, so its own headline is the Italian citation.
+    titleIt: 'LinkedIn Top Startups 2026: 10 aziende italiane in crescita',
+    url: TOP_STARTUPS_ARTICLE,
+  },
+];
+
+// Italian press coverage: a list of third-party articles that exists only in
+// Italian. The titles are citations, not copy of ours, so they stay data — the
+// same as the investor and publication names below.
+const pressArticlesIt = [
+  {
+    publication: 'La Repubblica',
+    title: "L'IA per valutare le competenze in azienda: per Skillvue 5,5 milioni di investimenti",
+    url: 'https://www.repubblica.it/economia/finanza/2025/05/05/news/l_ia_per_valutare_le_competenze_in_azienda_per_skillvue_55_milioni_di_investimenti-424166391/',
+  },
+  {
+    publication: 'Il Quotidiano d\'Italia',
+    title: 'Skillvue chiude un round seed da 5,5 milioni',
+    url: 'https://ilquotidianoditalia.it/skillvue-chiude-un-round-seed-da-55-milioni/',
+  },
+  {
+    publication: 'Forbes Italia',
+    title: 'La startup HR Skillvue raccoglie 5,5 milioni di euro per cambiare la valutazione delle competenze con l\'intelligenza artificiale',
+    url: 'https://forbes.it/2025/05/05/la-startup-hr-skillvue-raccoglie-55-milioni-di-euro-per-cambiare-la-valutazione-delle-competenze-con-lintelligenza-artificiale/',
+  },
+  {
+    publication: 'Borsa Italiana / Radiocor',
+    title: 'Skillvue chiude round seed da 5,5 mln guidato da italofrancese 360 Capital',
+    url: 'https://www.borsaitaliana.it/borsa/notizie/radiocor/finanza/dettaglio/skillvue-chiude-round-seed-da-55-mln-guidato-da-italofrancese-360-capital-nRC_05052025_1113_211100406.html',
+  },
+  {
+    publication: 'La Stampa',
+    title: 'Skillvue: round seed da 5,5 milioni di euro guidato da 360 Capital',
+    url: 'https://finanza.lastampa.it/News/2025/05/05/skillvue-round-seed-da-5-5-milioni-di-euro-guidato-da-360-capital/OTlfMjAyNS0wNS0wNV9UTEI',
+  },
+  {
+    publication: 'La Repubblica (Finanza)',
+    title: 'Skillvue: round seed da 5,5 milioni di euro guidato da 360 Capital',
+    url: 'https://finanza.repubblica.it/News/2025/05/05/skillvue_round_seed_da_5_5_milioni_di_euro_guidato_da_360_capital-99/',
+  },
+  {
+    publication: 'Il Sole 24 Ore',
+    title: 'Round seed da 5,5 milioni di euro: Skillvue, la startup HR tech che sta cambiando la valutazione delle competenze attraverso l\'intelligenza artificiale',
+    url: 'https://ntplusdiritto.ilsole24ore.com/art/round-seed-55-milioni-euro-skillvue-startup-hr-tech-che-sta-cambiando-valutazione-competenze-attraverso-l-intelligenza-artificiale-AH8qYEd',
+  },
+  {
+    publication: 'La Repubblica',
+    title: 'A maggio investiti 426 milioni in startup in Italia: i round e le notizie principali',
+    url: 'https://www.ilgiorno.it/milano/cronaca/i-nuovi-cacciatori-di-teste-f6af576a',
+  },
+];
+
+const interviews = [
+  {
+    publication: 'Forbes',
+    logo: '/logos/press-forbes-v2.svg',
+    title: 'Meet The Start-Ups Who Say AI Will Transform Recruitment',
+    url: 'https://www.forbes.com/sites/davidprosser/2025/05/05/meet-the-start-ups-who-say-ai-will-transform-recruitment/',
+  },
+  {
+    publication: 'HRTech Edge',
+    logo: '/logos/press-hrtechedge-v2.svg',
+    title: 'Skillvue raises €5.5M to scale AI HR Agents',
+    url: 'https://hrtechedge.com/interviews/skillvue-raises-e5-5m-to-scale-ai-hr-agents/',
+  },
+];
+
+// The date is data. The headline and the PDF are both per-language — a file
+// that changes with the language is a translation, whatever its extension — so
+// both live in the catalogue.
+const pressReleases = [
+  { id: 'seedRound', date: 'May 5, 2025' },
+  { id: 'becomesSkillvue', date: 'September 3, 2024' },
+];
+
+const investors = [
+  { name: '360 Capital', src: '/logos/investor-360capital.svg', h: '42px' },
+  { name: '14 Peaks', src: '/logos/investor-14peaks.svg', h: '42px' },
+  { name: 'Orbita', src: '/logos/investor-orbita.svg', h: '42px' },
+  { name: 'Kfund', src: '/logos/investor-kfund.svg', h: '42px' },
+  { name: 'IFF', src: '/logos/investor-iff.svg', h: '42px' },
+  { name: 'Ithaca', src: '/logos/investor-ithaca.svg', h: '42px' },
+];
+
+// Every publication's logo renders at the same height, in both the coverage
+// grid and the interviews grid — one size, not a per-article logoH.
+const publicationLogoStyle = { height: '56px', maxWidth: '220px', objectFit: 'contain', objectPosition: 'left center' } as const;
+
+
+
+export default function PressPage() {
+  const router = useRouter();
+  const lang = useLocale();
+  const t = useTranslations('resources.press');
+
+  return (
+    <>
+      <Navbar />
+      <main>
+
+        {/* 1. Hero */}
+        <section className="section-light relative pt-[80px] min-h-[60vh] flex items-center overflow-hidden">
+          <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 w-full py-20 lg:py-28">
+            <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+              <Reveal hero duration={0.7} className="lg:col-span-7">
+                <span className="type-eyebrow text-[#4B4DF7] mb-8 block">{t('text')}</span>
+                <HeroCopy>
+                  <h1
+                    className="font-semibold text-[#121212] mb-6 text-[48px] md:text-[58px]"
+                    style={{ lineHeight: 1.1, letterSpacing: '-0.02em' }}
+                  >{t.rich('heading', {
+                    br: () => <br />,
+                    span: (chunks) => <span>{chunks}</span>,
+                  })}</h1>
+                  <p className="type-body-lg hero-subtitle text-[#4B4B4B] mb-10">{t('body')}</p>
+                </HeroCopy>
+                <Button asChild variant="tertiary" mode="light">
+                  <a href="mailto:press@skillvue.ai">
+                    <Mail aria-hidden />
+                    press@skillvue.ai
+                  </a>
+                </Button>
+              </Reveal>
+              {/* Drawn in code on a transparent background: the video it replaces
+                  (/videos/press-hero-showcase.*) has a dark backdrop baked in. */}
+              <div className="flex justify-center lg:col-span-5">
+                <PressSequence />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. Press Coverage */}
+        <section className="section-breathe py-20 lg:py-28">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+            <Reveal
+              y={20}
+              duration={0.6}
+              className="mb-8 md:mb-12"
+            >
+              <span className="type-eyebrow text-[#4B4DF7] mb-4 block">{t('text2')}</span>
+              <h2 className="max-w-[880px] text-[clamp(1.6rem,4vw,3rem)] font-semibold text-[#121212] tracking-[-0.02em]">{t('heading2')}</h2>
+            </Reveal>
+
+            {(() => {
+              const renderCard = (article, i) => (
+                <Reveal
+                  as="a"
+                  y={20}
+                  delay={Math.min(i * 0.07, 0.4)}
+                  key={article.publication}
+                  href={article.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-5 md:p-7 hover:shadow-lg hover:shadow-[#4B4DF7]/[0.04] transition-all duration-500 h-full"
+                >
+                  <div>
+                    <div className="mb-3 md:mb-4 h-14 flex items-center">
+                      <img
+                        src={article.logo}
+                        alt={article.publication}
+                        style={publicationLogoStyle}
+                      />
+                    </div>
+                    <p className="type-body font-medium text-[#121212]/80">
+                      {lang === 'it' && article.titleIt ? article.titleIt : article.title}
+                    </p>
+                  </div>
+                  {/* Same CTA as the interview cards: hover brings it in on
+                      desktop, mobile shows it always. */}
+                  <div className="mt-3 md:mt-4 flex items-center gap-1.5 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
+                    <span className="type-button font-medium text-[#4B4DF7]">{t('ctaNews')}</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#4B4DF7]" />
+                  </div>
+                </Reveal>
+              );
+              return (
+                <>
+                  <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                    {pressArticles.map((article, i) => renderCard(article, i))}
+                  </div>
+                </>
+              );
+            })()}
+          </div>
+        </section>
+
+        {/* 2b. Italian Press Coverage — only shown in IT */}
+        {lang === 'it' && (
+          <section className="section-breathe py-16 lg:py-20 border-t border-[#121212]/[0.04]">
+            <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+              <Reveal
+                y={20}
+                duration={0.6}
+                className="mb-8 md:mb-12"
+              >
+                <span className="type-eyebrow text-[#4B4DF7] mb-4 block">
+                  {t('italianKicker')}
+                </span>
+                <h2 className="max-w-[880px] text-[clamp(1.6rem,4vw,3rem)] font-semibold text-[#121212] tracking-[-0.02em]">
+                  {t('italianHeading')}
+                </h2>
+              </Reveal>
+
+              {(() => {
+                const renderCard = (article, i) => (
+                  <Reveal
+                    as="a"
+                    y={20}
+                    delay={Math.min(i * 0.07, 0.4)}
+                    key={`${article.publication}-${i}`}
+                    href={article.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-5 md:p-7 hover:shadow-lg hover:shadow-[#4B4DF7]/[0.04] transition-all duration-500 h-full"
+                  >
+                    <div>
+                      <div className="mb-3">
+                        <span className="type-eyebrow text-[#4B4DF7]">
+                          {article.publication}
+                        </span>
+                      </div>
+                      <p className="type-body font-medium text-[#121212]/80">
+                        {article.title}
+                      </p>
+                    </div>
+                    {/* Same CTA as the interview cards: hover brings it in on
+                        desktop, mobile shows it always. */}
+                    <div className="mt-3 md:mt-4 flex items-center gap-1.5 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
+                      <span className="type-button font-medium text-[#4B4DF7]">{t('ctaNews')}</span>
+                      <ArrowUpRight className="h-4 w-4 text-[#4B4DF7]" />
+                    </div>
+                  </Reveal>
+                );
+                return (
+                  <>
+                    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                      {pressArticlesIt.map((article, i) => renderCard(article, i))}
+                    </div>
+                  </>
+                );
+              })()}
+            </div>
+          </section>
+        )}
+
+        {/* 3. Interviews */}
+        <section className="section-breathe py-16 lg:py-20 border-t border-[#121212]/[0.04]">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+            <Reveal
+              y={20}
+              duration={0.6}
+              className="mb-8 md:mb-12"
+            >
+              <span className="type-eyebrow text-[#4B4DF7] mb-4 block">{t('text3')}</span>
+              <h2 className="max-w-[880px] text-[clamp(1.6rem,4vw,3rem)] font-semibold text-[#121212] tracking-[-0.02em]">{t('heading3')}</h2>
+            </Reveal>
+
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {interviews.map((item, i) => (
+                <Reveal
+                  as="a"
+                  y={20}
+                  delay={i * 0.1}
+                  key={item.publication}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-5 md:p-7 hover:shadow-lg hover:shadow-[#4B4DF7]/[0.04] transition-all duration-500 h-full"
+                >
+                  <div>
+                    <div className="mb-3 md:mb-4 h-14 flex items-center">
+                      <img loading="lazy" decoding="async"
+                        src={item.logo}
+                        alt={item.publication}
+                        style={publicationLogoStyle}
+                      />
+                    </div>
+                    <p className="type-body font-medium text-[#121212]/80">
+                      {item.title}
+                    </p>
+                  </div>
+                  {/* Hover brings the CTA in on desktop; touch has no hover, so
+                      mobile shows it always. */}
+                  <div className="mt-3 md:mt-4 flex items-center gap-1.5 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
+                    <span className="type-button font-medium text-[#4B4DF7]">{t('cta')}</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#4B4DF7]" />
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Press Releases */}
+        <section className="section-light relative py-20 lg:py-28">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+            <Reveal
+              y={20}
+              duration={0.6}
+              className="mb-8 md:mb-12"
+            >
+              <span className="type-eyebrow text-[#4B4DF7] mb-4 block">{t('text4')}</span>
+              <h2 className="max-w-[880px] text-[clamp(1.6rem,4vw,3rem)] font-semibold text-[#121212] tracking-[-0.02em]">{t('heading4')}</h2>
+            </Reveal>
+
+            <div className="flex flex-col gap-3 md:gap-4">
+              {pressReleases.map((release, i) => (
+                <Reveal
+                  as="a"
+                  y={16}
+                  delay={i * 0.08}
+                  key={release.id}
+                  href={t(`releases.${release.id}.url`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6 rounded-2xl border border-[#e5e7eb] bg-[#f7f7f7] hover:border-[#121212]/20 focus-visible:border-[#121212]/20 hover:bg-[#f1f5f9] focus-visible:bg-[#f1f5f9] px-5 py-5 md:px-8 md:py-6 transition-all duration-300"
+                >
+                  <div className="flex flex-col md:flex-row md:items-start gap-2 md:gap-8 min-w-0 flex-1">
+                    <span className="type-code text-[#707070] shrink-0 md:mt-0.5 uppercase md:normal-case">{release.date}</span>
+                    <span className="type-body-bold md:font-medium text-[#121212]">
+                      {t(`releases.${release.id}.title`)}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <Download className="h-4 w-4 text-[#4B4DF7] transition-colors duration-300 group-hover:text-[#3133E7] group-focus-visible:text-[#3133E7]" />
+                    <span className="type-eyebrow text-[#4B4DF7] transition-colors duration-300 group-hover:text-[#3133E7] group-focus-visible:text-[#3133E7]">{t('cta2')}</span>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 5. Investors — animated marquee, same as About (white, continuing the releases) */}
+        <section className="section-light relative pt-8 pb-8">
+          <div className="max-w-[1400px] mx-auto px-8 lg:px-12">
+            <span className="type-eyebrow text-[#4B4DF7] mb-6 block text-center">{t('text5')}</span>
+          </div>
+          <div
+            className="overflow-hidden relative"
+            style={{
+              maskImage: 'linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
+              WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
+            }}
+          >
+            <div className="marquee-track flex items-center">
+              {[0, 1].map(set => (
+                <div key={set} className="flex items-center gap-20 lg:gap-32 shrink-0 pr-20 lg:pr-32" aria-hidden={set === 1}>
+                  {investors.map(inv => (
+                    <div key={`${set}-${inv.name}`} className="flex items-center justify-center shrink-0">
+                      <img loading="lazy" decoding="async"
+                        src={inv.src}
+                        alt={inv.name}
+                        className="object-contain"
+                        style={{
+                          filter: 'brightness(0)',
+                          opacity: 0.5,
+                          height: inv.h,
+                        }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Final CTA: the shared light closing, ruled off the white investors
+            strip above. The button keeps its client-side navigation, hence `action`. */}
+        <ClosingPanel
+          heading={t('heading5')}
+          body={t('body2')}
+          rule
+          action={
+            <Button
+              onClick={() => { router.push('/book-meeting'); window.scrollTo(0, 0); }}
+              variant="primary"
+              mode="light"
+            >{t('cta3')}</Button>
+          }
+        />
+
+      </main>
+      <Footer />
+    </>
+  );
+}

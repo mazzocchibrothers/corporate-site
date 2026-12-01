@@ -1,0 +1,994 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
+import { href } from '@/i18n/routes';
+import { Reveal } from '@/components/ui/reveal';
+import React, { useState, useEffect, useRef } from 'react';
+import { Download, ArrowRight, Check, Lock, Loader2, ShieldCheck, Info, ClipboardCheck } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { trackLead } from '@/components/shared/track-lead';
+import { HeroCopy } from '@/components/ui/hero-copy';
+
+const HUBSPOT_PORTAL_ID = '48438018';
+const HUBSPOT_FORM_ID = 'YOUR_WP_B1_FORM_ID'; // TODO: replace with real form ID
+
+function SkillvueIcon({ size = 24 }: { size?: number }) {
+  return (
+    <img
+      src="/skillvue-logomark.svg"
+      alt="Skillvue"
+      width={size}
+      height={size}
+      style={{ display: 'inline-block', flexShrink: 0 }}
+    />
+  );
+}
+
+const FADE = { y: 24, duration: 0.65, ease: 'cubic-bezier(0.22, 1, 0.36, 1)' };
+
+// ─── LAYER 1: VETRINA ──────────────────────────────────────────────────────────
+
+const heroStats = [
+  { value: '2026', label: 'Scadenza AI Act per sistemi ad alto rischio' },
+  { value: '68%', label: 'dei CHRO europei: AI governance HR è priorità strategica' },
+  { value: '3%', label: 'del fatturato globale — sanzione massima per deployer non conformi' },
+  { value: '0,38', label: 'Validità predittiva del colloquio non strutturato' },
+];
+
+const featureCards = [
+  {
+    icon: (
+      <ShieldCheck width={22} height={22} strokeWidth={1.8} />
+    ),
+    title: 'La classificazione che cambia tutto',
+    desc: "L'AI Act classifica i sistemi di screening, ranking e assunzione come applicazioni ad alto rischio (Allegato III, punto 4). Le banche che li utilizzano sono deployer responsabili — la responsabilità non è delegabile al fornitore.",
+  },
+  {
+    icon: (
+      <Info width={22} height={22} strokeWidth={1.8} />
+    ),
+    title: 'Il rischio oltre la sanzione',
+    desc: 'Il 3% del fatturato è la parte visibile. Il rischio reputazionale, in un settore regolato come il banking — con vigilanza BCE, linee guida EBA e audit regolatori — pesa di più. E i candidati qualificati scelgono chi è trasparente.',
+  },
+  {
+    icon: (
+      <ClipboardCheck width={22} height={22} strokeWidth={1.8} />
+    ),
+    title: 'I tre criteri per valutare un fornitore AI',
+    desc: "Explainability per decisione, gestione trasparente dell'incertezza, audit trail completo. Non sono requisiti aggiuntivi: sono indicatori della maturità tecnica del sistema. Conformità e qualità tendono a coincidere.",
+  },
+];
+
+function VetrinaLayer({ onUnlock }: { onUnlock: () => void }) {
+  const t = useTranslations('lp.ai-act-banking');
+  const tl = useTranslations('shared.lp');
+  const [form, setForm] = useState({ nome: '', cognome: '', email: '' });
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const formRef = useRef<HTMLDivElement>(null);
+
+  const scrollToForm = () => {
+    formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  const validate = () => {
+    const e: Record<string, string> = {};
+    if (!form.nome.trim()) e.nome = 'Campo obbligatorio';
+    if (!form.cognome.trim()) e.cognome = 'Campo obbligatorio';
+    if (!form.email.trim()) e.email = 'Campo obbligatorio';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = 'Email non valida';
+    else if (/gmail|yahoo|hotmail|outlook|icloud|libero|virgilio/i.test(form.email))
+      e.email = 'Inserisci un indirizzo email aziendale';
+    return e;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const errs = validate();
+    if (Object.keys(errs).length) { setErrors(errs); return; }
+    setSubmitting(true);
+    setSubmitError(false);
+    try {
+      const res = await fetch(
+        `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_ID}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fields: [
+              { name: 'firstname', value: form.nome },
+              { name: 'lastname', value: form.cognome },
+              { name: 'email', value: form.email },
+            ],
+            context: {
+              pageUri: typeof window !== 'undefined' ? window.location.href : '',
+              pageName: 'AI Act-compliant nel Banking - WP-B1',
+            },
+          }),
+        }
+      );
+      if (!res.ok) throw new Error(`HubSpot submit failed: ${res.status}`);
+      trackLead('lp/ai-act-banking');
+    } catch {
+      setSubmitting(false);
+      setSubmitError(true);
+      return;
+    }
+    onUnlock();
+  };
+
+  return (
+    <div style={{ background: '#F8F8FA', minHeight: '100vh', fontFamily: 'inherit' }}>
+      {/* NAVBAR */}
+      <nav
+        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 lg:px-10 py-4 bg-white"
+        style={{ borderBottom: '1px solid rgba(0,0,0,0.07)', boxShadow: '0 1px 12px rgba(0,0,0,0.05)' }}
+      >
+        <div className="flex items-center gap-2.5">
+          <SkillvueIcon size={26} />
+          <span className="type-body-bold text-[#0D0D0D]">{t('text')}</span>
+        </div>
+        <Button variant="primary" mode="light" onClick={scrollToForm}>
+          {t('text2')}</Button>
+      </nav>
+
+      {/* HERO */}
+      <section className="pt-[88px] pb-16 px-6 lg:px-10">
+        <div className="max-w-[760px] mx-auto text-center pt-16">
+          <Reveal {...FADE} delay={0.05}>
+            {t.rich('text3', {
+          s: (chunks) => <span className="type-eyebrow inline-block px-4 py-1.5 rounded-full text-white mb-8" style={{ background: 'linear-gradient(135deg, #4B4DF7 0%, #FF5F24 100%)' }}>{chunks}</span>,
+        })}</Reveal>
+
+          <HeroCopy className="mx-auto">
+            <Reveal
+              {...FADE}
+              delay={0.1}
+              as="h1"
+              className="text-[48px] md:text-[58px] font-semibold tracking-[-0.02em] text-[#0D0D0D] leading-[1.1] mb-6"
+            >
+              {t.rich('text4', {
+            s: (chunks) => <span className="block" style={{ background: 'linear-gradient(90deg, #4B4DF7, #FF5F24)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>{chunks}</span>,
+          })}</Reveal>
+
+            <Reveal
+              {...FADE}
+              delay={0.18}
+              as="p"
+              className="type-body hero-subtitle text-[#0D0D0D]/55 mb-4"
+            >
+              {t('text5')}</Reveal>
+          </HeroCopy>
+
+          <Reveal
+            {...FADE}
+            delay={0.24}
+            className="type-caption flex items-center justify-center gap-6 text-[#0D0D0D]/35 mb-12"
+          >
+            {t.rich('text6', {
+          s: (chunks) => <span>{chunks}</span>,
+          b: (chunks) => <strong className="text-[#0D0D0D]/55">{chunks}</strong>,
+          s2: (chunks) => <span className="w-px h-3 bg-[#0D0D0D]/15">{chunks}</span>,
+          s3: (chunks) => <span>{chunks}</span>,
+        })}</Reveal>
+
+            {/* Logo marquee */}
+            {(() => {
+              const logos: { src: string; alt: string; keepColor?: boolean; w?: number; h?: number }[] = [
+                { src: '/logos/intesa-sanpaolo.png', alt: 'Intesa Sanpaolo', w: 150, h: 40 },
+                { src: '/logos/webuild.svg', alt: 'Webuild', w: 120, h: 40 },
+                { src: '/logos/aeroporti-di-roma.svg', alt: 'Aeroporti di Roma', w: 140, h: 40 },
+                { src: '/logos/banca-di-asti.svg', alt: 'Banca di Asti', w: 140, h: 40 },
+                { src: '/logos/monte-paschi.avif', alt: 'Monte dei Paschi di Siena', keepColor: true, w: 120, h: 52 },
+                { src: '/logos/unicredit.png', alt: 'UniCredit', keepColor: true, w: 150, h: 40 },
+              ];
+              const bwStyle = { filter: 'brightness(0)', opacity: 0.55 } as const;
+              const colorStyle = { filter: 'grayscale(1)', opacity: 0.55 } as const;
+              const LogoSet = ({ ariaHidden }: { ariaHidden?: boolean }) => (
+                <div className="shrink-0 flex items-center gap-12" aria-hidden={ariaHidden || undefined}>
+                  {logos.map((logo, i) => (
+                    <div key={i} className="shrink-0 flex items-center justify-center" style={{ width: logo.w, height: logo.h }}>
+                      <img loading="lazy" decoding="async" src={logo.src} alt={ariaHidden ? '' : logo.alt} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', ...(logo.keepColor ? colorStyle : bwStyle) }} />
+                    </div>
+                  ))}
+                </div>
+              );
+              return (
+                <Reveal
+                  {...FADE}
+                  delay={0.27}
+                  className="relative overflow-hidden mb-10 mx-auto"
+                  style={{
+                    maxWidth: 700,
+                    maskImage: 'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
+                    WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
+                  }}
+                >
+                  <div className="lp-marquee flex items-center gap-12" style={{ width: 'max-content' }}>
+                    <LogoSet />
+                    <LogoSet ariaHidden />
+                  </div>
+                </Reveal>
+              );
+            })()}
+
+          <Reveal {...FADE} delay={0.3}>
+            <Button variant="primary" mode="light" onClick={scrollToForm}>
+              {t('text7')}</Button>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* STATS */}
+      <section className="pb-16 px-6 lg:px-10">
+        <div className="max-w-[1100px] mx-auto">
+          <Reveal {...FADE} className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {heroStats.map((s, i) => (
+              <div
+                key={i}
+                className="rounded-2xl bg-white border border-black/[0.06] p-6 text-center"
+                style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.05)' }}
+              >
+                <div
+                  className="font-display text-[2rem] font-semibold md:font-bold tracking-[-0.03em] mb-1.5"
+                  style={{ background: 'linear-gradient(135deg, #4B4DF7, #FF5F24)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
+                >
+                  {s.value}
+                </div>
+                <div className="type-caption text-[#0D0D0D]/45">{s.label}</div>
+              </div>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* WHAT'S INSIDE */}
+      <section className="py-16 px-6 lg:px-10 bg-white">
+        <div className="max-w-[1100px] mx-auto">
+          <Reveal {...FADE} className="text-center mb-12">
+            <h2 className="max-w-[880px] mx-auto text-[clamp(1.8rem,3.5vw,3rem)] font-semibold tracking-[-0.02em] text-[#0D0D0D] mb-3">
+              {t('heading')}</h2>
+            <p className="max-w-[880px] type-body text-[#0D0D0D]/45 mx-auto">
+              {t('body')}</p>
+          </Reveal>
+
+          <div className="grid md:grid-cols-3 gap-5">
+            {featureCards.map((f, i) => (
+              <Reveal
+                {...FADE}
+                delay={i * 0.08}
+                key={i}
+                className="rounded-2xl border border-black/[0.07] bg-[#F8F8FA] p-7"
+              >
+                <div
+                  className="w-10 h-10 rounded-xl flex items-center justify-center mb-5 text-white"
+                  style={{ background: 'linear-gradient(135deg, #4B4DF7, #FF5F24)' }}
+                >
+                  {f.icon}
+                </div>
+                <h3 className="text-[15px] font-semibold text-[#0D0D0D] mb-2 leading-snug">{f.title}</h3>
+                <p className="type-body-sm text-[#0D0D0D]/50">{f.desc}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FORM SECTION */}
+      <section className="py-20 px-6 lg:px-10 bg-[#F8F8FA]">
+        <div className="max-w-[1100px] mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            {/* Left */}
+            <Reveal {...FADE}>
+              <h2 className="max-w-[880px] text-[clamp(1.8rem,4vw,3rem)] font-semibold tracking-[-0.02em] text-[#0D0D0D] leading-[1.15] mb-6">
+                {t('heading2')}</h2>
+              <ul className="space-y-3 mb-8">
+                {[
+                  'La classificazione AI Act e gli obblighi reali per le banche deployer',
+                  'Perché il rischio reputazionale pesa più della sanzione del 3%',
+                  'I 3 criteri per valutare se un sistema AI è davvero conforme',
+                  'Come HR e Compliance devono collaborare per essere conformi',
+                  '3 domande strategiche per il tuo comitato di direzione',
+                ].map((item, i) => (
+                  <li key={i} className="type-body-sm flex items-start gap-3 text-[#0D0D0D]/60">
+                    <div
+                      className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
+                      style={{ background: 'linear-gradient(135deg, #4B4DF7, #FF5F24)' }}
+                    >
+                      <Check width={10} height={10} color="white" strokeWidth={3} />
+                    </div>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="type-caption flex items-center gap-2 text-[#0D0D0D]/30">
+                <Lock width={13} height={13} strokeWidth={2} />
+                {tl('dataSafe')}
+              </p>
+            </Reveal>
+
+            {/* Right: Form */}
+            <Reveal
+              {...FADE}
+              delay={0.1}
+              ref={formRef}
+              className="rounded-2xl bg-white border border-black/[0.08] p-8 lg:p-10"
+              style={{ boxShadow: '0 4px 24px rgba(0,0,0,0.07)' }}
+            >
+              <h3 className="text-[17px] font-semibold text-[#0D0D0D] mb-1">{t('heading3')}</h3>
+              <p className="type-body-sm text-[#0D0D0D]/35 mb-7">{t('body2')}</p>
+
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label className="type-caption block font-medium text-[#0D0D0D]/60 mb-1.5">
+                    {t.rich('label', {
+          s: (chunks) => <span className="text-red-400">{chunks}</span>,
+        })}</label>
+                  <input
+                    type="text"
+                    placeholder={t('label4')}
+                    value={form.nome}
+                    onChange={e => { setForm(f => ({ ...f, nome: e.target.value })); setErrors(er => ({ ...er, nome: '' })); }}
+                    className="type-body-sm w-full px-4 py-2.5 rounded-lg border text-[#0D0D0D] outline-none focus-visible:ring-2 focus-visible:ring-[#4B4DF7]/60 focus-visible:border-[#4B4DF7] transition-all"
+                    style={{ borderColor: errors.nome ? '#EF4444' : 'rgba(0,0,0,0.12)', background: '#FAFAFA' }}
+                  />
+                  {errors.nome && <p className="type-caption text-red-500 mt-1">{errors.nome}</p>}
+                </div>
+
+                <div>
+                  <label className="type-caption block font-medium text-[#0D0D0D]/60 mb-1.5">
+                    {t.rich('label2', {
+          s: (chunks) => <span className="text-red-400">{chunks}</span>,
+        })}</label>
+                  <input
+                    type="text"
+                    placeholder={t('label5')}
+                    value={form.cognome}
+                    onChange={e => { setForm(f => ({ ...f, cognome: e.target.value })); setErrors(er => ({ ...er, cognome: '' })); }}
+                    className="type-body-sm w-full px-4 py-2.5 rounded-lg border text-[#0D0D0D] outline-none focus-visible:ring-2 focus-visible:ring-[#4B4DF7]/60 focus-visible:border-[#4B4DF7] transition-all"
+                    style={{ borderColor: errors.cognome ? '#EF4444' : 'rgba(0,0,0,0.12)', background: '#FAFAFA' }}
+                  />
+                  {errors.cognome && <p className="type-caption text-red-500 mt-1">{errors.cognome}</p>}
+                </div>
+
+                <div>
+                  <label className="type-caption block font-medium text-[#0D0D0D]/60 mb-1.5">
+                    {t.rich('label3', {
+          s: (chunks) => <span className="text-red-400">{chunks}</span>,
+        })}</label>
+                  <input
+                    type="email"
+                    placeholder={t('label6')}
+                    value={form.email}
+                    onChange={e => { setForm(f => ({ ...f, email: e.target.value })); setErrors(er => ({ ...er, email: '' })); }}
+                    className="type-body-sm w-full px-4 py-2.5 rounded-lg border text-[#0D0D0D] outline-none focus-visible:ring-2 focus-visible:ring-[#4B4DF7]/60 focus-visible:border-[#4B4DF7] transition-all"
+                    style={{ borderColor: errors.email ? '#EF4444' : 'rgba(0,0,0,0.12)', background: '#FAFAFA' }}
+                  />
+                  {errors.email && <p className="type-caption text-red-500 mt-1">{errors.email}</p>}
+                  {!errors.email && <p className="type-caption text-[#0D0D0D]/25 mt-1">{t('body5')}</p>}
+                </div>
+
+                <Button
+                  type="submit"
+                  variant="primary"
+                  mode="light"
+                  disabled={submitting}
+                  className="w-full"
+                  icon={submitting ? null : undefined}
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="animate-spin" width={16} height={16} />{tl('loading')}</>
+                  ) : (
+                    'Scarica il Report'
+                  )}
+                </Button>
+                {submitError && <p role="alert" className="type-caption text-red-500 mt-1">{t('submitError')}</p>}
+              </form>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="py-6 px-6 lg:px-10 bg-white border-t border-black/[0.06]">
+        <div className="max-w-[1100px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <SkillvueIcon size={20} />
+            <span className="type-caption text-[#0D0D0D]/30">{tl('copyright', { year: new Date().getFullYear() })}</span>
+          </div>
+          <div className="type-caption flex items-center gap-5">
+            <Button asChild variant="tertiary" mode="light" icon={null} className="type-caption">
+              {t.rich('text9', {
+          a: (chunks) => <a href={href('privacy-policy', 'it')}>{chunks}</a>,
+        })}</Button>
+            <Button asChild variant="tertiary" mode="light" icon={null} className="type-caption">
+              {t.rich('text10', {
+          a: (chunks) => <a href="https://www.skillvue.ai">{chunks}</a>,
+        })}</Button>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+// ─── LAYER 2: WHITEPAPER DOCUMENT ─────────────────────────────────────────────
+
+function StatBox({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="rounded-xl border border-black/[0.08] bg-white p-5 text-center">
+      <div
+        className="font-display text-[1.9rem] font-bold tracking-[-0.03em] mb-1"
+        style={{ background: 'linear-gradient(135deg, #4B4DF7, #FF5F24)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
+      >
+        {value}
+      </div>
+      <div className="type-caption text-[#0D0D0D]/45">{label}</div>
+    </div>
+  );
+}
+
+function Quote({ children, source }: { children: React.ReactNode; source?: string }) {
+  return (
+    <div
+      className="rounded-xl p-6 my-8"
+      style={{ borderLeft: '3px solid', borderImage: 'linear-gradient(180deg, #4B4DF7, #FF5F24) 1', background: 'rgba(75,77,247,0.03)' }}
+    >
+      <p className="type-body text-[#0D0D0D]/60 italic mb-2">{children}</p>
+      {source && <p className="type-caption text-[#0D0D0D]/35">— {source}</p>}
+    </div>
+  );
+}
+
+function SectionHeading({ num, title }: { num?: string; title: string }) {
+  return (
+    <div className="mt-12 mb-5">
+      <div className="w-8 h-0.5 rounded mb-3" style={{ background: 'linear-gradient(90deg, #4B4DF7, #FF5F24)' }} />
+      <h2 className="max-w-[880px] text-[1.5rem] font-semibold tracking-[-0.03em] text-[#0D0D0D]">
+        {num && <span className="mr-1">{num}.</span>}{title}
+      </h2>
+    </div>
+  );
+}
+
+function SubHeading({ title }: { title: string }) {
+  return (
+    <h3
+      className="text-[14px] font-semibold mb-2 mt-6"
+      style={{ background: 'linear-gradient(90deg, #4B4DF7, #FF5F24)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
+    >
+      {title}
+    </h3>
+  );
+}
+
+function Para({ children }: { children: React.ReactNode }) {
+  return <p className="type-body-sm text-[#0D0D0D]/70 mb-4">{children}</p>;
+}
+
+function InfoBox({ title, children, accent = false }: { title: string; children: React.ReactNode; accent?: boolean }) {
+  return (
+    <div
+      className="rounded-xl p-6 my-6"
+      style={{ border: `1px solid ${accent ? 'rgba(255,85,36,0.2)' : 'rgba(75,77,247,0.2)'}`, background: accent ? 'rgba(255,85,36,0.03)' : 'rgba(75,77,247,0.04)' }}
+    >
+      <p
+        className="type-eyebrow mb-3"
+        style={{ background: 'linear-gradient(90deg, #4B4DF7, #FF5F24)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
+      >
+        {title}
+      </p>
+      <div className="type-body-sm text-[#0D0D0D]/65">{children}</div>
+    </div>
+  );
+}
+
+function NumberedItem({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+  return (
+    <div className="flex gap-3 mb-5">
+      <div
+        className="type-caption w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-white font-bold"
+        style={{ background: 'linear-gradient(135deg, #4B4DF7, #FF5F24)' }}
+      >
+        {n}
+      </div>
+      <div>
+        <p
+          className="type-body-sm font-bold mb-1"
+          style={{ background: 'linear-gradient(90deg, #4B4DF7, #FF5F24)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
+        >
+          {title}
+        </p>
+        <p className="type-body-sm text-[#0D0D0D]/65">{children}</p>
+      </div>
+    </div>
+  );
+}
+
+function WhitepaperLayer() {
+  const t = useTranslations('lp.ai-act-banking');
+  const tl = useTranslations('shared.lp');
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  return (
+    <div style={{ background: '#F5F5F7', minHeight: '100vh' }}>
+      {/* Top gradient bar */}
+      <div className="h-1.5 w-full" style={{ background: 'linear-gradient(90deg, #4B4DF7 0%, #FF5F24 100%)' }} />
+
+      {/* Navbar */}
+      <nav
+        className="sticky top-0 z-40 flex items-center justify-between px-6 lg:px-10 py-3.5 bg-white"
+        style={{ borderBottom: '1px solid rgba(0,0,0,0.07)', boxShadow: '0 1px 8px rgba(0,0,0,0.04)' }}
+      >
+        <div className="flex items-center gap-2.5">
+          <SkillvueIcon size={24} />
+          <span className="type-body-sm font-bold text-[#0D0D0D]">{t('text11')}</span>
+        </div>
+        <div className="flex items-center gap-3">
+          <Button asChild variant="secondary" mode="light">
+            <a
+              href="/WP-B1-ITA.pdf"
+              download="AI-Act-compliant-Banking-Skillvue.pdf"
+            >
+              <Download aria-hidden="true" />{tl('downloadPdf')}</a>
+          </Button>
+          <Button asChild variant="primary" mode="light">
+            <a
+              href="https://www.skillvue.ai/contact-us"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {tl('contact')}
+              <ArrowRight aria-hidden="true" />
+            </a>
+          </Button>
+        </div>
+      </nav>
+
+      {/* Document */}
+      <div className="max-w-[760px] mx-auto px-6 py-12">
+        <div className="bg-white rounded-2xl shadow-sm overflow-hidden" style={{ border: '1px solid rgba(0,0,0,0.07)' }}>
+
+          {/* Document Cover */}
+          <div className="px-10 pt-12 pb-8 text-center border-b border-black/[0.06]">
+            <span
+              className="type-eyebrow inline-block px-4 py-1.5 rounded-full text-white mb-7"
+              style={{ background: 'linear-gradient(135deg, #4B4DF7 0%, #FF5F24 100%)' }}
+            >
+              {t('text12')}</span>
+            <h1 className="text-[48px] md:text-[58px] font-semibold tracking-[-0.03em] text-[#0D0D0D] leading-[1.1] mb-2">
+              {t.rich('heading4', {
+          s: (chunks) => <span className="block" style={{ background: 'linear-gradient(90deg, #4B4DF7, #FF5F24)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>{chunks}</span>,
+        })}</h1>
+            <div className="w-10 h-px mx-auto mb-5 mt-5" style={{ background: 'linear-gradient(90deg, #4B4DF7, #FF5F24)' }} />
+            <p className="type-body-sm text-[#0D0D0D]/40">
+              {t.rich('body6', {
+          i: (chunks) => <em>{chunks}</em>,
+          i2: (chunks) => <em>{chunks}</em>,
+        })}</p>
+            <p className="type-body-sm text-[#0D0D0D]/40 mt-1">{t.rich('body7', {
+          i: (chunks) => <em>{chunks}</em>,
+        })}</p>
+            <p className="type-body-sm text-[#0D0D0D]/40 mt-1">
+              {t.rich('body8', {
+          s: (chunks) => <span style={{ background: 'linear-gradient(90deg, #4B4DF7, #FF5F24)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', fontWeight: 600 }}>{chunks}</span>,
+        })}</p>
+          </div>
+
+          {/* Document Body */}
+          <div className="px-10 py-10">
+
+            <InfoBox title={t('heading6')}>
+              <p>
+                {t.rich('body9', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          b2: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          b3: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</p>
+            </InfoBox>
+
+            <div className="grid grid-cols-2 gap-4 my-8">
+              <StatBox value="2026" label={t('label7')} />
+              <StatBox value="68%" label={t('label8')} />
+              <StatBox value="3%" label={t('label9')} />
+              <StatBox value="0,38" label={t('label10')} />
+            </div>
+
+            {/* Systems exposure chart */}
+            <div className="rounded-xl border border-black/[0.08] bg-[#F8F8FA] p-6 my-8">
+              <p className="type-body-sm font-bold text-[#0D0D0D]/60 uppercase mb-1">
+                {t('body10')}</p>
+              <p className="type-caption text-[#0D0D0D]/35 italic mb-5">{t('body11')}</p>
+              <div className="space-y-3">
+                {[
+                  { label: 'Tool di screening CV', pct: 90, color: '#FF6550' },
+                  { label: 'Test attitudinali con AI scoring', pct: 85, color: '#4B4DF7' },
+                  { label: 'Piattaforme video-intervista', pct: 75, color: '#9B59B6' },
+                  { label: 'Chatbot di pre-screening', pct: 60, color: '#FFB74B' },
+                ].map((item, i) => (
+                  <div key={i}>
+                    <div className="type-caption flex justify-between mb-1">
+                      <span className="text-[#0D0D0D]/55">{item.label}</span>
+                      <span className="font-semibold" style={{ color: item.color }}>{item.pct}%</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-black/[0.06] overflow-hidden">
+                      <div className="h-full rounded-full" style={{ width: `${item.pct}%`, background: item.color }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <SectionHeading num="1" title={t('heading7')} />
+            <Para>
+              {t.rich('text13', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</Para>
+            <Para>
+              {t.rich('text14', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</Para>
+
+            <InfoBox title={t('heading8')}>
+              <p>
+                {t.rich('body12', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</p>
+            </InfoBox>
+
+            <SectionHeading num="2" title={t('heading9')} />
+            <Para>
+              {t.rich('text15', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</Para>
+            <Para>
+              {t.rich('text16', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          b2: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          b3: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          b4: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</Para>
+            <Para>
+              {t.rich('text17', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          b2: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          b3: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</Para>
+
+            {/* Predictive validity chart */}
+            <div className="rounded-xl border border-black/[0.08] bg-[#F8F8FA] p-6 my-8">
+              <p className="type-body-sm font-bold text-[#0D0D0D]/60 uppercase mb-1">
+                {t('body13')}</p>
+              <p className="type-caption text-[#0D0D0D]/35 italic mb-5">
+                {t('body14')}</p>
+              <div className="space-y-4">
+                {[
+                  { label: 'Colloquio non strutturato', val: 0.38, pct: 38, color: '#FF6550' },
+                  { label: 'Valutazione comportamentale strutturata', val: 0.54, pct: 54, color: '#4B4DF7' },
+                ].map((item, i) => (
+                  <div key={i}>
+                    <div className="type-body-sm flex justify-between mb-1.5">
+                      <span className="text-[#0D0D0D]/60">{item.label}</span>
+                      <span className="font-bold" style={{ color: item.color }}>{item.val}</span>
+                    </div>
+                    <div className="h-8 rounded-lg bg-black/[0.05] overflow-hidden flex items-center">
+                      <div
+                        className="h-full rounded-lg flex items-center justify-center"
+                        style={{ width: `${item.pct}%`, background: item.color }}
+                      >
+                        <span className="type-caption text-white font-bold">{item.val}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <SectionHeading num="3" title={'Cosa significa davvero "high-risk AI compliance" per chi seleziona'} />
+
+            <Quote source="McKinsey Global Institute, The State of AI in 2024">
+              {t('text18')}</Quote>
+
+            <Para>
+              {t.rich('text19', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</Para>
+
+            <SubHeading title={t('heading10')} />
+            <Para>
+              {t.rich('text20', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</Para>
+
+            <SubHeading title={t('heading11')} />
+            <Para>
+              {t.rich('text21', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</Para>
+            <Para>
+              {t.rich('text22', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          b2: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</Para>
+
+            <SubHeading title={t('heading12')} />
+            <Para>
+              {t.rich('text23', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</Para>
+
+            {/* Three pillars */}
+            <div className="grid grid-cols-3 gap-3 my-8">
+              {[
+                { n: '01', label: 'Explainability per decisioni', sub: 'Art. 13 · Trasparenza' },
+                { n: '02', label: 'Human-in-the-loop', sub: 'Art. 14 · Supervisione umana' },
+                { n: '03', label: 'Bias testing documentato', sub: 'Art. 9-10 · Rischi e Dati' },
+              ].map((p, i) => (
+                <div key={i} className="rounded-xl border border-black/[0.08] bg-[#F8F8FA] p-4 text-center">
+                  <div
+                    className="font-display text-[1.4rem] font-bold mb-1"
+                    style={{ background: 'linear-gradient(135deg, #4B4DF7, #FF5F24)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
+                  >
+                    {p.n}
+                  </div>
+                  <p className="type-caption font-bold text-[#0D0D0D]/70 mb-1">{p.label}</p>
+                  <p className="type-eyebrow text-[#0D0D0D]/35">{p.sub}</p>
+                </div>
+              ))}
+            </div>
+
+            <InfoBox title={t('heading13')} accent>
+              <p>
+                {t.rich('body15', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          b2: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          b3: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</p>
+            </InfoBox>
+
+            <SectionHeading num="4" title={t('heading14')} />
+            <Para>
+              {t('text24')}</Para>
+            <Para>
+              {t.rich('text25', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</Para>
+            <Para>
+              {t.rich('text26', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</Para>
+
+            <Quote source="Deloitte, Global Human Capital Trends 2025">
+              {t('text27')}</Quote>
+
+            <SectionHeading num="5" title={t('heading15')} />
+            <Para>
+              {t('text28')}</Para>
+
+            <NumberedItem n={1} title={t('heading16')}>
+              {t.rich('text29', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          b2: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</NumberedItem>
+
+            <NumberedItem n={2} title={t('heading17')}>
+              {t.rich('text30', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</NumberedItem>
+
+            <NumberedItem n={3} title={t('heading18')}>
+              {t.rich('text31', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</NumberedItem>
+
+            {/* Retention chart */}
+            <div className="rounded-xl border border-black/[0.08] bg-[#F8F8FA] p-6 my-8">
+              <p className="type-body-sm font-bold text-[#0D0D0D]/60 uppercase mb-1">
+                {t('body16')}</p>
+              <p className="type-caption text-[#0D0D0D]/35 italic mb-6">
+                {t('body17')}</p>
+              <div className="flex items-end justify-center gap-12">
+                <div className="text-center">
+                  <div className="w-20 mx-auto rounded-t-lg mb-2" style={{ height: '88px', background: '#FF6550' }} />
+                  <div className="font-display text-[1.6rem] font-bold text-[#FF6550]">62%</div>
+                  <div className="type-caption text-[#0D0D0D]/40 mt-1">{t.rich('text32', {
+          br: () => <br />,
+        })}</div>
+                </div>
+                <div className="text-center">
+                  <div className="w-20 mx-auto rounded-t-lg mb-2" style={{ height: '121px', background: '#4B4DF7' }} />
+                  <div className="font-display text-[1.6rem] font-bold text-[#4B4DF7]">85%</div>
+                  <div className="type-caption text-[#0D0D0D]/40 mt-1">{t.rich('text33', {
+          br: () => <br />,
+        })}</div>
+                </div>
+              </div>
+            </div>
+
+            <InfoBox title={t('heading19')}>
+              <p>
+                {t.rich('body18', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</p>
+            </InfoBox>
+
+            <SectionHeading num="6" title={t('heading20')} />
+            <Para>
+              {t('text34')}</Para>
+            <Para>
+              {t.rich('text35', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          b2: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</Para>
+            <Para>
+              {t.rich('text36', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          b2: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</Para>
+
+            <div className="rounded-xl border border-black/[0.08] p-6 my-8 text-center">
+              <div className="flex items-center justify-center gap-6">
+                <p className="font-display text-[1.15rem] font-bold italic" style={{ background: 'linear-gradient(135deg, #4B4DF7, #FF5F24)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+                  {t.rich('body19', {
+          br: () => <br />,
+        })}</p>
+                <span className="font-display text-[1.5rem] font-bold" style={{ background: 'linear-gradient(135deg, #4B4DF7, #FF5F24)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>=</span>
+                <p className="font-display text-[1.15rem] font-bold italic" style={{ background: 'linear-gradient(135deg, #4B4DF7, #FF5F24)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+                  {t.rich('body20', {
+          br: () => <br />,
+        })}</p>
+              </div>
+              <p className="type-caption text-[#0D0D0D]/35 italic mt-3">
+                {t('body21')}</p>
+            </div>
+
+            <Para>
+              {t.rich('text37', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</Para>
+            <Para>
+              {t('text38')}</Para>
+
+            {/* Economics summary */}
+            <div className="rounded-xl border border-black/[0.08] bg-[#F8F8FA] p-6 my-8">
+              <p className="type-eyebrow mb-4" style={{ background: 'linear-gradient(90deg, #4B4DF7, #FF5F24)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+                {t('body22')}</p>
+              <ul className="type-body-sm space-y-2 text-[#0D0D0D]/65">
+                <li>{t.rich('item', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          s: (chunks) => <span style={{ color: '#4B4DF7', fontWeight: 700 }}>{chunks}</span>,
+        })}</li>
+                <li>{t.rich('item2', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          s: (chunks) => <span style={{ color: '#4B4DF7', fontWeight: 700 }}>{chunks}</span>,
+        })}</li>
+                <li>{t.rich('item3', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          s: (chunks) => <span style={{ color: '#FF6550', fontWeight: 700 }}>{chunks}</span>,
+        })}</li>
+                <li>{t.rich('item4', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          s: (chunks) => <span style={{ color: '#FF6550', fontWeight: 700 }}>{chunks}</span>,
+        })}</li>
+                <li>{t.rich('item5', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          s: (chunks) => <span style={{ color: '#FF6550', fontWeight: 700 }}>{chunks}</span>,
+        })}</li>
+              </ul>
+            </div>
+
+            <SectionHeading title={t('heading21')} />
+            <Para>
+              {t.rich('text39', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          b2: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</Para>
+
+            <NumberedItem n={1} title={t('heading22')}>
+              {t.rich('text40', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          b2: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</NumberedItem>
+
+            <NumberedItem n={2} title={t('heading23')}>
+              {t.rich('text41', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          b2: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</NumberedItem>
+
+            <NumberedItem n={3} title={t('heading24')}>
+              {t.rich('text42', {
+          b: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+          b2: (chunks) => <strong className="text-[#0D0D0D]/80">{chunks}</strong>,
+        })}</NumberedItem>
+
+            <Quote>
+              {t('text43')}</Quote>
+
+            {/* Next step */}
+            <div className="mt-10 pt-8 border-t border-black/[0.07]">
+              <h3 className="text-[1rem] font-semibold text-[#0D0D0D] mb-3">{t('heading5')}</h3>
+              <Para>
+                {t('text44')}</Para>
+              <Button asChild variant="primary" mode="light">
+                <a
+                  href="https://www.skillvue.ai/contact-us"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {tl('exploratoryCall')}
+                  <ArrowRight aria-hidden="true" />
+                </a>
+              </Button>
+            </div>
+
+            {/* Sources */}
+            <div className="mt-10 pt-6 border-t border-black/[0.07]">
+              <p className="type-eyebrow text-[#0D0D0D]/30 mb-3">{t('body23')}</p>
+              <ul className="type-caption space-y-1.5 text-[#0D0D0D]/35 italic">
+                <li>{t('item6')}</li>
+                <li>{t('item7')}</li>
+                <li>{t('item8')}</li>
+                <li>{t('item9')}</li>
+                <li>{t('item10')}</li>
+                <li>{t('item11')}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="py-6 px-6 lg:px-10 border-t border-black/[0.06] bg-white mt-8">
+        <div className="max-w-[760px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <SkillvueIcon size={20} />
+            <span className="type-caption text-[#0D0D0D]/30">{tl('copyright', { year: new Date().getFullYear() })}</span>
+          </div>
+          <div className="type-caption flex items-center gap-5">
+            <Button asChild variant="tertiary" mode="light" icon={null} className="type-caption">
+              {t.rich('text45', {
+          a: (chunks) => <a href={href('privacy-policy', 'it')}>{chunks}</a>,
+        })}</Button>
+            <Button asChild variant="tertiary" mode="light" icon={null} className="type-caption">
+              {t.rich('text46', {
+          a: (chunks) => <a href="https://www.skillvue.ai">{chunks}</a>,
+        })}</Button>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+
+export default function AIActBankingPage() {
+  const [unlocked, setUnlocked] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('access') === 'true') {
+        setUnlocked(true);
+      }
+    }
+  }, []);
+
+  return (
+    <>
+        {unlocked ? (
+          <Reveal y={0} duration={0.4} key="wp">
+            <WhitepaperLayer />
+          </Reveal>
+        ) : (
+          <Reveal y={0} duration={0.4} key="vetrina">
+            <VetrinaLayer onUnlock={() => setUnlocked(true)} />
+          </Reveal>
+        )}
+    </>
+  );
+}

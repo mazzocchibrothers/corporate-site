@@ -1,8 +1,12 @@
+'use client';
+
 import React from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import { ArrowRight } from 'lucide-react';
-import { useLanguage } from '@/i18n/LanguageContext';
-import { Button } from '@/components/ui/button';
+import { Button, SECONDARY_ON_LIGHT } from '@/components/ui/button';
 import LiteYouTubeEmbed from '@/components/landing/LiteYouTubeEmbed';
+import { href } from '@/i18n/routes';
+import { HeroCopy } from '@/components/ui/hero-copy';
 
 const clientLogos = [
   { name: 'Unicredit', src: '/logos/client-unicredit.svg', width: 221 },
@@ -15,25 +19,27 @@ const clientLogos = [
   { name: 'Lagardère', src: '/logos/client-lagardere.svg', width: 115 },
   { name: 'Nespresso', src: '/logos/client-nespresso.svg', width: 151 },
   { name: 'Tecnomat', src: '/logos/client-tecnomat.svg', width: 150 },
-  { name: 'Avolta', src: '/logos/client-avolta.svg', width: 155 },
-  { name: 'Europ Assistance', src: '/logos/client-europ-assistance.svg?v=2', width: 112 },
+  // The wide wordmarks sit a step smaller (h-5, 20px) than the rest.
+  { name: 'Avolta', src: '/logos/client-avolta.svg', width: 97, height: 20, className: 'h-5' },
+  // Redion: the file keeps its old name, commit 8228ad4 replaced its artwork.
+  { name: 'Redion', src: '/logos/client-europ-assistance.svg?v=2', width: 116, height: 20, className: 'h-5' },
 ];
 
-const trustLogosIt = clientLogos;
-const trustLogosEn = clientLogos;
 
 export default function HeroSection() {
-  const { t, lang } = useLanguage();
-  const baseLogos = lang === 'en' ? trustLogosEn : trustLogosIt;
+  const lang = useLocale();
+  const t = useTranslations('home');
   // Repeat the set so the marquee track is always wider than any viewport,
-  // eliminating any visible gap before the duplicate kicks in.
-  const trustLogos = [...baseLogos, ...baseLogos];
+  // eliminating any visible gap before the duplicate kicks in. The two locales
+  // used to pick from `trustLogosEn` / `trustLogosIt`; both were assigned the
+  // same array, so the branch chose between a value and itself.
+  const trustLogos = [...clientLogos, ...clientLogos];
 
   return (
     <section
       id="hero"
       data-testid="hero-section"
-      className="relative overflow-hidden flex flex-col justify-between pt-[80px]"
+      className="section-light relative overflow-hidden flex flex-col justify-between pt-[80px]"
       style={{ width: '100%', minHeight: '100vh' }}
     >
       {/* Hero content. layered above */}
@@ -52,42 +58,55 @@ export default function HeroSection() {
                 }}
               />
 
-              <h1
-                className="hero-fade-up relative text-[48px] md:text-[clamp(2.5rem,4.6vw,4rem)] font-semibold tracking-[-0.02em] text-white"
-                style={{ lineHeight: 1.08, textShadow: '0 2px 20px rgba(0,0,0,0.3)' }}
-              >
-                {lang === 'en' ? (
-                  <>
-                    <span className="md:whitespace-nowrap">The Skills</span><br />
-                    <span className="italic font-bold gradient-text md:whitespace-nowrap">Operating System</span><br />
-                    <span className="md:whitespace-nowrap">for your organization</span>
-                  </>
-                ) : (
-                  <>
-                    Lo <span className="italic font-bold gradient-text">Skills OS</span><br />
-                    della tua organizzazione
-                  </>
-                )}
-              </h1>
-              <p
-                className="hero-fade-up hero-delay-1 relative text-[15px] md:text-[17px] text-white/75 leading-[1.65] mt-6 md:mt-8 max-w-lg md:max-w-xl font-normal md:font-light"
-                style={{ textShadow: '0 1px 8px rgba(0,0,0,0.2)' }}
-              >
-                {lang === 'en'
-                  ? 'Skillvue is the objective skills data layer for your enterprise, tailored to your competency framework, grounded in science, scaled by AI, embedded into the HR systems you already run, so every talent decision, from hiring to transformation, is finally the right one.'
-                  : 'Skillvue mappa, misura e riporta dati oggettivi sulle competenze: costruito sul tuo framework interno, fondato sulla scienza, potenziato dall’AI e integrato nei sistemi HR che già utilizzi, per trasformare ogni decisione sul talento, dall’assunzione allo sviluppo.'}
-              </p>
+              <HeroCopy>
+                <h1
+                  className="hero-fade-up relative text-[48px] md:text-[58px] font-semibold tracking-[-0.02em] text-[#121212]"
+                  style={{ lineHeight: 1.1 }}
+                >
+                  {/* Two accent tags, not one: the English headline sets its
+                      span to md:whitespace-nowrap and the Italian one does not,
+                      and a single handler quietly gave the class to both. On the
+                      light hero the accent has no gradient and no italic: the
+                      phrase is #121212 like the rest. */}
+                  {t.rich('hero.heading', {
+                    l: (chunks) => <span className="md:whitespace-nowrap">{chunks}</span>,
+                    g: (chunks) => (
+                      <span className="font-semibold md:whitespace-nowrap">{chunks}</span>
+                    ),
+                    gw: (chunks) => <span className="font-semibold">{chunks}</span>,
+                    // The Italian "Il" sits inside the accent span; it used to be painted
+                    // white out of the gradient and now simply matches the heading.
+                    // `m` keeps "Il Sistema Operativo" on one line on desktop.
+                    w: (chunks) => <span className="[-webkit-text-fill-color:#121212]">{chunks}</span>,
+                    m: (chunks) => <span className="md:whitespace-nowrap">{chunks}</span>,
+                    br: () => <br />,
+                  })}
+                </h1>
+                <p
+                  className="type-body hero-subtitle hero-fade-up hero-delay-1 relative text-[#4B4B4B] mt-6 md:mt-8"
+                >
+                  {t('hero.body')}
+                </p>
+              </HeroCopy>
 
               <div className="hero-fade-up hero-delay-1 relative flex flex-wrap items-center gap-4 mt-8 md:mt-10">
-                <Button asChild variant="primary" mode="dark">
-                  <a href={lang === 'it' ? '/prenota-incontro' : '/book-meeting'} data-testid="hero-book-demo">
-                    {t('Book a Demo')}
+                <Button asChild variant="primary" mode="light">
+                  <a href={href('book-meeting', lang)} data-testid="hero-book-demo">
+                    {t('hero.cta2')}
                     <ArrowRight aria-hidden="true" />
                   </a>
                 </Button>
-                <Button asChild variant="secondary" mode="dark">
-                  <a href="/science" data-testid="hero-our-science">
-                    {t('See the Science')}
+                <Button asChild variant="secondary" mode="light" className={SECONDARY_ON_LIGHT}>
+                  <a href={href('science', lang)} data-testid="hero-our-science">{t('hero.cta')}</a>
+                </Button>
+              </div>
+
+              {/* A text link, not a third button: the lightweight secondary action. */}
+              <div className="hero-fade-up hero-delay-1 relative mt-8">
+                <Button asChild variant="tertiary" mode="light">
+                  <a href={href('roi-calculator', lang)} data-testid="hero-roi-calculator">
+                    {t('hero.roiLink')}
+                    <ArrowRight aria-hidden="true" />
                   </a>
                 </Button>
               </div>
@@ -96,12 +115,12 @@ export default function HeroSection() {
             {/* RIGHT. Product video — slightly larger */}
             <div className="hero-video-in hero-delay-2 lg:col-span-6 lg:-mr-8">
               <div
-                className="relative rounded-2xl overflow-hidden border border-white/10 aspect-video bg-[#0d0d1f]"
-                style={{ boxShadow: '0 20px 60px -15px rgba(75, 77, 247, 0.45), 0 0 0 1px rgba(255,255,255,0.05)' }}
+                className="relative rounded-2xl overflow-hidden border border-[#e5e7eb] aspect-video bg-[#0d0d1f]"
+                style={{ boxShadow: '0 24px 48px -24px rgba(18,18,18,0.18)' }}
               >
                 <LiteYouTubeEmbed
                   videoId="g2Ju7COKZrM"
-                  title="Skillvue product video"
+                  title={t('hero.videoTitle')}
                   className="absolute inset-0 w-full h-full"
                 />
               </div>
@@ -118,26 +137,21 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Trust bar. infinite marquee with glassmorphic blur */}
+      {/* Trust bar. infinite marquee; logos drawn black at reduced opacity */}
       <div className="hero-fade-in hero-delay-3 relative z-10 overflow-hidden">
         <div
           className="flex items-center h-[60px] md:h-[80px]"
           style={{
-            backdropFilter: 'blur(20px)',
-            WebkitBackdropFilter: 'blur(20px)',
-            backgroundColor: 'rgba(0, 0, 0, 0.35)',
-            borderTop: '1px solid rgba(255,255,255,0.08)',
-            borderBottom: '1px solid rgba(255,255,255,0.04)',
+            backgroundColor: '#ffffff',
+            borderTop: '1px solid #e5e7eb',
+            borderBottom: '1px solid #e5e7eb',
           }}
         >
           {/* Fixed label. hidden on mobile, visible from md up */}
           <div className="hidden md:flex shrink-0 pl-8 lg:pl-12 pr-12 z-10 relative items-center h-full">
             <span
-              className="inline-flex items-center px-6 py-2.5 text-[15px] text-white/70 whitespace-nowrap"
-              style={{ fontWeight: 300, letterSpacing: '0.02em' }}
-            >
-              {t('Our Customers')}
-            </span>
+              className="type-body inline-flex items-center px-6 py-2.5 text-[#4B4B4B] whitespace-nowrap"
+            >{t('hero.text')}</span>
           </div>
 
           {/* Scrolling marquee with mask fade on both edges */}
@@ -161,9 +175,9 @@ export default function HeroSection() {
                       src={logo.src}
                       alt={logo.name}
                       width={logo.width}
-                      height={32}
-                      className="h-8 w-auto object-contain"
-                      style={{ filter: 'brightness(0) invert(1)' }}
+                      height={logo.height ?? 24}
+                      className={`${logo.className ?? 'h-6'} w-auto object-contain`}
+                      style={{ filter: 'brightness(0)' }}
                     />
                   </div>
                 ))}
@@ -176,9 +190,9 @@ export default function HeroSection() {
                       src={logo.src}
                       alt=""
                       width={logo.width}
-                      height={32}
-                      className="h-8 w-auto object-contain"
-                      style={{ filter: 'brightness(0) invert(1)' }}
+                      height={logo.height ?? 24}
+                      className={`${logo.className ?? 'h-6'} w-auto object-contain`}
+                      style={{ filter: 'brightness(0)' }}
                     />
                   </div>
                 ))}

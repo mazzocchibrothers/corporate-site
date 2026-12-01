@@ -1,0 +1,594 @@
+[
+  {
+    "id": "about",
+    "paths": {
+      "en": "/about",
+      "it": "/chi-siamo"
+    }
+  },
+  {
+    "id": "blog",
+    "paths": {
+      "en": "/blog",
+      "it": "/blog"
+    }
+  },
+  {
+    "id": "blog/accountability",
+    "paths": {
+      "en": "/blog/accountability",
+      "it": "/blog/accountability"
+    }
+  },
+  {
+    "id": "blog/attitude-vs-competence",
+    "paths": {
+      "en": "/blog/attitude-vs-competence",
+      "it": "/blog/attitude-vs-competence"
+    }
+  },
+  {
+    "id": "blog/corporate-onboarding",
+    "paths": {
+      "en": "/blog/corporate-onboarding",
+      "it": "/blog/corporate-onboarding"
+    }
+  },
+  {
+    "id": "blog/critical-thinking",
+    "paths": {
+      "en": "/blog/critical-thinking",
+      "it": "/blog/critical-thinking"
+    }
+  },
+  {
+    "id": "blog/managerial-skills",
+    "paths": {
+      "en": "/blog/managerial-skills",
+      "it": "/blog/managerial-skills"
+    }
+  },
+  {
+    "id": "blog/negotiation-techniques",
+    "paths": {
+      "en": "/blog/negotiation-techniques",
+      "it": "/blog/negotiation-techniques"
+    }
+  },
+  {
+    "id": "blog/newsletter-august-2026",
+    "paths": {
+      "en": "/blog/newsletter-august-2026",
+      "it": "/blog/newsletter-august-2026"
+    }
+  },
+  {
+    "id": "blog/newsletter-july-2026",
+    "paths": {
+      "en": "/blog/newsletter-july-2026",
+      "it": "/blog/newsletter-july-2026"
+    }
+  },
+  {
+    "id": "blog/newsletter-november-2026",
+    "paths": {
+      "en": "/blog/newsletter-november-2026",
+      "it": "/blog/newsletter-november-2026"
+    },
+    "noindex": true
+  },
+  {
+    "id": "blog/newsletter-october-2026",
+    "paths": {
+      "en": "/blog/newsletter-october-2026",
+      "it": "/blog/newsletter-october-2026"
+    },
+    "noindex": true
+  },
+  {
+    "id": "blog/newsletter-september-2026",
+    "paths": {
+      "en": "/blog/newsletter-september-2026",
+      "it": "/blog/newsletter-september-2026"
+    },
+    "noindex": true
+  },
+  {
+    "id": "blog/recruitment-biases",
+    "paths": {
+      "en": "/blog/recruitment-biases",
+      "it": "/blog/recruitment-biases"
+    }
+  },
+  {
+    "id": "blog/social-skills",
+    "paths": {
+      "en": "/blog/social-skills",
+      "it": "/blog/social-skills"
+    }
+  },
+  {
+    "id": "blog/talent-acquisition",
+    "paths": {
+      "en": "/blog/talent-acquisition",
+      "it": "/blog/talent-acquisition"
+    }
+  },
+  {
+    "id": "become-a-partner",
+    "paths": {
+      "en": "/become-a-partner",
+      "it": "/diventa-partner"
+    }
+  },
+  {
+    "id": "book-meeting",
+    "paths": {
+      "en": "/book-meeting",
+      "it": "/prenota-incontro"
+    }
+  },
+  {
+    "id": "careers",
+    "paths": {
+      "en": "/careers",
+      "it": "/lavora-con-noi"
+    }
+  },
+  {
+    "id": "customers",
+    "paths": {
+      "en": "/customers/customer-stories",
+      "it": "/clienti/storie-di-successo"
+    },
+    "redirectFrom": {
+      "en": "/customers",
+      "it": "/clienti"
+    }
+  },
+  {
+    "id": "customers/adr",
+    "paths": {
+      "en": "/customers/adr",
+      "it": "/clienti/adr"
+    }
+  },
+  {
+    "id": "customers/adr-2",
+    "paths": {
+      "en": "/customers/adr-2",
+      "it": "/clienti/adr-2"
+    },
+    "canonicalOf": "customers/adr"
+  },
+  {
+    "id": "customers/carrefour",
+    "paths": {
+      "en": "/customers/carrefour",
+      "it": "/clienti/carrefour"
+    }
+  },
+  {
+    "id": "customers/credem",
+    "paths": {
+      "en": "/customers/credem",
+      "it": "/clienti/credem"
+    }
+  },
+  {
+    "id": "customers/douglas",
+    "paths": {
+      "en": "/customers/douglas",
+      "it": "/clienti/douglas"
+    },
+    "noindex": true
+  },
+  {
+    "id": "customers/eataly",
+    "paths": {
+      "en": "/customers/eataly",
+      "it": "/clienti/eataly"
+    },
+    "noindex": true
+  },
+  {
+    "id": "customers/eataly-2",
+    "paths": {
+      "en": "/customers/eataly-2",
+      "it": "/clienti/eataly-2"
+    },
+    "canonicalOf": "customers/eataly",
+    "noindex": true
+  },
+  {
+    "id": "customers/eataly-3",
+    "paths": {
+      "en": "/customers/eataly-3",
+      "it": "/clienti/eataly-3"
+    },
+    "canonicalOf": "customers/eataly",
+    "noindex": true
+  },
+  {
+    "id": "customers/europ-assistance",
+    "paths": {
+      "en": "/customers/europ-assistance",
+      "it": "/clienti/europ-assistance"
+    }
+  },
+  {
+    "id": "customers/europ-assistance-2",
+    "paths": {
+      "en": "/customers/europ-assistance-2",
+      "it": "/clienti/europ-assistance-2"
+    },
+    "canonicalOf": "customers/europ-assistance"
+  },
+  {
+    "id": "customers/fidia-farmaceutici",
+    "paths": {
+      "en": "/customers/fidia-farmaceutici",
+      "it": "/clienti/fidia-farmaceutici"
+    }
+  },
+  {
+    "id": "customers/ins-mercato",
+    "paths": {
+      "en": "/customers/ins-mercato",
+      "it": "/clienti/ins-mercato"
+    }
+  },
+  {
+    "id": "customers/mediaset",
+    "paths": {
+      "en": "/customers/mediaset",
+      "it": "/clienti/mediaset"
+    }
+  },
+  {
+    "id": "customers/mediaset-1",
+    "paths": {
+      "en": "/customers/mediaset-1",
+      "it": "/clienti/mediaset-1"
+    },
+    "canonicalOf": "customers/mediaset"
+  },
+  {
+    "id": "customers/mediaset-2",
+    "paths": {
+      "en": "/customers/mediaset-2",
+      "it": "/clienti/mediaset-2"
+    },
+    "canonicalOf": "customers/mediaset"
+  },
+  {
+    "id": "customers/subdued",
+    "paths": {
+      "en": "/customers/subdued",
+      "it": "/clienti/subdued"
+    }
+  },
+  {
+    "id": "customers/partners",
+    "paths": {
+      "en": "/customers/partners",
+      "it": "/clienti/partner"
+    }
+  },
+  {
+    "id": "customers/talent-pioneers",
+    "paths": {
+      "en": "/customers/talent-pioneers",
+      "it": "/clienti/talent-pioneers"
+    }
+  },
+  {
+    "id": "customers/unicomm",
+    "paths": {
+      "en": "/customers/unicomm",
+      "it": "/clienti/unicomm"
+    }
+  },
+  {
+    "id": "demo",
+    "paths": {
+      "en": "/demo",
+      "it": "/demo"
+    },
+    "noindex": true
+  },
+  {
+    "id": "demo/cross-country",
+    "paths": {
+      "en": "/demo/cross-country",
+      "it": "/demo/cross-country"
+    },
+    "noindex": true
+  },
+  {
+    "id": "demo/retail",
+    "paths": {
+      "en": "/demo/retail-network",
+      "it": "/demo/rete-retail"
+    },
+    "noindex": true
+  },
+  {
+    "id": "demo/sales-network",
+    "paths": {
+      "en": "/demo/sales-network",
+      "it": "/demo/rete-vendita"
+    },
+    "noindex": true
+  },
+  {
+    "id": "index",
+    "paths": {
+      "en": "/",
+      "it": "/"
+    },
+    "messages": ["product.platform", "product.logos"]
+  },
+  {
+    "id": "lp/ai-act-banking",
+    "paths": {
+      "it": "/lp/ai-act-banking"
+    },
+    "noindex": true
+  },
+  {
+    "id": "lp/ai-competency",
+    "paths": {
+      "en": "/lp/ai-competency",
+      "it": "/lp/ai-competency"
+    },
+    "noindex": true
+  },
+  {
+    "id": "lp/ai-competency-newsletter",
+    "paths": {
+      "en": "/lp/ai-competency-newsletter",
+      "it": "/lp/ai-competency-newsletter"
+    },
+    "canonicalOf": "lp/ai-competency",
+    "noindex": true
+  },
+  {
+    "id": "lp/arte-di-misurare-allineamento",
+    "paths": {
+      "it": "/lp/arte-di-misurare-allineamento"
+    },
+    "noindex": true
+  },
+  {
+    "id": "lp/career-aspiration-insurance",
+    "paths": {
+      "it": "/lp/career-aspiration-insurance"
+    },
+    "noindex": true
+  },
+  {
+    "id": "lp/career-aspiration-insurance/whitepaper",
+    "paths": {
+      "it": "/lp/career-aspiration-insurance/whitepaper"
+    },
+    "noindex": true
+  },
+  {
+    "id": "lp/europ-assistance",
+    "paths": {
+      "en": "/lp/europ-assistance",
+      "it": "/lp/europ-assistance"
+    },
+    "noindex": true
+  },
+  {
+    "id": "lp/food-retail",
+    "paths": {
+      "en": "/lp/food-retail",
+      "it": "/lp/food-retail"
+    },
+    "noindex": true
+  },
+  {
+    "id": "lp/hidden-cost-recruiting",
+    "paths": {
+      "en": "/lp/hidden-cost-recruiting"
+    },
+    "noindex": true
+  },
+  {
+    "id": "lp/il-costo-invisibile",
+    "paths": {
+      "it": "/lp/il-costo-invisibile"
+    },
+    "noindex": true
+  },
+  {
+    "id": "lp/il-costo-invisibile/whitepaper",
+    "paths": {
+      "it": "/lp/il-costo-invisibile/whitepaper"
+    },
+    "noindex": true
+  },
+  {
+    "id": "lp/il-turnover-nei-negozi-del-lusso",
+    "paths": {
+      "it": "/lp/il-turnover-nei-negozi-del-lusso"
+    },
+    "noindex": true
+  },
+  {
+    "id": "lp/la-crisi-delle-competenze",
+    "paths": {
+      "it": "/lp/la-crisi-delle-competenze"
+    },
+    "noindex": true
+  },
+  {
+    "id": "lp/measured-vs-inferred",
+    "paths": {
+      "en": "/lp/measured-vs-inferred"
+    },
+    "noindex": true
+  },
+  {
+    "id": "lp/measured-vs-inferred-v2",
+    "paths": {
+      "en": "/lp/measured-vs-inferred-v2",
+      "it": "/lp/misurato-vs-inferito"
+    },
+    "noindex": true
+  },
+  {
+    "id": "lp/scalare-l-eccellenza",
+    "paths": {
+      "it": "/lp/scalare-l-eccellenza"
+    },
+    "noindex": true
+  },
+  {
+    "id": "lp/safety-behaviour-assessment",
+    "paths": {
+      "en": "/lp/safety-behaviour-assessment",
+      "it": "/lp/safety-behaviour-assessment"
+    },
+    "noindex": true
+  },
+  {
+    "id": "lp/supermarkets",
+    "paths": {
+      "en": "/lp/supermarkets",
+      "it": "/lp/supermarkets"
+    },
+    "noindex": true
+  },
+  {
+    "id": "privacy-policy",
+    "paths": {
+      "en": "/privacy-policy",
+      "it": "/privacy"
+    }
+  },
+  {
+    "id": "ai-system-reporting",
+    "paths": {
+      "en": "/ai-system-reporting",
+      "it": "/segnalazioni-sistema-ia"
+    }
+  },
+  {
+    "id": "privacy-policy-algo",
+    "paths": {
+      "en": "/privacy-policy-algo",
+      "it": "/privacy-policy-algo"
+    }
+  },
+  {
+    "id": "product",
+    "paths": {
+      "en": "/product",
+      "it": "/prodotto"
+    }
+  },
+  {
+    "id": "product/skillvue-map",
+    "paths": {
+      "en": "/product/skillvue-map",
+      "it": "/prodotto/skillvue-map"
+    },
+    "messages": ["product.map.screens", "product.decide.screen"]
+  },
+  {
+    "id": "product/skillvue-assess",
+    "paths": {
+      "en": "/product/skillvue-assess",
+      "it": "/prodotto/skillvue-assess"
+    }
+  },
+  {
+    "id": "resources/press",
+    "paths": {
+      "en": "/resources/press",
+      "it": "/risorse/stampa"
+    }
+  },
+  {
+    "id": "resources/insights",
+    "paths": {
+      "en": "/resources/insights",
+      "it": "/risorse/insights"
+    },
+    "redirectFrom": {
+      "en": "/resources/whitepapers",
+      "it": "/risorse/whitepaper"
+    }
+  },
+  {
+    "id": "resources/insights/[slug]",
+    "paths": {
+      "en": "/resources/insights/[slug]",
+      "it": "/risorse/insights/[slug]"
+    },
+    "redirectFrom": {
+      "en": "/resources/whitepapers/[slug]",
+      "it": "/risorse/whitepaper/[slug]"
+    }
+  },
+  {
+    "id": "science",
+    "paths": {
+      "en": "/science",
+      "it": "/scienza"
+    }
+  },
+  {
+    "id": "trust",
+    "paths": {
+      "en": "/trust",
+      "it": "/trust"
+    }
+  },
+  {
+    "id": "solutions/internal-mobility",
+    "paths": {
+      "en": "/solutions/internal-mobility",
+      "it": "/soluzioni/mobilita-interna"
+    }
+  },
+  {
+    "id": "solutions/learning-development",
+    "paths": {
+      "en": "/solutions/learning-development",
+      "it": "/soluzioni/formazione-e-sviluppo"
+    }
+  },
+  {
+    "id": "solutions/performance-management",
+    "paths": {
+      "en": "/solutions/performance-management",
+      "it": "/soluzioni/performance-management"
+    }
+  },
+  {
+    "id": "solutions/project-resourcing",
+    "paths": {
+      "en": "/solutions/project-resourcing",
+      "it": "/soluzioni/project-resourcing"
+    }
+  },
+  {
+    "id": "solutions/talent-acquisition",
+    "paths": {
+      "en": "/solutions/talent-acquisition",
+      "it": "/soluzioni/talent-acquisition"
+    }
+  },
+  {
+    "id": "roi-calculator",
+    "paths": {
+      "en": "/resources/roi-calculator",
+      "it": "/resources/roi-calculator"
+    }
+  }
+]

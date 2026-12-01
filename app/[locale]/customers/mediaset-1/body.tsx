@@ -1,0 +1,287 @@
+'use client';
+
+import React from 'react';
+import { Reveal } from '@/components/ui/reveal';
+import { useLocale, useTranslations } from 'next-intl';
+import { ArrowDown, ArrowRight, Users, Shield, Scale, TrendingUp, Target, Layers, Zap, Eye, BarChart3, Heart, CheckCircle, Wrench } from 'lucide-react';
+import { useRouter } from '@/i18n/navigation';
+import Navbar from '@/components/landing/Navbar';
+import { Button } from '@/components/ui/button';
+import { href } from '@/i18n/routes';
+import { CustomerStoryFooter, CustomerStorySection as Section } from '@/components/customers/CustomerStoryTemplate';
+import { HeroCopy } from '@/components/ui/hero-copy';
+
+
+// Structure the catalogue cannot hold: ids and the components the page
+// renders for each row. The words that went with them are in messages/.
+const CHALLENGE_BUSINESS_CHALLENGES = [
+  { id: 'groupSExpansion', icon: TrendingUp },
+  { id: 'businessNeedsWere', icon: Zap },
+  { id: 'chosenToolHad', icon: Layers },
+];
+
+const CHALLENGE_HR_CHALLENGES = [
+  { id: 'newApproachHiring', icon: Scale },
+  { id: 'evaluationModelBuilt', icon: Users },
+  { id: 'firstBrandTouchpoint', icon: Shield },
+];
+
+const OBJECTIVES_ITEMS = [
+  { id: 'item', icon: Zap },
+  { id: 'item2', icon: Eye },
+  { id: 'item3', icon: Shield },
+  { id: 'item4', icon: Layers },
+];
+
+const SOLUTION_SKILLS = [
+  { id: 'softSkillsCalibrated', icon: CheckCircle },
+  { id: 'logicalReasoningStructured', icon: BarChart3 },
+  { id: 'knowledgeQuestionsRole', icon: Wrench },
+];
+
+const RESULTS_QUALITATIVE = [
+  { id: 'visibilityIntoPotential', icon: Eye },
+  { id: 'moreEfficientHiring', icon: Target },
+  { id: 'assessmentsCustomisedMediaset', icon: Users },
+];
+
+export default function Mediaset1StoryPage() {
+  const router = useRouter();
+  const lang = useLocale();
+  const t = useTranslations('customers.mediaset-1');
+
+  return (
+    <>
+      <Navbar />
+      <main>
+
+        {/* ===== HERO ===== */}
+        <section className="relative pt-[80px]">
+          <div className="absolute inset-0 overflow-hidden">
+            <img src="/logos/customer-story-cover-mediaset.avif" alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'blur(8px) brightness(0.25)', transform: 'scale(1.1)' }} />
+            <div className="absolute inset-0 bg-black/40" />
+          </div>
+
+          <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 py-20 lg:py-28">
+            {/* Breadcrumb */}
+            <Reveal hero y={0} delay={0.2} className="mb-10 flex items-center gap-2">
+              <Button variant="tertiary" mode="dark" icon={null} onClick={() => { router.push(href('customers', lang)); window.scrollTo(0, 0); }}>{t('breadcrumb')}</Button>
+              <span className="text-white/20">/</span>
+              <span className="type-body-sm text-white/[0.65]">Mediaset</span>
+            </Reveal>
+
+            <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
+              {/* Main content */}
+              <div className="lg:col-span-6">
+                <Reveal hero duration={0.7} delay={0.3}>
+                  <HeroCopy>
+                    <h1 className="text-[48px] md:text-[58px] font-semibold tracking-[-0.02em] text-white/95 mb-8" style={{ lineHeight: 1.1 }}>
+                      {t.rich('headline', {
+                        hl: (chunks) => <span style={{ color: '#7b7df9' }}>{chunks}</span>,
+                        hl2: (chunks) => <span style={{ color: '#7b7df9' }}>{chunks}</span>,
+                        hl3: (chunks) => <span style={{ color: '#7b7df9' }}>{chunks}</span>,
+                      })}
+                    </h1>
+                    <p className="type-body hero-subtitle text-white/[0.60] mb-10">{t('subtitle')}</p>
+                  </HeroCopy>
+                  <div className="flex flex-wrap gap-4">
+                    <Button variant="primary" mode="dark" onClick={() => { router.push('/book-meeting'); window.scrollTo(0, 0); }}>
+                      {t('ctaPrimary')}
+                    </Button>
+                    <Button variant="secondary" mode="dark" icon={<ArrowDown aria-hidden />} onClick={() => document.getElementById('context-section')?.scrollIntoView({ behavior: 'smooth' })}>
+                      {t('ctaSecondary')}
+                    </Button>
+                  </div>
+                </Reveal>
+              </div>
+
+              {/* Client card + quote + video */}
+              <Reveal hero y={0} x={20} duration={0.6} delay={0.5} className="lg:col-span-5 lg:col-start-8 lg:pt-20">
+                <div className="rounded-2xl border border-white/[0.08] bg-white/[0.04] backdrop-blur-sm p-6">
+                  <div className="flex items-center gap-4 mb-4 pb-4 border-b border-white/[0.08]">
+                    <div className="w-12 h-12 rounded-xl overflow-hidden shrink-0 flex items-center justify-center">
+                      <img loading="lazy" decoding="async" src="/logos/mediaset-logo.avif" alt="Mediaset logo" className="w-full h-full object-contain " />
+                    </div>
+                    <div>
+                      <span className="type-eyebrow text-white/30 block mb-1">{t('clientCard.label')}</span>
+                      <p className="type-body-bold text-white/90">Mediaset</p>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+                    {t.raw('clientCard.facts').map(s => (
+                      <div key={s.label}>
+                        <span className="type-eyebrow text-white/30 block mb-1">{s.label}</span>
+                        <p className="type-body-sm text-white/[0.65]">{s.value}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="mt-8 rounded-2xl border border-white/[0.08] overflow-hidden" style={{ aspectRatio: '16/9' }}>
+                  <iframe
+                    className="w-full h-full"
+                    src={lang === 'it' ? 'https://www.youtube.com/embed/sE-66pxiEv0?autoplay=1&mute=1' : 'https://www.youtube.com/embed/NA8aLA4BjgI?autoplay=1&mute=1'}
+                    title="Mediaset – Skillvue"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+              </Reveal>
+            </div>
+
+            {/* Hero metrics — horizontal row */}
+            <Reveal hero y={20} duration={0.6} delay={0.8} className="mt-12">
+              <div className="grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-5">
+                {t.raw('heroMetrics').map(m => (
+                  <div key={m.value} className="rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-3 md:px-6 md:py-5 text-center">
+                    <span className="block text-white text-[19px] break-words stat-value md:text-[1.7rem]" style={{ lineHeight: 1, letterSpacing: '-0.03em' }}>{m.value}</span>
+                    <span className="type-body-sm text-white/[0.55] mt-2 block">{m.label}</span>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ===== CONTENT SECTIONS ===== */}
+        <section id="context-section" className="section-breathe relative py-16 lg:py-20" style={{ background: '#F7F7F7' }}>
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+
+            {/* CONTEXT */}
+            <Section className="mb-24">
+              <span className="type-eyebrow block mb-4" style={{ color: '#4b4df7' }}>{t('context.badge')}</span>
+              <h2 className="max-w-[880px] text-[clamp(1.8rem,4vw,3rem)] font-semibold text-[#121212] leading-[1.4] tracking-[-0.02em] mb-6">{t('context.title')}</h2>
+              <p className="max-w-[880px] type-body text-[#121212]/[0.65] mb-8">{t.rich('context.paragraph', {
+    b: (chunks) => <strong className="text-[#121212]/80 font-semibold">{chunks}</strong>,
+    br: () => <br />,
+  })}</p>
+            </Section>
+
+            {/* CHALLENGE */}
+            <Section className="mb-24">
+              <span className="type-eyebrow block mb-4" style={{ color: '#ea580c' }}>{t('challenge.badge')}</span>
+              <h2 className="max-w-[880px] text-[clamp(1.8rem,4vw,3rem)] font-semibold text-[#121212] leading-[1.4] tracking-[-0.02em] mb-4">{t('challenge.title')}</h2>
+              <p className="max-w-[880px] type-body text-[#121212]/[0.65] mb-14">{t('challenge.intro')}</p>
+
+              <div className="mb-10">
+                <span className="type-eyebrow text-[#121212]/30 mb-5 block">{t('challenge.businessLabel')}</span>
+                <div className="grid md:grid-cols-3 gap-5">
+                  {CHALLENGE_BUSINESS_CHALLENGES.map((ch) => (
+                    <div key={t(`challenge.businessChallenges.${ch.id}.title`)} className="rounded-2xl border border-[#e2e8f0] bg-white p-7 shadow-sm">
+                      <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-5" style={{ background: 'rgba(234,88,12,0.1)' }}>
+                        <ch.icon className="h-5 w-5" style={{ color: '#ea580c' }} />
+                      </div>
+                      <h4 className="text-[15px] font-semibold text-[#121212] mb-3 leading-[1.4]">{t(`challenge.businessChallenges.${ch.id}.title`)}</h4>
+                      <p className="type-body-sm text-[#121212]/55">{t(`challenge.businessChallenges.${ch.id}.text`)}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <span className="type-eyebrow text-[#121212]/30 mb-5 block">{t('challenge.hrLabel')}</span>
+                <div className="grid md:grid-cols-3 gap-5">
+                  {CHALLENGE_HR_CHALLENGES.map((ch) => (
+                    <div key={t(`challenge.hrChallenges.${ch.id}.title`)} className="rounded-2xl border border-[#e2e8f0] bg-white p-7 shadow-sm">
+                      <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-5" style={{ background: 'rgba(234,88,12,0.1)' }}>
+                        <ch.icon className="h-5 w-5" style={{ color: '#ea580c' }} />
+                      </div>
+                      <h4 className="text-[15px] font-semibold text-[#121212] mb-3 leading-[1.4]">{t(`challenge.hrChallenges.${ch.id}.title`)}</h4>
+                      <p className="type-body-sm text-[#121212]/55">{t(`challenge.hrChallenges.${ch.id}.text`)}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Section>
+
+            {/* OBJECTIVES */}
+            <Section className="mb-24">
+              <span className="type-eyebrow block mb-4" style={{ color: '#4b4df7' }}>{t('objectives.badge')}</span>
+              <h2 className="max-w-[880px] text-[clamp(1.8rem,4vw,3rem)] font-semibold text-[#121212] leading-[1.4] tracking-[-0.02em] mb-10">{t('objectives.title')}</h2>
+              <div className="grid md:grid-cols-2 gap-5">
+                {OBJECTIVES_ITEMS.map((o, i) => (
+                  <div key={i} className="rounded-2xl border border-[#e2e8f0] bg-white p-7 shadow-sm">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-5" style={{ background: 'rgba(75,77,247,0.08)' }}>
+                      <o.icon className="h-5 w-5" style={{ color: '#4b4df7' }} />
+                    </div>
+                    <p className="type-body text-[#121212]/70">
+                      {t.rich(`objectives.items.${o.id}.text`, {
+                        b: (chunks) => <strong>{chunks}</strong>,
+                      })}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </Section>
+
+            {/* SOLUTION */}
+            <Section className="mb-24">
+              <span className="type-eyebrow block mb-4" style={{ color: '#4b4df7' }}>{t('solution.badge')}</span>
+              <h2 className="max-w-[880px] text-[clamp(1.8rem,4vw,3rem)] font-semibold text-[#121212] leading-[1.4] tracking-[-0.02em] mb-4">{t('solution.title')}</h2>
+              <p className="max-w-[880px] type-body text-[#121212]/[0.65] mb-12">{t('solution.intro')}</p>
+
+              <div className="mb-12">
+                <span className="type-eyebrow text-[#121212]/30 mb-5 block">{t('solution.skillsLabel')}</span>
+                <div className="grid md:grid-cols-3 gap-5">
+                  {SOLUTION_SKILLS.map((s) => (
+                    <div key={t(`solution.skills.${s.id}.label`)} className="rounded-2xl border border-[#e2e8f0] bg-white p-7 shadow-sm">
+                      <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-5" style={{ background: 'rgba(75,77,247,0.08)' }}>
+                        <s.icon className="h-5 w-5" style={{ color: '#4b4df7' }} />
+                      </div>
+                      <h4 className="text-[15px] font-semibold text-[#121212] leading-[1.4]">{t(`solution.skills.${s.id}.label`)}</h4>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+            </Section>
+
+            {/* RESULTS */}
+            <Section className="mb-24">
+              <span className="type-eyebrow block mb-4" style={{ color: '#047857' }}>{t('results.badge')}</span>
+              <h2 className="max-w-[880px] text-[clamp(1.8rem,4vw,3rem)] font-semibold text-[#121212] leading-[1.4] tracking-[-0.02em] mb-4">{t('results.title')}</h2>
+              {t.has('results.subtitle') && <p className="type-body text-[#121212]/[0.65] mb-12">{t('results.subtitle')}</p>}
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
+                {[Users, Heart, TrendingUp].map((Icon, i) => {
+                  const m = t.raw('results.metrics')[i];
+                  return (
+                    <div key={m.label} className="rounded-2xl border p-8" style={{ background: '#b7f5d8', borderColor: '#93e0bb' }}>
+                      <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-6" style={{ background: 'rgba(6,78,59,0.14)' }}>
+                        <Icon className="h-[22px] w-[22px]" style={{ color: '#064e3b' }} />
+                      </div>
+                      <h4 className="text-[32px] stat-value text-[#0b3b28] mb-3 leading-[1.3]">{m.value}</h4>
+                      <p className="type-body text-[#0b3b28]/60">{m.label}</p>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {RESULTS_QUALITATIVE.map((q) => (
+                  <div key={t(`results.qualitative.${q.id}.title`)} className="rounded-2xl border border-[#e5e7eb] bg-white p-8">
+                    <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-6" style={{ background: '#e3f9ec' }}>
+                      <q.icon className="h-[22px] w-[22px]" style={{ color: '#10b981' }} />
+                    </div>
+                    <h4 className="text-[19px] font-bold text-[#121212] mb-3 leading-[1.3]">{t(`results.qualitative.${q.id}.title`)}</h4>
+                    <p className="type-body text-[#121212]/55">{t(`results.qualitative.${q.id}.text`)}</p>
+                  </div>
+                ))}
+              </div>
+            </Section>
+
+          </div>
+        </section>
+
+        <CustomerStoryFooter
+          title={t('related.title')}
+          cta={t('related.cta')}
+          stories={t.raw('related.stories')}
+          lang={lang}
+          finalHeading={t('finalCta.headline')}
+          finalAccent={t('finalCta.accent')}
+          containerClassName="px-8 lg:px-12"
+        />
+      </main>
+    </>
+  );
+}

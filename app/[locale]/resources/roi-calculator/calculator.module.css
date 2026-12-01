@@ -1,0 +1,128 @@
+/* The light ROI calculator (the Talent ROI Calculator v6 design). Text sizes
+   come from the site type scale (type-* in styles/globals.css) in the markup,
+   a step below the design's where it sets them; this file holds layout,
+   surfaces and the controls the scale does not cover. */
+.page { color: #121212; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 3.4vw, 48px); }
+
+/* Hero: centred between the fixed navbar and the grey section, the same space
+   above and below. The top adds the navbar's own 81px (the announcement banner
+   above it has its spacer in the flow). */
+.hero { --hero-gap: clamp(40px, 4vw, 56px); padding: calc(81px + var(--hero-gap)) 0 var(--hero-gap); }
+.heroInner { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+
+/* The calculator: one white card on the grey section. */
+.calculatorSection { padding: clamp(32px, 3vw, 40px) 0 clamp(48px, 5vw, 72px); }
+.card { border: 1px solid #e5e7eb; border-radius: 16px; background: #fff; overflow: hidden; }
+.tabsBar { padding: 8px clamp(20px, 2.4vw, 32px) 0; border-bottom: 1px solid #e5e7eb; overflow-x: auto; overflow-y: hidden; }
+.tabs, .scenarioTabs { display: flex; gap: 32px; width: max-content; }
+.tabs button, .scenarioTabs button { height: 44px; padding: 0; margin-bottom: -1px; border-bottom: 2px solid transparent; font-size: 14px; line-height: 20px; color: #707070; white-space: nowrap; transition: color .15s, border-color .15s, background .15s; }
+.tabs button:hover, .scenarioTabs button:hover { color: #121212; }
+.tabs button[aria-pressed=true], .scenarioTabs button[aria-pressed=true] { color: #121212; border-bottom-color: #121212; }
+.scenario { display: flex; flex-direction: column; gap: 4px; }
+.scenarioBar { border-bottom: 1px solid #e5e7eb; overflow-x: auto; overflow-y: hidden; }
+.page button:focus-visible, .page input:focus-visible, .page select:focus-visible, .page a:focus-visible { outline: 2px solid #4b4df7; outline-offset: 2px; }
+
+/* Under 600px, as in the design: the four tabs become a two-by-two grid of
+   pills (warm grey edge, the selected one filled warm grey), and the scenarios
+   a row of pills beside their label in one rounded track. */
+@media (max-width: 599px) {
+  .tabsBar { padding: 16px clamp(20px, 2.4vw, 32px); overflow: visible; }
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: auto; }
+  .tabs button { height: 44px; margin-bottom: 0; padding: 0 12px; border: 1px solid #e8e4df; border-radius: 999px; background: transparent; color: #4b4b4b; font-size: 15px; }
+  .tabs button[aria-pressed=true] { background: #f5f3f1; color: #121212; border-color: #e8e4df; }
+  .scenario { flex-direction: row; align-items: center; gap: 10px; }
+  .scenario > p { flex: none; font-size: 11px; letter-spacing: .08em; }
+  .scenarioBar { flex: 1; min-width: 0; border: 1px solid #e5e7eb; border-radius: 999px; padding: 3px; overflow: visible; }
+  .scenarioTabs { gap: 2px; width: auto; }
+  .scenarioTabs button { flex: 1 1 auto; height: 34px; margin-bottom: 0; padding: 0 8px; border: 0; border-radius: 999px; font-size: 13px; color: #4b4b4b; }
+  .scenarioTabs button[aria-pressed=true] { background: #e7e7e8; color: #121212; }
+}
+
+.panel { display: flex; flex-wrap: wrap; }
+.inputs { flex: 1 1 340px; min-width: 0; padding: clamp(20px, 2.4vw, 32px); display: flex; flex-direction: column; gap: 32px; container-type: inline-size; }
+.results { flex: 1.45 1 460px; min-width: 0; padding: clamp(20px, 2.4vw, 32px); border-left: 1px solid #e5e7eb; display: flex; flex-direction: column; gap: 20px; }
+@media (max-width: 899px) {
+  .results { border-left: 0; padding-top: 0; }
+}
+.headline { font-family: 'Mona Sans', sans-serif; font-weight: 600; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.2; letter-spacing: -.02em; color: #121212; }
+
+/* Inputs: label and range on the left, the value in a box on the right, the
+   slider below, filled in brand blue. */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.fieldRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+.fieldLabel { flex: 1 1 140px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.valueBox { flex: none; width: 172px; height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; transition: border-color .15s, box-shadow .15s; }
+.valueBox:focus-within { border-color: #4b4df7; box-shadow: 0 0 0 3px #e1e2ff; }
+.euro { font-size: 16px; color: #707070; }
+.value { flex: 1; min-width: 0; padding: 0; border: 0; background: transparent; text-align: right; font-size: 18px; font-weight: 600; letter-spacing: -.01em; color: #121212; }
+.page .value:focus-visible { outline: none; }
+@container (max-width: 360px) {
+  .fieldRow { flex-wrap: nowrap; gap: 12px; }
+  .fieldLabel { flex: 1 1 0; }
+  .valueBox { width: 136px; padding: 0 10px; gap: 6px; }
+  .euro { font-size: 15px; }
+}
+.slider { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 20px; margin: 10px 0 0; padding: 0; background: transparent; cursor: pointer; }
+.slider::-webkit-slider-runnable-track { height: 4px; border: 0; border-radius: 999px; background: linear-gradient(to right, #4b4df7 var(--fill), #e5e7eb var(--fill)); }
+.slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; margin-top: -8px; border: 2px solid #848484; border-radius: 50%; background: #fff; box-sizing: border-box; }
+.slider::-moz-range-track { height: 4px; border: 0; border-radius: 999px; background: #e5e7eb; }
+.slider::-moz-range-progress { height: 4px; border: 0; border-radius: 999px; background: #4b4df7; }
+.slider::-moz-range-thumb { width: 20px; height: 20px; border: 2px solid #848484; border-radius: 50%; background: #fff; box-sizing: border-box; }
+.page .slider:focus-visible { outline: none; }
+.slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #4b4df7; }
+.slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #4b4df7; }
+
+/* Results. */
+.readout { display: flex; flex-direction: column; gap: 16px; }
+.amountBox { container-type: inline-size; display: flex; flex-direction: column; gap: 6px; }
+/* Medium, as in the design: lighter than the site's .stat-value (600), on this number only. */
+.amount { font-family: 'Mona Sans', sans-serif; font-weight: 500; font-size: min(56px, 11cqi); line-height: 1; letter-spacing: -.03em; white-space: nowrap; color: #121212; }
+.split { display: flex; flex-direction: column; gap: 12px; }
+.bar { display: flex; gap: 2px; height: 8px; border-radius: 999px; overflow: hidden; background: #eeeef0; }
+.bar span { height: 100%; transition: width .3s cubic-bezier(.2, .8, .2, 1); }
+.hard { background: #4b4df7; }
+.soft { background: #ff4704; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.swatch { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #e5e7eb; }
+.tile { padding: 12px 16px 0 0; display: flex; flex-direction: column; gap: 4px; container-type: inline-size; min-width: 0; }
+.tile + .tile { padding: 12px 0 0 16px; border-left: 1px solid #e5e7eb; }
+.tileValue { font-family: 'Mona Sans', sans-serif; font-size: min(24px, 14cqi); line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; color: #121212; }
+.note a { color: #4b4df7; text-decoration: underline; text-underline-offset: 3px; transition: color .15s; }
+.note a:hover { color: #3133e7; }
+
+/* Under the card: one outlined button to the report form. */
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; padding-top: 40px; }
+.outlineButton { display: inline-flex; align-items: center; gap: 8px; padding: 15px 23px; border: 1px solid #4b4df7; border-radius: 999px; color: #4b4df7; white-space: nowrap; transition: background .15s, color .15s, border-color .15s, transform .12s; }
+.outlineButton svg { width: 16px; height: 16px; }
+.outlineButton:hover, .outlineButton:focus-visible { background: #f6f6ff; color: #3133e7; border-color: #3133e7; }
+.outlineButton:active { transform: scale(.98); }
+
+/* The report form, inline under the calculator. */
+.reportSection { border-top: 1px solid #e5e7eb; padding: clamp(64px, 7vw, 104px) 0; scroll-margin-top: 120px; }
+.reportGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 40px 64px; align-items: start; }
+.reportIntro { display: flex; flex-direction: column; gap: 16px; max-width: 440px; }
+.captureForm fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.formField { display: flex; flex-direction: column; gap: 6px; }
+.formField label { font-size: 14px; line-height: 20px; font-weight: 500; color: #121212; }
+.formField input, .formField select { height: 48px; padding: 0 14px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 16px; color: #121212; background: #fff; transition: border-color .15s, box-shadow .15s; }
+.formField select { padding: 0 12px; cursor: pointer; }
+.formField input:focus, .formField select:focus { border-color: #4b4df7; box-shadow: 0 0 0 3px #e1e2ff; outline: none; }
+.formField [aria-invalid=true] { border-color: #c2410c; }
+.fieldError { font-size: 12px; line-height: 1.4; color: #c2410c; }
+.consents .fieldError { margin-left: 28px; }
+.consents, .submitRow { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; }
+.submitRow { align-items: flex-start; }
+.consent { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 20px; color: #4b4b4b; cursor: pointer; }
+.consent input { width: 18px; height: 18px; margin: 1px 0 0; flex: none; cursor: pointer; accent-color: #4b4df7; }
+.consent a { color: #4b4df7; text-decoration: underline; text-underline-offset: 3px; }
+.consent a:hover { color: #3133e7; }
+.ready { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-top: 20px; border-top: 1px solid #121212; }
+.readyHeading { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 20px; line-height: 1.25; letter-spacing: -.01em; color: #121212; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs button, .scenarioTabs button, .bar span, .valueBox, .formField input, .formField select, .note a, .outlineButton { transition: none; }
+  .outlineButton:active { transform: none; }
+}

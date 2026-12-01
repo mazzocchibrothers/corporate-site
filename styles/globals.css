@@ -17,6 +17,12 @@
 @font-face { font-family: 'Mona Sans'; src: url('/fonts/MonaSans-BoldItalic.woff2') format('woff2'); font-weight: 700; font-style: italic; font-display: swap; }
 @font-face { font-family: 'Mona Sans'; src: url('/fonts/MonaSans-ExtraBoldItalic.woff2') format('woff2'); font-weight: 800; font-style: italic; font-display: swap; }
 
+/* Geist and Geist Mono — © 2023 Vercel, in collaboration with basement.studio,
+   SIL Open Font License 1.1. Geist is the body and rich-text face (the type-*
+   classes below); Mona Sans stays the display face for headings and metrics. */
+@font-face { font-family: 'Geist'; src: url('/fonts/Geist-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+
 /* Hero/impact stat-number weight — single source of truth for the big metric callouts
    (e.g. "50+", "85%+", "-40%") across the homepage and every customer/solution page.
    Do not restore a bold/extrabold/black override here for "desktop weight" during a
@@ -25,6 +31,19 @@
    not the className in each page. */
 .stat-value {
   font-weight: 600;
+}
+
+/* A hero's subtitle is exactly as wide as its heading's text, on every page.
+   .hero-copy wraps the h1 and the subtitle and shrinks to fit the h1;
+   .hero-subtitle takes that width without adding its own (contain: inline-size
+   keeps its text out of the wrapper's sizing), so the two end on one edge. */
+.hero-copy {
+  width: fit-content;
+  max-width: 100%;
+}
+.hero-subtitle {
+  contain: inline-size;
+  width: 100%;
 }
 
 /* Prevent horizontal scroll on mobile */
@@ -48,7 +67,7 @@ a[href*="emergent"] {
 
 body {
     margin: 0;
-    font-family: 'Mona Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
         "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
         sans-serif;
     font-size: 16px;
@@ -60,35 +79,83 @@ body {
 
 
 code {
-    font-family: 'Mona Sans', monospace;
+    font-family: 'Geist Mono', monospace;
+}
+
+/* No orphan words. Running text and hero titles fill each line before the
+   next (pretty only stops a lone last word); section titles balance their
+   lines, so a two-line h2 never ends on a stub like "to life.". */
+p, li, h1, h3, h4 { text-wrap: pretty; }
+h2 { text-wrap: balance; }
+
+/* Headings and the big metric numbers are display type: Mona Sans, while the
+   body around them is Geist. Display text that is not an h-tag carries the
+   font-display utility. */
+h1, h2, h3, h4, h5, h6, .stat-value {
+    font-family: 'Mona Sans', sans-serif;
+}
+
+/* Mona Sans draws a single-storey "a" by default; stylistic set 05 swaps in
+   the double-storey one (and its accented forms: à, á, â…). It is switched on
+   wherever Mona Sans is, never on the root: Geist has an ss05 of its own.
+   @font-face cannot carry it — Chrome and Safari ignore that descriptor.
+   The [style*=] arm catches the inline fontFamily on about, trust and the
+   product screens. .gradient-text sets its own list and repeats it there. */
+h1, h2, h3, h4, h5, h6, .stat-value, .font-display, .mono,
+.gradient-text-warm, .gradient-text-cool, .gradient-text-on-light,
+.gradient-text-warm-on-light, [style*="Mona Sans"] {
+    font-feature-settings: 'ss05' 1;
+}
+
+/* ===== BODY AND RICH-TEXT TYPE SCALE =====
+   One class per style in the type spec, each setting face, size, line height,
+   weight and tracking together. Text that is not a heading uses one of these
+   rather than a hand-set text-[Npx] / leading / tracking. Utilities still win
+   (they come later), so a font-medium or a colour on the same element applies. */
+@layer components {
+    .type-body-lg      { font-family: 'Geist', sans-serif; font-size: 18px; line-height: 28px; font-weight: 400; }
+    .type-body         { font-family: 'Geist', sans-serif; font-size: 16px; line-height: 24px; font-weight: 400; }
+    .type-body-bold    { font-family: 'Geist', sans-serif; font-size: 16px; line-height: 24px; font-weight: 600; }
+    .type-body-sm      { font-family: 'Geist', sans-serif; font-size: 14px; line-height: 20px; font-weight: 400; }
+    .type-caption      { font-family: 'Geist', sans-serif; font-size: 12px; line-height: 1.4; font-weight: 400; }
+    .type-button       { font-family: 'Geist', sans-serif; font-size: 16px; line-height: 1; font-weight: 500; }
+    .type-link         { font-family: 'Geist', sans-serif; font-size: 16px; line-height: 1.5; font-weight: 500; }
+    .type-list         { font-family: 'Geist', sans-serif; font-size: 16px; line-height: 1.6; font-weight: 400; }
+    .type-blockquote-lg { font-family: 'Geist', sans-serif; font-size: 24px; line-height: 1.4; font-weight: 500; letter-spacing: -0.01em; }
+    .type-blockquote   { font-family: 'Geist', sans-serif; font-size: 20px; line-height: 32px; font-weight: 400; letter-spacing: -0.01em; }
+    .type-eyebrow      { font-family: 'Geist', sans-serif; font-size: 12px; line-height: 1.45; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+    .type-body-lg, .type-body, .type-body-bold, .type-body-sm, .type-caption,
+    .type-button, .type-link, .type-list, .type-blockquote-lg, .type-blockquote,
+    .type-eyebrow { font-feature-settings: normal; }
+    .type-code         { font-family: 'Geist Mono', monospace; font-size: 13px; line-height: 1.7; font-weight: 400; }
 }
 
 @layer base {
     :root {
-        --background: 0 0% 100%;
-        --foreground: 0 0% 3.9%;
+        --background: 240 17% 98%;
+        --foreground: 0 0% 5%;
         --card: 0 0% 100%;
-        --card-foreground: 0 0% 3.9%;
+        --card-foreground: 0 0% 5%;
         --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 3.9%;
-        --primary: 0 0% 9%;
-        --primary-foreground: 0 0% 98%;
-        --secondary: 0 0% 96.1%;
-        --secondary-foreground: 0 0% 9%;
-        --muted: 0 0% 96.1%;
-        --muted-foreground: 0 0% 45.1%;
-        --accent: 0 0% 96.1%;
-        --accent-foreground: 0 0% 9%;
+        --popover-foreground: 0 0% 5%;
+        --primary: 239 91% 63%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 240 17% 98%;
+        --secondary-foreground: 0 0% 5%;
+        --muted: 240 17% 98%;
+        --muted-foreground: 0 0% 48%;
+        --accent: 16 100% 57%;
+        --accent-foreground: 0 0% 100%;
         --destructive: 0 84.2% 60.2%;
         --destructive-foreground: 0 0% 98%;
         --border: 0 0% 89.8%;
         --input: 0 0% 89.8%;
-        --ring: 0 0% 3.9%;
-        --chart-1: 12 76% 61%;
-        --chart-2: 173 58% 39%;
-        --chart-3: 197 37% 24%;
-        --chart-4: 43 74% 66%;
-        --chart-5: 27 87% 67%;
+        --ring: 239 91% 63%;
+        --chart-1: 239 91% 63%;
+        --chart-2: 16 100% 57%;
+        --chart-3: 240 28% 14%;
+        --chart-4: 239 92% 80%;
+        --chart-5: 16 100% 57%;
         --radius: 0.5rem;
     }
     .dark {
@@ -219,6 +286,24 @@ html {
 
 @keyframes megaMenuFadeIn { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: translateY(0); } }
 
+/* ===== PRODUCT SCREEN ENTRANCE (components/product/stagger-reveal.tsx).
+   Each block of a still product screen fades in and rises, its delay set per
+   block by the component. `translate`, not `transform`: the blocks place
+   themselves with transforms of their own. Before its first run a screen's
+   blocks wait hidden, so they do not show and then replay. ===== */
+@keyframes productReveal { from { opacity: 0; translate: 0 14px; } }
+.product-reveal > * { animation: productReveal 560ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.product-reveal-wait > * { opacity: 0; }
+/* The interview's waveform bars grow from their centre line instead, quicker;
+   their left-to-right order is in their delays. `scale`, for the same reason
+   as `translate` above. */
+@keyframes productBarGrow { from { opacity: 0; scale: 1 0; } }
+.product-reveal > [data-reveal='grow'] { animation: productBarGrow 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .product-reveal > *, .product-reveal > [data-reveal='grow'] { animation: none; }
+  .product-reveal-wait > * { opacity: 1; }
+}
+
 /* ===== MOBILE HERO GRADIENT ===== */
 .hero-mobile-gradient {
   background: radial-gradient(
@@ -285,6 +370,11 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .scroll-arrows span { animation: none; opacity: 0.85; }
 }
+/* On a light section the arrows are drawn in the dark text colour. */
+.section-light .scroll-arrows span,
+.section-breathe .scroll-arrows span {
+  border-color: rgba(18, 18, 18, 0.6);
+}
 
 /* ===== INFINITE LOGO MARQUEE ===== */
 .marquee-track {
@@ -327,6 +417,14 @@ html {
   margin-top: -1px;
 }
 
+/* ===== LIGHT SECTIONS (white — the product page, whose grey panels would
+   vanish on #F7F7F7). The navbar treats it as light, like .section-breathe. */
+.section-light {
+  position: relative;
+  background: #ffffff;
+  transform: translateZ(0);
+}
+
 /* ===== DARK SECTIONS (solid black bg, no animated bg bleed) ===== */
 .section-dark {
   position: relative;
@@ -363,12 +461,24 @@ html {
   font-style: normal;
   font-variation-settings: 'ital' 0;
   letter-spacing: 0.02em;
-  font-feature-settings: 'liga' 0, 'clig' 0;
+  font-feature-settings: 'liga' 0, 'clig' 0, 'ss05' 1;
 }
-/* Hero titles standardize on -2% tracking; keep the gradient span matching
-   whatever the parent h1 sets instead of this class's own default 0.02em. */
-h1 .gradient-text {
+/* Hero and section titles standardize on -2% tracking; keep the gradient span
+   matching whatever the parent heading sets instead of this class's own
+   default 0.02em. */
+h1 .gradient-text,
+h2 .gradient-text {
   letter-spacing: inherit;
+}
+/* In a heading the accent phrase wraps word by word with the rest of the
+   title. inline-block would move a multi-word phrase to the next line whole,
+   leaving the line above it half empty; slice keeps one continuous gradient
+   across the break. */
+h1 .gradient-text,
+h2 .gradient-text {
+  display: inline;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
 }
 .gradient-text-warm {
   background: linear-gradient(135deg, #FFAF64 0%, #FF5656 50%, #4B4DF7 100%);
@@ -455,4 +565,223 @@ h1 .gradient-text {
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-left,
   .animate-marquee-right { animation: none !important; }
+}
+
+/* ===== /lp/measured-vs-inferred. The inferred band is hatched and feathered
+   at both ends: an estimate has a range, not an edge. The stack flow's dots are
+   styled in StackFlow.tsx; only their paths live here, one per axis, and the
+   inbound lane runs them in reverse. ===== */
+.mvi-estimate {
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0 3px, rgba(255, 255, 255, 0.08) 3px 7px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 22%, black 78%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 22%, black 78%, transparent);
+}
+@keyframes mvi-flow-v {
+  0% { top: 0; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+@keyframes mvi-flow-h {
+  0% { left: 0; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* ===== /trust. What utilities cannot draw: the looping dashed connectors,
+   the audit log's pending -> signed loop, the FAQ icon's open state and the
+   certificate strip's container query. Scroll motion is <Reveal>, like every
+   page; everything else is utilities in app/[locale]/trust and components/trust. ===== */
+/* The FAQ accordion (components/trust/TrustFaq.tsx) is also the FAQ on
+   /product/skillvue-assess, which wraps it in .assess-faq. */
+.trust-page summary, .assess-faq summary { list-style: none; cursor: pointer; }
+.trust-page summary::-webkit-details-marker, .assess-faq summary::-webkit-details-marker { display: none; }
+.trust-page details[open]:not(.closing) .trust-faq-plus,
+.assess-faq details[open]:not(.closing) .trust-faq-plus { transform: rotate(45deg); }
+
+/* The dotted board the product mock-ups sit on. */
+.trust-dots { background: #F5F5F7 radial-gradient(rgba(18, 18, 18, 0.06) 0.8px, transparent 1.1px) 0 0 / 8px 8px; }
+
+.trust-dash-x,
+.trust-dash-x-rev { background: repeating-linear-gradient(90deg, rgba(18, 18, 18, 0.22) 0 4px, transparent 4px 8px); background-size: 8px 1.5px; animation: trust-dash-x 0.9s linear infinite; }
+.trust-dash-x-rev { animation-name: trust-dash-x-rev; }
+.trust-dash-y { background: repeating-linear-gradient(180deg, rgba(18, 18, 18, 0.22) 0 4px, transparent 4px 8px); background-size: 1.5px 8px; animation: trust-dash-y 0.9s linear infinite; }
+.trust-dash-flow { animation: trust-dash-flow 0.9s linear infinite; }
+@keyframes trust-dash-x { to { background-position: 8px 0; } }
+@keyframes trust-dash-x-rev { to { background-position: -8px 0; } }
+@keyframes trust-dash-y { to { background-position: 0 8px; } }
+@keyframes trust-dash-flow { to { stroke-dashoffset: -8; } }
+
+/* The audit log: the evaluator's field waits, then the decision is signed.
+   Without motion it rests on the signed state. */
+.trust-log-pending { opacity: 0; animation: trust-log-pending 9s ease infinite; }
+.trust-log-done { opacity: 1; animation: trust-log-done 9s ease infinite; }
+.trust-caret { animation: trust-caret 1s steps(1) infinite; }
+@keyframes trust-log-pending { 0%, 42% { opacity: 1; } 48%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes trust-log-done { 0%, 44% { opacity: 0; transform: translateY(3px); } 52%, 92% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+@keyframes trust-caret { 50% { opacity: 0; } }
+
+.trust-mask-62 { -webkit-mask-image: linear-gradient(180deg, #000000 62%, transparent); mask-image: linear-gradient(180deg, #000000 62%, transparent); }
+.trust-mask-70 { -webkit-mask-image: linear-gradient(180deg, #000000 70%, transparent); mask-image: linear-gradient(180deg, #000000 70%, transparent); }
+
+.trust-cq { container-type: inline-size; }
+@container (max-width: 470px) {
+  .trust-cert-strip { flex-direction: column; }
+  .trust-cert-strip > div { flex: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trust-page *, .trust-page *::before, .trust-page *::after { animation: none !important; }
+}
+
+/* ===== INSIGHTS HERO DECK (components/resources/InsightsDeck.tsx) =====
+   One 6 s loop per card, five cards offset by 1.2 s. In each 1.2 s slot a card
+   holds for 0.75 s and moves for 0.45 s. Front → lifts with a slight tilt,
+   solid for the first half of the move and fading as it clears, drops out of sight at the back, then rises through
+   the two places behind the front card back to the front. Transform and
+   opacity only. z-index steps between keyframes, so the card leaving stays
+   above the one arriving. */
+@keyframes insights-deck {
+  0%, 12.5%  { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; z-index: 5; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  16.5%      { transform: translateY(-45%) scale(1) rotate(3deg); opacity: 1; z-index: 6; animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1); }
+  19.99%     { transform: translateY(-75%) scale(1) rotate(5deg); opacity: 0; z-index: 6; }
+  20%, 52.5% { transform: translateY(10%) scale(0.84) rotate(0deg); opacity: 0; z-index: 1; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  60%, 72.5% { transform: translateY(8%) scale(0.88) rotate(0deg); opacity: 0.5; z-index: 2; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  80%, 92.5% { transform: translateY(5%) scale(0.94) rotate(0deg); opacity: 1; z-index: 3; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  100%       { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; z-index: 5; }
+}
+.insights-deck-card {
+  transform-origin: 50% 100%;
+  animation: insights-deck 6s linear infinite both;
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* A still stack: the first card in front, two behind it, the rest hidden. */
+  .insights-deck-card { animation: none; will-change: auto; }
+  .insights-deck-card[data-depth="0"] { transform: none; opacity: 1; z-index: 5; }
+  .insights-deck-card[data-depth="1"] { transform: translateY(5%) scale(0.94); opacity: 1; z-index: 3; }
+  .insights-deck-card[data-depth="2"] { transform: translateY(8%) scale(0.88); opacity: 0.5; z-index: 2; }
+  .insights-deck-card[data-depth="3"] { opacity: 0; z-index: 1; }
+}
+
+/* ===== BLOG HERO STACK (components/resources/BlogStack.tsx) =====
+   One 10 s loop per card, five cards offset by 2 s. Each 2 s slot holds for
+   1.5 s and moves for 0.5 s. A card rises from below the box into the front
+   place, then steps up three levels (smaller, darker each time), fades out at
+   the top, and waits below the box — clipped, so solid but unseen — until
+   its turn comes round again.
+   Positions are relative to the card's own height; the box clips the bottom
+   edge the cards rise through. */
+@keyframes blog-stack {
+  0%, 15%   { transform: translateY(0) scale(1); filter: brightness(1); opacity: 1; z-index: 5; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  20%, 35%  { transform: translateY(-16%) scale(0.96); filter: brightness(0.82); opacity: 1; z-index: 4; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  40%, 55%  { transform: translateY(-32%) scale(0.92); filter: brightness(0.7); opacity: 1; z-index: 3; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  60%, 75%  { transform: translateY(-48%) scale(0.88); filter: brightness(0.6); opacity: 1; z-index: 2; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  79.99%    { transform: translateY(-62%) scale(0.84); filter: brightness(0.55); opacity: 0; z-index: 1; }
+  80%, 95%  { transform: translateY(120%) scale(1); filter: brightness(1); opacity: 1; z-index: 6; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  100%      { transform: translateY(0) scale(1); filter: brightness(1); opacity: 1; z-index: 6; }
+}
+.blog-stack-card {
+  transform-origin: 50% 0%;
+  animation: blog-stack 10s linear infinite both;
+  will-change: transform, opacity, filter;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* A still stack: the first card in front, three behind it, one hidden. */
+  .blog-stack-card { animation: none; will-change: auto; }
+  .blog-stack-card[data-depth="0"] { transform: none; z-index: 5; }
+  .blog-stack-card[data-depth="1"] { transform: translateY(-16%) scale(0.96); filter: brightness(0.82); z-index: 4; }
+  .blog-stack-card[data-depth="2"] { transform: translateY(-32%) scale(0.92); filter: brightness(0.7); z-index: 3; }
+  .blog-stack-card[data-depth="3"] { transform: translateY(-48%) scale(0.88); filter: brightness(0.6); z-index: 2; }
+  .blog-stack-card[data-depth="4"] { opacity: 0; }
+}
+
+/* ===== PRESS HERO SEQUENCE (components/resources/PressSequence.tsx) =====
+   Five outlets, a 24 s loop, each outlet's three layers offset by 4.8 s
+   (20% of the loop). Per outlet: the group wipes in from the right (0-2.5%),
+   the tile holds, then zooms up and fades (7.5-10%) as the article grows out
+   of it, the article pans down (10-22.5%), and from 20% the next outlet
+   wipes in: one wipe line, the outgoing group clipped from the right exactly
+   as the incoming one is revealed from the right, on the same easing, so the
+   two never overlap. Then the group is hidden until its turn comes round.
+   The article is scaled from its top edge, so a pan of -8% at scale 1.08
+   reaches its bottom edge exactly; 1.08 crops only 4% off each side, inside
+   the articles' own margins. */
+@keyframes press-seq-group {
+  0%        { clip-path: inset(0 0 0 100%); opacity: 1; z-index: 2; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  2.5%      { clip-path: inset(0 0 0 0); opacity: 1; z-index: 2; }
+  19.99%    { clip-path: inset(0 0 0 0); opacity: 1; z-index: 2; }
+  20%       { clip-path: inset(0 0 0 0); opacity: 1; z-index: 1; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  22.5%     { clip-path: inset(0 100% 0 0); opacity: 1; z-index: 1; }
+  22.51%, 100% { clip-path: inset(0 100% 0 0); opacity: 0; z-index: 0; }
+}
+@keyframes press-seq-tile {
+  0%, 7.5%  { transform: scale(1); opacity: 1; animation-timing-function: cubic-bezier(0.55, 0, 0.45, 1); }
+  10%, 100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes press-seq-article {
+  0%, 7.5%  { transform: translateY(12%) scale(0.76); opacity: 0; animation-timing-function: cubic-bezier(0.55, 0, 0.45, 1); }
+  10%       { transform: translateY(0) scale(1.08); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  22.5%, 100% { transform: translateY(-8%) scale(1.08); opacity: 1; }
+}
+@keyframes press-seq-ring {
+  0%, 7.5%  { opacity: 0; }
+  10%, 100% { opacity: 1; }
+}
+.press-seq-group   { animation: press-seq-group 24s linear infinite both; }
+.press-seq-ring    { animation: press-seq-ring 24s linear infinite both; }
+.press-seq-tile    { transform-origin: 50% 50%; animation: press-seq-tile 24s linear infinite both; will-change: transform, opacity; }
+.press-seq-article { transform-origin: 50% 0%; animation: press-seq-article 24s linear infinite both; will-change: transform, opacity; }
+@media (prefers-reduced-motion: reduce) {
+  /* The Forbes tile, still. */
+  .press-seq-group, .press-seq-tile, .press-seq-article, .press-seq-ring { animation: none; will-change: auto; }
+  .press-seq-ring { opacity: 0; }
+  .press-seq-group { opacity: 0; }
+  .press-seq-group[data-first] { opacity: 1; clip-path: none; }
+  .press-seq-tile { transform: none; opacity: 1; }
+  .press-seq-article { opacity: 0; }
+}
+
+/* ===== HERO REVEAL (components/ui/reveal.tsx, `hero`) =====
+   Hero copy is visible from the first frame: only the movement animates, on
+   transform, from the offset <Reveal> passes in (--reveal-from) back to the
+   element's own place. Pure CSS, so it starts on first paint with no
+   JavaScript, and the text is never hidden while the page loads. */
+@keyframes reveal-hero {
+  from { transform: var(--reveal-from, translate(0, 30px)); }
+}
+.reveal-hero {
+  animation: reveal-hero var(--reveal-duration, 0.5s) var(--reveal-ease, ease-out) var(--reveal-delay, 0s) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-hero { animation: none; }
+}
+
+/* ===== TALENT PIONEERS HERO COLLAGE (components/customers/PioneersCollage.tsx) =====
+   One 6 s loop per photo, four photos offset by 1.5 s (25% of the loop). Each
+   photo holds 1 s and moves 0.5 s in each place: middle → bottom left → out of
+   sight (shrinking and fading where it stands) → top right (appearing where it
+   stands) → middle. The card sits at the middle place (left/top 10%, 80% wide)
+   and is moved from its top-left corner; translate is in % of its own size.
+   The photo growing into the middle is on top of the one leaving it. */
+@keyframes pioneers-collage {
+  0%, 16.67%    { transform: none; opacity: 1; z-index: 3; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  25%, 41.67%   { transform: translate(-12.5%, 77.5%) scale(0.35); opacity: 1; z-index: 2; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  50%           { transform: translate(-5%, 85%) scale(0.2); opacity: 0; z-index: 2; }
+  50.01%, 66.67% { transform: translate(81.25%, -3.75%) scale(0.2); opacity: 0; z-index: 1; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  75%, 91.66%   { transform: translate(72.5%, -12.5%) scale(0.375); opacity: 1; z-index: 1; }
+  91.67%        { transform: translate(72.5%, -12.5%) scale(0.375); opacity: 1; z-index: 4; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  100%          { transform: none; opacity: 1; z-index: 4; }
+}
+.pioneers-collage-card {
+  transform-origin: 0 0;
+  animation: pioneers-collage 6s linear infinite both;
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* The still collage: middle, top right, bottom left; the fourth hidden. */
+  .pioneers-collage-card { animation: none; will-change: auto; }
+  .pioneers-collage-card[data-place="0"] { transform: none; z-index: 3; }
+  .pioneers-collage-card[data-place="1"] { transform: translate(72.5%, -12.5%) scale(0.375); z-index: 1; }
+  .pioneers-collage-card[data-place="2"] { opacity: 0; }
+  .pioneers-collage-card[data-place="3"] { transform: translate(-12.5%, 77.5%) scale(0.35); z-index: 2; }
 }

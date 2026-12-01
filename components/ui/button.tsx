@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
  * default background is dark).
  */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-full text-[15px] font-medium leading-6 whitespace-nowrap transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "type-button inline-flex items-center justify-center gap-2 rounded-full whitespace-nowrap transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -28,18 +28,25 @@ const buttonVariants = cva(
         dark: "",
       },
       size: {
-        default: "px-6 py-3",
+        // py-4: the label's line height is 100% (type-button), so the padding
+        // carries the 48px pill height the old 24px line height used to give.
+        default: "px-6 py-4",
         // Tertiary is a plain text link inline with surrounding copy — it does not
         // carry the pill hit-box padding, only primary/secondary do (see Figma).
         tertiary: "",
       },
     },
     compoundVariants: [
+      // The 1px border sits outside the padding: a pixel less of it keeps the
+      // outlined pill at the same 48px as the primary beside it.
+      { variant: "secondary", size: "default", class: "py-[15px]" },
       { variant: "primary", mode: "light", class: "bg-[#4B4DF7] text-white hover:bg-[#3133E7]" },
       { variant: "primary", mode: "dark", class: "bg-[#6366F8] text-white hover:bg-[#4B4DF7]" },
       { variant: "secondary", mode: "light", class: "border-[#888888] text-[#888888] hover:bg-[#4B4DF7]/20 hover:border-[#4B4DF7]/50 hover:text-[#4B4DF7]" },
-      { variant: "secondary", mode: "dark", class: "border-[#4E4E4E] text-[#E6E6E6] hover:bg-[#8385FF]/20 hover:border-[#8385FF]/50 hover:text-[#8587FF]" },
-      { variant: "tertiary", mode: "light", class: "text-[#6366F8] hover:text-[#3133E7]" },
+      // Solid white outline; hover fills it white with a dark label.
+      { variant: "secondary", mode: "dark", class: "border-white text-white hover:bg-white hover:text-[#121212]" },
+      // #4B4DF7, not #6366F8: the lighter blue is 4.39:1 on white and fails AA.
+      { variant: "tertiary", mode: "light", class: "text-[#4B4DF7] hover:text-[#3133E7]" },
       { variant: "tertiary", mode: "dark", class: "text-[#6366F8] hover:text-[#8587FF]" },
     ],
     defaultVariants: {
@@ -49,6 +56,15 @@ const buttonVariants = cva(
     },
   }
 );
+
+/**
+ * The secondary pill on a light section, as /product draws it: a white pill
+ * with a #e5e7eb edge and a #121212 label. The `secondary` + `light` variant's
+ * #888 outline is 3.5:1 on white and fails AA, so pages converted to the light
+ * standard pass this as `className` instead (cn() lets it win over the variant).
+ */
+export const SECONDARY_ON_LIGHT =
+  "border-[#e5e7eb] bg-white text-[#121212] hover:bg-[#f7f7f7] hover:border-[#e5e7eb] hover:text-[#121212]";
 
 const ArrowRightIcon = <ArrowRight aria-hidden="true" />;
 
@@ -60,7 +76,7 @@ type ButtonBaseProps = VariantProps<typeof buttonVariants> & {
         asChild: true;
         // Radix's Slot takes exactly one child, so `icon`/`iconPosition` have no
         // effect here — embed your own icon inside the element passed as `children`.
-        icon?: never;
+        icon?: null;
         iconPosition?: never;
       }
     | {
