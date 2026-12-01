@@ -107,7 +107,9 @@ function Features({ product }: { product: Product }) {
   const t = useTranslations('product');
   const items = FEATURES[product];
   return (
-    <div className={`mt-6 lg:mt-8 grid gap-3 lg:gap-6 sm:grid-cols-2 ${items.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
+    // Four cards are 2×2 on tablet (DESIGN.md §3.1): four across at 1024–1100px
+    // portrait or on a landscape iPad, the text wrapped into narrow columns.
+    <div className={`mt-6 lg:mt-8 grid gap-3 lg:gap-6 sm:grid-cols-2 ${items.length === 4 ? 'lg:grid-cols-4 tablet:grid-cols-2' : 'lg:grid-cols-3'}`}>
       {items.map(([key, icon], i) => (
         <Reveal key={key} y={16} duration={0.6} delay={i * 0.06} className="rounded-2xl border border-[#e5e7eb] bg-[#f7f7f7] p-5 lg:p-6 lg:pb-7">
           <IconTile icon={icon} mode="light" />

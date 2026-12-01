@@ -222,7 +222,7 @@ export default function EatalyStoryPage() {
 
               <div>
                 <span className="type-eyebrow text-[#121212]/30 mb-5 block">{t('solution.skillsLabel')}</span>
-                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div className="grid md:grid-cols-2 lg:grid-cols-4 tablet:grid-cols-2 gap-5">
                   {SOLUTION_SKILLS.map((s) => (
                     <div key={s.id} className="rounded-2xl border border-[#e2e8f0] bg-white p-7 shadow-sm">
                       <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-5" style={{ background: 'rgba(75,77,247,0.08)' }}>
@@ -240,7 +240,7 @@ export default function EatalyStoryPage() {
               <span className="type-eyebrow block mb-4" style={{ color: '#047857' }}>{t('results.badge')}</span>
               <h2 className="max-w-[880px] text-[clamp(1.8rem,4vw,3rem)] font-semibold text-[#121212] leading-[1.4] tracking-[-0.02em] mb-10">{t('results.title')}</h2>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 tablet:grid-cols-2 gap-5 mb-5">
                 {RESULTS_METRICS.map((m) => (
                   <div key={m.id} className="rounded-2xl border p-8" style={{ background: '#b7f5d8', borderColor: '#93e0bb' }}>
                     <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-6" style={{ background: 'rgba(6,78,59,0.14)' }}>

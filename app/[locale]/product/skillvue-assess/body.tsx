@@ -183,7 +183,7 @@ export default async function SkillvueAssessPage() {
               title={t.rich('whyNow.title', { span: orange })}
               body={t('whyNow.body')}
             />
-            <div className="mx-auto mt-12 grid max-w-[1144px] grid-cols-1 gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-4">
+            <div className="mx-auto mt-12 grid max-w-[1144px] grid-cols-1 gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 tablet:grid-cols-2">
               {(t.raw('whyNow.cards') as { tag: string; title: string; basis: string; result: string }[]).map((c, i) => (
                 <Reveal key={c.tag} y={16} delay={i * 0.08} className="flex flex-col rounded-2xl bg-white p-6">
                   <p className="type-eyebrow text-[#4B4B4B]">{c.tag}</p>
@@ -427,7 +427,7 @@ export default async function SkillvueAssessPage() {
         <section id="use-cases" className={`scroll-mt-20 ${SECTION}`}>
           <div className={CONTAINER}>
             <Head eyebrow={t('useCases.eyebrow')} title={t('useCases.title')} body={t('useCases.body')} />
-            <div className="mx-auto mt-12 grid max-w-[1144px] grid-cols-1 gap-10 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-8">
+            <div className="mx-auto mt-12 grid max-w-[1144px] grid-cols-1 gap-10 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 tablet:grid-cols-2 lg:gap-8">
               {(t.raw('useCases.cards') as { tag: string; title: string; body: string; value: string; result: string; source: string }[]).map((c, i) => (
                 <Reveal key={c.tag} y={16} delay={i * 0.08} className="flex flex-col">
                   <p className={EYEBROW}>{c.tag}</p>
@@ -510,7 +510,7 @@ export default async function SkillvueAssessPage() {
         <section id="trust" className={SECTION}>
           <div className={CONTAINER}>
             <Head eyebrow={t('trust.eyebrow')} title={t('trust.title')} body={t('trust.body')} />
-            <div className="mx-auto mt-12 grid max-w-[1144px] grid-cols-1 gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-4">
+            <div className="mx-auto mt-12 grid max-w-[1144px] grid-cols-1 gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 tablet:grid-cols-2">
               {(t.raw('trust.cards') as { tag: string; title: string; body: string }[]).map((c, i) => (
                 <Reveal key={c.tag} y={16} delay={i * 0.08} className="flex flex-col rounded-2xl border border-black/[0.06] bg-white p-6">
                   <p className={EYEBROW}>{c.tag}</p>
