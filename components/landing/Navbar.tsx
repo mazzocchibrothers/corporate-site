@@ -255,8 +255,12 @@ export default function Navbar() {
             />
           </a>
 
-          {/* Desktop nav. absolutely centered */}
-          <div className="hidden lg:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+          {/* Desktop nav. Centred on the page from xl up. Between lg and xl it
+              sits in the row instead, spaced between the logo and the
+              language/CTA group: centred absolutely, it ran into the language
+              switcher below ~1170px (EN) and ~1210px (IT), since an absolute
+              box takes no room the row could push back against. */}
+          <div className="hidden lg:flex items-center gap-8 xl:absolute xl:left-1/2 xl:-translate-x-1/2">
             {navLinks.map((link) => (
               <div
                 key={link.id}
