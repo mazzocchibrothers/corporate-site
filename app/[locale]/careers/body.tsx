@@ -93,7 +93,7 @@ export default function CareersPage() {
               {/* Left — headline + CTAs */}
               <Reveal hero duration={0.7}>
                 <span className="type-eyebrow text-[#4B4DF7] mb-6 block">{t('text')}</span>
-                <HeroCopy>
+                <HeroCopy stackOnTablet>
                   <h1
                     className="font-semibold text-[#121212] mb-6 text-[48px] md:text-[58px]"
                     style={{ lineHeight: 1.1, letterSpacing: '-0.02em' }}

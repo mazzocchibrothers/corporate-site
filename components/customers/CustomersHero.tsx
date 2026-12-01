@@ -50,7 +50,7 @@ export default function CustomersHero() {
             >
               <span className="type-eyebrow font-medium text-[#4B4DF7]">{t('hero.eyebrow')}</span>
             </Reveal>
-            <HeroCopy>
+            <HeroCopy stackOnTablet>
               <Reveal hero
                 as="h1"
                 y={40}

@@ -74,7 +74,7 @@ export default function DouglasStoryPage() {
               {/* Main content */}
               <div className="lg:col-span-7 tablet:col-span-full flex flex-col">
                 <Reveal hero duration={0.7} delay={0.3} className="flex flex-col flex-1">
-                  <HeroCopy>
+                  <HeroCopy stackOnTablet>
                     <h1 className="text-[48px] md:text-[58px] font-semibold tracking-[-0.02em] text-white/95 mb-4" style={{ lineHeight: 1.1 }}>
                       {t.rich('headline', {
                         hl: (chunks) => <span style={{ color: '#7b7df9' }}>{chunks}</span>,

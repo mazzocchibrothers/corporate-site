@@ -70,11 +70,11 @@ export default function Mediaset1StoryPage() {
               <span className="type-body-sm text-white/[0.65]">Mediaset</span>
             </Reveal>
 
-            <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
+            <div className="grid lg:grid-cols-12 tablet:grid-cols-1 gap-12 lg:gap-16">
               {/* Main content */}
               <div className="lg:col-span-6">
                 <Reveal hero duration={0.7} delay={0.3}>
-                  <HeroCopy>
+                  <HeroCopy stackOnTablet>
                     <h1 className="text-[48px] md:text-[58px] font-semibold tracking-[-0.02em] text-white/95 mb-8" style={{ lineHeight: 1.1 }}>
                       {t.rich('headline', {
                         hl: (chunks) => <span style={{ color: '#7b7df9' }}>{chunks}</span>,
@@ -96,7 +96,7 @@ export default function Mediaset1StoryPage() {
               </div>
 
               {/* Client card + quote + video */}
-              <Reveal hero y={0} x={20} duration={0.6} delay={0.5} className="lg:col-span-5 lg:col-start-8 lg:pt-20">
+              <Reveal hero y={0} x={20} duration={0.6} delay={0.5} className="lg:col-span-5 lg:col-start-8 lg:pt-20 tablet:col-span-full tablet:col-start-auto tablet:pt-0">
                 <div className="rounded-2xl border border-white/[0.08] bg-white/[0.04] backdrop-blur-sm p-6">
                   <div className="flex items-center gap-4 mb-4 pb-4 border-b border-white/[0.08]">
                     <div className="w-12 h-12 rounded-xl overflow-hidden shrink-0 flex items-center justify-center">

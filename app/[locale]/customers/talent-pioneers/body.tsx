@@ -203,7 +203,7 @@ export default async function TalentPioneersPage() {
           <div className="max-w-[1400px] mx-auto w-full grid md:grid-cols-2 tablet:grid-cols-1 gap-10 md:gap-16 items-center">
             <Reveal hero y={24}>
               <p className={`${EYEBROW} text-[#4B4DF7]`}>{t('hero.eyebrow')}</p>
-              <HeroCopy>
+              <HeroCopy stackOnTablet>
                 <h1 className="pt-6 text-[48px] md:text-[58px] font-semibold leading-[1.1] tracking-[-1.6px] text-[#121212]">
                   {t.rich('hero.headline', {
                     hl: (chunks) => (
@@ -225,7 +225,11 @@ export default async function TalentPioneersPage() {
             {/* Drawn in code on a transparent background: the video it replaces
                 (/logos/talent-pioneers-hero.*) has a black backdrop baked in. */}
             <Reveal hero y={24} delay={0.1}>
-              <PioneersCollage />
+              {/* Square: stacked on tablet it would be as tall as the content is
+                  wide (968px at 1032, 1302px on a landscape iPad Pro). It has no
+                  landscape arrangement, so it is capped at 60% of the screen
+                  height and centred. */}
+              <PioneersCollage className="tablet:mx-auto tablet:max-w-[60vh]" />
             </Reveal>
           </div>
         </section>

@@ -117,7 +117,7 @@ export default function HubspotLandingPage({
                 </Button>
               )}
 
-              <HeroCopy>
+              <HeroCopy stackOnTablet>
                 <h1
                   className="text-[48px] md:text-[58px] font-semibold tracking-[-0.02em] text-[#121212] mb-4"
                   style={{ lineHeight: 1.1 }}

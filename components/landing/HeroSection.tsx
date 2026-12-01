@@ -57,7 +57,7 @@ export default function HeroSection() {
                 }}
               />
 
-              <HeroCopy>
+              <HeroCopy stackOnTablet>
                 <h1
                   className="hero-fade-up relative text-[48px] md:text-[58px] font-semibold tracking-[-0.02em] text-[#121212]"
                   style={{ lineHeight: 1.1 }}

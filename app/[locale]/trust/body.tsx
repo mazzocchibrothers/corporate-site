@@ -179,7 +179,7 @@ export default async function TrustPage() {
         {/* ── Hero ── */}
         <section className={cn(CONTAINER, 'pt-[168px] pb-16 grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] tablet:grid-cols-1 gap-14 items-stretch max-[760px]:pt-[120px] max-[760px]:pb-10 max-[760px]:gap-10')}>
           <Reveal hero className="flex flex-col justify-center gap-8">
-            <HeroCopy>
+            <HeroCopy stackOnTablet>
               <h1 className="font-semibold text-[48px] md:text-[58px] text-[#121212]" style={{ lineHeight: 1.1, letterSpacing: '-0.02em' }}>
                 {t('hero.title')}
               </h1>
