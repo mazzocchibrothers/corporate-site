@@ -265,7 +265,10 @@ export default function CareersPage() {
               delay={0.2}
               className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4"
             >
-              <div className="rounded-2xl overflow-hidden aspect-video">
+              {/* Side by side, the large photo takes the row's height rather than
+                  its own 16:9: the 2×2 beside it is 16:9 tiles plus a gap, 7px
+                  taller, and the two never lined up at the bottom. */}
+              <div className="rounded-2xl overflow-hidden aspect-video md:aspect-auto">
                 <img loading="lazy" decoding="async"
                   src="/careers/life_at_skillvue.avif"
                   alt="Skillvue team"
