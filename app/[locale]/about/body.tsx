@@ -396,7 +396,7 @@ export default function AboutPage() {
         </section>
 
         {/* ─── 4. WHO WE ARE — Skills Operating System ─────────────────────── */}
-        <section className="section-breathe px-5 md:px-8 lg:px-12" style={{ paddingTop: 112, paddingBottom: 112, minHeight: '100vh', display: 'flex', alignItems: 'center' }}>
+        <section className="section-breathe px-5 md:px-8 lg:px-12 max-md:min-h-screen landscape:min-h-screen" style={{ paddingTop: 112, paddingBottom: 112, display: 'flex', alignItems: 'center' }}>
           <div style={{ maxWidth: 1304, margin: '0 auto', width: '100%' }}>
             <p className="type-body-sm"
               style={{ fontWeight: 500, color: '#4b4df7', textTransform: 'uppercase', margin: '0 0 24px' }}
@@ -445,14 +445,13 @@ export default function AboutPage() {
 
         {/* ─── 5. OUR STORY ────────────────────────────────────────────────── */}
         <section
-          className="px-5 md:px-8 lg:px-12"
+          className="px-5 md:px-8 lg:px-12 max-md:min-h-screen landscape:min-h-screen"
           style={{
             position: 'relative',
             paddingTop: 112,
             paddingBottom: 112,
             backgroundColor: '#040404',
             overflow: 'hidden',
-            minHeight: '100vh',
             display: 'flex',
             alignItems: 'center',
           }}
@@ -548,7 +547,7 @@ export default function AboutPage() {
         </section>
 
         {/* ─── 6. FOUNDERS ─────────────────────────────────────────────────── */}
-        <section className="section-breathe px-5 md:px-8 lg:px-12" style={{ paddingTop: 112, paddingBottom: 112, minHeight: '100vh', display: 'flex', alignItems: 'center' }}>
+        <section className="section-breathe px-5 md:px-8 lg:px-12 max-md:min-h-screen landscape:min-h-screen" style={{ paddingTop: 112, paddingBottom: 112, display: 'flex', alignItems: 'center' }}>
           <div style={{ maxWidth: 1304, margin: '0 auto', width: '100%' }}>
             {/* Header */}
             <div style={{ marginBottom: 36 }}>
@@ -660,13 +659,12 @@ export default function AboutPage() {
 
         {/* ─── 7. ONE TEAM ─────────────────────────────────────────────────── */}
         <section
-          className="section-light px-5 md:px-8 lg:px-12"
+          className="section-light px-5 md:px-8 lg:px-12 max-md:min-h-screen landscape:min-h-screen"
           style={{
             position: 'relative',
             paddingTop: 80,
             paddingBottom: 80,
             overflow: 'hidden',
-            minHeight: '100vh',
             display: 'flex',
             alignItems: 'center',
           }}
@@ -730,7 +728,7 @@ export default function AboutPage() {
         </section>
 
         {/* ─── 8. LIFE AT SKILLVUE ─────────────────────────────────────────── */}
-        <section className="section-breathe px-5 md:px-8 lg:px-12" style={{ paddingTop: 128, paddingBottom: 128, minHeight: '100vh', display: 'flex', alignItems: 'center' }}>
+        <section className="section-breathe px-5 md:px-8 lg:px-12 max-md:min-h-screen landscape:min-h-screen" style={{ paddingTop: 128, paddingBottom: 128, display: 'flex', alignItems: 'center' }}>
           <div style={{ maxWidth: 1304, margin: '0 auto', width: '100%', display: 'flex', flexDirection: 'column', gap: 40 }}>
             {/* Header */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>

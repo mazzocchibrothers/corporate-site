@@ -166,7 +166,7 @@ export default function CareersPage() {
         </section>
 
         {/* ── 2. WHY SKILLVUE ─────────────────────────────────────── */}
-        <section className="section-breathe py-20 lg:py-28 min-h-screen flex flex-col justify-center">
+        <section className="section-breathe py-20 lg:py-28 max-md:min-h-screen landscape:min-h-screen flex flex-col justify-center">
           <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 w-full">
             <Reveal duration={0.7} className="max-w-4xl">
               <span className="type-eyebrow text-[#4B4DF7] mb-6 block">{t('text2')}</span>
@@ -188,7 +188,7 @@ export default function CareersPage() {
         </section>
 
         {/* ── 3. HOW WE HIRE ──────────────────────────────────────── */}
-        <section className="section-light relative py-20 lg:py-28 min-h-screen flex flex-col justify-center">
+        <section className="section-light relative py-20 lg:py-28 max-md:min-h-screen landscape:min-h-screen flex flex-col justify-center">
           <div
             className="absolute inset-0 pointer-events-none"
             aria-hidden
@@ -247,7 +247,7 @@ export default function CareersPage() {
         </section>
 
         {/* ── 4. LIFE AT SKILLVUE ─────────────────────────────────── */}
-        <section id="life-at-skillvue" className="section-breathe py-20 lg:py-28 min-h-screen flex flex-col justify-center">
+        <section id="life-at-skillvue" className="section-breathe py-20 lg:py-28 max-md:min-h-screen landscape:min-h-screen flex flex-col justify-center">
           <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
             <Reveal duration={0.7} className="mb-10 lg:mb-12">
               <span className="type-eyebrow text-[#4B4DF7] mb-4 block">{t('text4')}</span>
@@ -288,7 +288,7 @@ export default function CareersPage() {
         </section>
 
         {/* ── 5. OPEN ROLES ───────────────────────────────────────── */}
-        <section id="open-roles" className="section-light relative py-20 lg:py-28 min-h-screen flex flex-col justify-start">
+        <section id="open-roles" className="section-light relative py-20 lg:py-28 max-md:min-h-screen landscape:min-h-screen flex flex-col justify-start">
           <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 w-full">
             <Reveal duration={0.7} className="mb-8 lg:mb-10">
               <span className="type-eyebrow text-[#4B4DF7] mb-4 block">{t('text5')}</span>

@@ -231,7 +231,7 @@ export default async function TalentPioneersPage() {
         </section>
 
         {/* Why Talent Pioneers */}
-        <section className="section-breathe min-h-screen flex flex-col justify-center bg-[#F7F7F7] px-5 md:px-8 lg:px-12 py-16 md:py-24">
+        <section className="section-breathe max-md:min-h-screen landscape:min-h-screen flex flex-col justify-center bg-[#F7F7F7] px-5 md:px-8 lg:px-12 py-16 md:py-24">
           <div className="max-w-[1400px] mx-auto w-full grid md:grid-cols-2 gap-10 md:gap-16 items-center">
             <Reveal y={24}>
               <p className={`${EYEBROW} text-[#4b4df7]`}>{t('why.eyebrow')}</p>
@@ -261,7 +261,7 @@ export default async function TalentPioneersPage() {
         </section>
 
         {/* The day-to-day */}
-        <section id="meet-the-pioneers" className="section-light min-h-screen flex flex-col justify-center px-5 md:px-8 lg:px-12 py-16 md:py-24">
+        <section id="meet-the-pioneers" className="section-light max-md:min-h-screen landscape:min-h-screen flex flex-col justify-center px-5 md:px-8 lg:px-12 py-16 md:py-24">
           <div className="max-w-[1400px] mx-auto w-full">
             <Reveal y={24} className="w-full">
               <p className={`${EYEBROW} text-[#4B4DF7]`}>{t('dayToDay.eyebrow')}</p>
