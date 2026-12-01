@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { Reveal } from '@/components/ui/reveal';
-import { PressSequence } from '@/components/resources/PressSequence';
 import { useLocale, useTranslations } from 'next-intl';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/landing/Navbar';
@@ -151,32 +150,26 @@ export default function PressPage() {
         {/* 1. Hero */}
         <section className="section-light relative pt-[80px] min-h-[60vh] tablet:min-h-0 tablet:pt-[168px] tablet:pb-[88px] flex items-center overflow-hidden">
           <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8 w-full py-20 lg:py-28 tablet:py-0">
-            <div className="grid lg:grid-cols-12 tablet:grid-cols-1 gap-12 lg:gap-8 items-center">
-              <Reveal hero duration={0.7} className="lg:col-span-7 tablet:col-span-full">
-                <span className="type-eyebrow text-[#4B4DF7] mb-8 block">{t('text')}</span>
-                <HeroCopy>
-                  <h1
-                    className="font-semibold text-[#121212] mb-6 text-[48px] md:text-[58px]"
-                    style={{ lineHeight: 1.1, letterSpacing: '-0.02em' }}
-                  >{t.rich('heading', {
-                    br: () => <br />,
-                    span: (chunks) => <span>{chunks}</span>,
-                  })}</h1>
-                  <p className="type-body-lg hero-subtitle text-[#4B4B4B] mb-10">{t('body')}</p>
-                </HeroCopy>
-                <Button asChild variant="tertiary" mode="light">
-                  <a href="mailto:press@skillvue.ai">
-                    <Mail aria-hidden />
-                    press@skillvue.ai
-                  </a>
-                </Button>
-              </Reveal>
-              {/* Drawn in code on a transparent background: the video it replaces
-                  (/videos/press-hero-showcase.*) has a dark backdrop baked in. */}
-              <div className="flex justify-center lg:col-span-5 tablet:col-span-full">
-                <PressSequence />
-              </div>
-            </div>
+            {/* Text only: the animated press sequence (PressSequence) was removed. */}
+            <Reveal hero duration={0.7}>
+              <span className="type-eyebrow text-[#4B4DF7] mb-8 block">{t('text')}</span>
+              <HeroCopy stackOnTablet>
+                <h1
+                  className="font-semibold text-[#121212] mb-6 text-[48px] md:text-[58px]"
+                  style={{ lineHeight: 1.1, letterSpacing: '-0.02em' }}
+                >{t.rich('heading', {
+                  br: () => <>{' '}<br className="tablet:hidden" /></>, // stacked on tablet, the heading runs on (DESIGN.md §3.1)
+                  span: (chunks) => <span>{chunks}</span>,
+                })}</h1>
+                <p className="type-body-lg hero-subtitle text-[#4B4B4B] mb-10">{t('body')}</p>
+              </HeroCopy>
+              <Button asChild variant="tertiary" mode="light">
+                <a href="mailto:press@skillvue.ai">
+                  <Mail aria-hidden />
+                  press@skillvue.ai
+                </a>
+              </Button>
+            </Reveal>
           </div>
         </section>
 
