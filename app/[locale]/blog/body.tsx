@@ -158,8 +158,9 @@ export default function BlogPage() {
       <Navbar />
       <main>
         {/* 1. Hero */}
-        <section className="section-light relative pt-[80px] tablet:min-h-0 tablet:pt-[168px] tablet:pb-[88px] min-h-screen flex items-center">
-          <div className="max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8 w-full py-16 lg:py-0 tablet:py-0">
+        {/* Sized to its content with the Insights hero's padding (no full screen height); tablet takes the tablet hero spacing. */}
+        <section className="section-light relative pt-[80px] tablet:pt-[168px] tablet:pb-[88px]">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 w-full pt-16 pb-12 lg:pt-24 lg:pb-16 tablet:py-0">
             {/* Text only: the animated card stack (BlogStack) was removed. */}
             <Reveal hero duration={0.7}>
               <HeroCopy fullWidth>

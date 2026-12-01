@@ -148,8 +148,9 @@ export default function PressPage() {
       <main>
 
         {/* 1. Hero */}
-        <section className="section-light relative pt-[80px] min-h-[60vh] tablet:min-h-0 tablet:pt-[168px] tablet:pb-[88px] flex items-center overflow-hidden">
-          <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8 w-full py-20 lg:py-28 tablet:py-0">
+        {/* Sized to its content with the Insights hero's padding (no minimum height); tablet takes the tablet hero spacing. */}
+        <section className="section-light relative pt-[80px] tablet:pt-[168px] tablet:pb-[88px] overflow-hidden">
+          <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 w-full pt-16 pb-12 lg:pt-24 lg:pb-16 tablet:py-0">
             {/* Text only: the animated press sequence (PressSequence) was removed. */}
             <Reveal hero duration={0.7}>
               <span className="type-eyebrow text-[#4B4DF7] mb-8 block">{t('text')}</span>
