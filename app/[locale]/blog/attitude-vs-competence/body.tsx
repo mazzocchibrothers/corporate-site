@@ -53,7 +53,7 @@ export default async function BlogArticle1() {
         <section className="relative pt-[80px]">
           <img src="https://images.unsplash.com/photo-1713865469900-d12502a39875?w=1400&h=600&fit=crop" alt="" className="absolute inset-0 w-full h-full object-cover opacity-[0.12]" />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/30" />
-          <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 w-full py-20 lg:py-28">
+          <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8 w-full py-20 lg:py-28">
             <Button asChild
               variant="tertiary"
               mode="dark"
@@ -81,7 +81,7 @@ export default async function BlogArticle1() {
 
         {/* Intro */}
         <section className="section-breathe">
-          <div className="max-w-[780px] mx-auto px-8 lg:px-12 py-16 lg:py-20">
+          <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal y={20} duration={0.6}>
               <p className="type-body text-[#121212]/[0.65] mb-6">
                 {t('body2')}
@@ -123,7 +123,7 @@ export default async function BlogArticle1() {
 
         {/* When to prioritize */}
         <section className="section-breathe">
-          <div className="max-w-[780px] mx-auto px-8 lg:px-12 py-16 lg:py-20">
+          <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal y={20} duration={0.6}>
               <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-4 tracking-[-0.02em] leading-[1.15]">
                 {t('heading5')}
@@ -181,7 +181,7 @@ export default async function BlogArticle1() {
 
         {/* How to evaluate — accordions */}
         <section className="section-breathe">
-          <div className="max-w-[780px] mx-auto px-8 lg:px-12 py-16 lg:py-20">
+          <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal y={20} duration={0.6}>
               <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-4 tracking-[-0.02em] leading-[1.15]">
                 {t('heading6')}
@@ -225,7 +225,7 @@ export default async function BlogArticle1() {
 
         {/* Skill Verification */}
         <section className="section-breathe">
-          <div className="max-w-[780px] mx-auto px-8 lg:px-12 py-16 lg:py-20">
+          <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal y={20} duration={0.6}>
               <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-5 tracking-[-0.02em] leading-[1.15]">
                 {t('heading7')}

@@ -64,7 +64,7 @@ export default function ResponsibleAI() {
 
   return (
     <section id="responsible-ai" data-testid="responsible-ai" className="section-breathe relative py-16 md:py-20 lg:py-24">
-      <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+      <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
 
         {/* Responsible AI */}
         <Reveal duration={0.7} className="mb-8 md:mb-12">

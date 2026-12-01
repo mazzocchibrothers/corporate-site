@@ -121,7 +121,7 @@ export default function InsightsPage() {
             than slipping under them: each card is its own layer while it
             fades in. */}
         <section className="section-light relative z-10 pt-[80px]">
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 w-full pt-16 pb-12 lg:pt-24 lg:pb-16">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 w-full pt-16 pb-12 lg:pt-24 lg:pb-16">
             <Reveal hero duration={0.7}>
               <HeroCopy>
                 <h1 className={`font-semibold text-[#121212] mb-6 ${lang === 'it' ? 'text-[clamp(32px,calc((100vw-64px)/8),48px)]' : 'text-[48px]'} md:text-[58px]`} style={{ lineHeight: 1.1, letterSpacing: '-0.02em' }}>{t('heading')}</h1>
@@ -162,7 +162,7 @@ export default function InsightsPage() {
 
         {/* The list, newest first, directly under the filters. */}
         <section className="section-breathe">
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 py-12 lg:py-16">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 py-12 lg:py-16">
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {shown.map((e, i) => renderCard(e, i))}
             </div>

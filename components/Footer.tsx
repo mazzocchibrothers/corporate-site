@@ -53,7 +53,7 @@ export default function Footer() {
 
   return (
     <footer className="relative border-t border-white/[0.04] bg-[#050508] pt-10 md:pt-14 pb-6">
-      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
         <div className="grid lg:grid-cols-[auto_1fr] gap-8 lg:gap-12 mb-8">
 
           {/* Left: logo + socials */}

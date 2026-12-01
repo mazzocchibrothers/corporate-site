@@ -294,7 +294,7 @@ export default function AboutPage() {
                 display: 'flex', justifyContent: 'center', padding: '0 0 56px',
               }}
             >
-              <div className="px-5 md:px-8 lg:px-12" style={{ width: '100%', maxWidth: 1304, display: 'flex', flexDirection: 'column', gap: 40 }}>
+              <div className="px-5 md:px-8 lg:px-12 tablet:px-8" style={{ width: '100%', maxWidth: 1304, display: 'flex', flexDirection: 'column', gap: 40 }}>
                 {/* Stats row */}
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: 24 }}>
                   {stats.map((s, i) => (
@@ -331,7 +331,7 @@ export default function AboutPage() {
 
         {/* ─── 2. VISION + MISSION (compound) ──────────────────────────────── */}
         <section
-          className="section-light px-5 md:px-8 lg:px-12"
+          className="section-light px-5 md:px-8 lg:px-12 tablet:px-8"
           style={{
             position: 'relative',
             paddingTop: 112,
@@ -396,7 +396,7 @@ export default function AboutPage() {
         </section>
 
         {/* ─── 4. WHO WE ARE — Skills Operating System ─────────────────────── */}
-        <section className="section-breathe px-5 md:px-8 lg:px-12 max-md:min-h-screen landscape:min-h-screen" style={{ paddingTop: 112, paddingBottom: 112, display: 'flex', alignItems: 'center' }}>
+        <section className="section-breathe px-5 md:px-8 lg:px-12 tablet:px-8 min-h-screen tablet:min-h-0" style={{ paddingTop: 112, paddingBottom: 112, display: 'flex', alignItems: 'center' }}>
           <div style={{ maxWidth: 1304, margin: '0 auto', width: '100%' }}>
             <p className="type-body-sm"
               style={{ fontWeight: 500, color: '#4b4df7', textTransform: 'uppercase', margin: '0 0 24px' }}
@@ -445,7 +445,7 @@ export default function AboutPage() {
 
         {/* ─── 5. OUR STORY ────────────────────────────────────────────────── */}
         <section
-          className="px-5 md:px-8 lg:px-12 max-md:min-h-screen landscape:min-h-screen"
+          className="px-5 md:px-8 lg:px-12 tablet:px-8 min-h-screen tablet:min-h-0"
           style={{
             position: 'relative',
             paddingTop: 112,
@@ -547,7 +547,7 @@ export default function AboutPage() {
         </section>
 
         {/* ─── 6. FOUNDERS ─────────────────────────────────────────────────── */}
-        <section className="section-breathe px-5 md:px-8 lg:px-12 max-md:min-h-screen landscape:min-h-screen" style={{ paddingTop: 112, paddingBottom: 112, display: 'flex', alignItems: 'center' }}>
+        <section className="section-breathe px-5 md:px-8 lg:px-12 tablet:px-8 min-h-screen tablet:min-h-0" style={{ paddingTop: 112, paddingBottom: 112, display: 'flex', alignItems: 'center' }}>
           <div style={{ maxWidth: 1304, margin: '0 auto', width: '100%' }}>
             {/* Header */}
             <div style={{ marginBottom: 36 }}>
@@ -659,7 +659,7 @@ export default function AboutPage() {
 
         {/* ─── 7. ONE TEAM ─────────────────────────────────────────────────── */}
         <section
-          className="section-light px-5 md:px-8 lg:px-12 max-md:min-h-screen landscape:min-h-screen"
+          className="section-light px-5 md:px-8 lg:px-12 tablet:px-8 min-h-screen tablet:min-h-0"
           style={{
             position: 'relative',
             paddingTop: 80,
@@ -728,7 +728,7 @@ export default function AboutPage() {
         </section>
 
         {/* ─── 8. LIFE AT SKILLVUE ─────────────────────────────────────────── */}
-        <section className="section-breathe px-5 md:px-8 lg:px-12 max-md:min-h-screen landscape:min-h-screen" style={{ paddingTop: 128, paddingBottom: 128, display: 'flex', alignItems: 'center' }}>
+        <section className="section-breathe px-5 md:px-8 lg:px-12 tablet:px-8 min-h-screen tablet:min-h-0" style={{ paddingTop: 128, paddingBottom: 128, display: 'flex', alignItems: 'center' }}>
           <div style={{ maxWidth: 1304, margin: '0 auto', width: '100%', display: 'flex', flexDirection: 'column', gap: 40 }}>
             {/* Header */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>

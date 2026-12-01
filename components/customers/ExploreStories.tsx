@@ -74,7 +74,7 @@ export default function ExploreStories() {
 
   return (
     <section id="explore" data-testid="explore-stories" className="section-light relative py-20 lg:py-28">
-      <div className="max-w-[1400px] mx-auto px-8 lg:px-12">
+      <div className="max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8">
         <Reveal duration={0.7} className="mb-10">
           <h2 className="max-w-[880px] text-[clamp(2.5rem,5vw,3rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-[#121212] mb-6">{t.rich('exploreStories.heading', {
             span: (chunks) => <span className="font-semibold">{chunks}</span>,

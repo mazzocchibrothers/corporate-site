@@ -24,7 +24,7 @@ export default function PrivacyPolicyAlgo() {
       <main>
         {/* Hero */}
         <section className="section-light relative pt-[80px]">
-          <div className="relative z-10 max-w-[900px] mx-auto px-8 lg:px-12 py-20 lg:py-28">
+          <div className="relative z-10 max-w-[900px] mx-auto px-8 lg:px-12 tablet:px-8 py-20 lg:py-28">
             <Reveal hero y={20} duration={0.6}>
               <span className="type-eyebrow text-[#4B4DF7] mb-6 block">
                 {t('text')}</span>
@@ -56,7 +56,7 @@ export default function PrivacyPolicyAlgo() {
 
         {/* Content */}
         <section className="section-breathe py-16 lg:py-24">
-          <div className="max-w-[900px] mx-auto px-8 lg:px-12">
+          <div className="max-w-[900px] mx-auto px-8 lg:px-12 tablet:px-8">
             <Reveal
               y={20}
               duration={0.6}

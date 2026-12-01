@@ -86,9 +86,9 @@ export default function CareersPage() {
       <main>
 
         {/* ── 1. HERO ─────────────────────────────────────────────── */}
-        <section className="section-light relative overflow-hidden pt-[80px] min-h-screen flex flex-col justify-center">
-          <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 py-16 lg:py-24">
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <section className="section-light relative overflow-hidden pt-[80px] tablet:min-h-0 tablet:pt-[168px] tablet:pb-[88px] min-h-screen flex flex-col justify-center">
+          <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 py-16 lg:py-24 tablet:py-0">
+            <div className="grid lg:grid-cols-2 tablet:grid-cols-1 gap-12 lg:gap-16 items-center">
 
               {/* Left — headline + CTAs */}
               <Reveal hero duration={0.7}>
@@ -166,8 +166,8 @@ export default function CareersPage() {
         </section>
 
         {/* ── 2. WHY SKILLVUE ─────────────────────────────────────── */}
-        <section className="section-breathe py-20 lg:py-28 max-md:min-h-screen landscape:min-h-screen flex flex-col justify-center">
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 w-full">
+        <section className="section-breathe py-20 lg:py-28 min-h-screen tablet:min-h-0 flex flex-col justify-center">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 w-full">
             <Reveal duration={0.7} className="max-w-4xl">
               <span className="type-eyebrow text-[#4B4DF7] mb-6 block">{t('text2')}</span>
               <h2
@@ -188,7 +188,7 @@ export default function CareersPage() {
         </section>
 
         {/* ── 3. HOW WE HIRE ──────────────────────────────────────── */}
-        <section className="section-light relative py-20 lg:py-28 max-md:min-h-screen landscape:min-h-screen flex flex-col justify-center">
+        <section className="section-light relative py-20 lg:py-28 min-h-screen tablet:min-h-0 flex flex-col justify-center">
           <div
             className="absolute inset-0 pointer-events-none"
             aria-hidden
@@ -196,7 +196,7 @@ export default function CareersPage() {
               background: 'radial-gradient(ellipse 80% 60% at 70% 50%, rgba(75,77,247,0.07) 0%, transparent 70%)',
             }}
           />
-          <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+          <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
             <Reveal duration={0.7} className="mb-12 lg:mb-16 max-w-2xl">
               <span className="type-eyebrow text-[#4B4DF7] mb-6 block">{t('text3')}</span>
               <h2
@@ -247,8 +247,8 @@ export default function CareersPage() {
         </section>
 
         {/* ── 4. LIFE AT SKILLVUE ─────────────────────────────────── */}
-        <section id="life-at-skillvue" className="section-breathe py-20 lg:py-28 max-md:min-h-screen landscape:min-h-screen flex flex-col justify-center">
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+        <section id="life-at-skillvue" className="section-breathe py-20 lg:py-28 min-h-screen tablet:min-h-0 flex flex-col justify-center">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
             <Reveal duration={0.7} className="mb-10 lg:mb-12">
               <span className="type-eyebrow text-[#4B4DF7] mb-4 block">{t('text4')}</span>
               <h2
@@ -291,8 +291,8 @@ export default function CareersPage() {
         </section>
 
         {/* ── 5. OPEN ROLES ───────────────────────────────────────── */}
-        <section id="open-roles" className="section-light relative py-20 lg:py-28 max-md:min-h-screen landscape:min-h-screen flex flex-col justify-start">
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 w-full">
+        <section id="open-roles" className="section-light relative py-20 lg:py-28 min-h-screen tablet:min-h-0 flex flex-col justify-start">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 w-full">
             <Reveal duration={0.7} className="mb-8 lg:mb-10">
               <span className="type-eyebrow text-[#4B4DF7] mb-4 block">{t('text5')}</span>
               <h2

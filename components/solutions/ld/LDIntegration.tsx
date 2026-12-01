@@ -11,7 +11,7 @@ export default function LDIntegration() {
 
   return (
     <section id="ld-integration" data-testid="ld-integration" className="section-light relative py-20 lg:py-28">
-      <div className="max-w-[1400px] mx-auto px-8 lg:px-12">
+      <div className="max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8">
         <Reveal duration={0.7} className="rounded-2xl border border-[#e5e7eb] bg-[#f7f7f7] p-10">
           <h2 className="max-w-[880px] text-[clamp(1.5rem,4vw,3rem)] font-semibold leading-[1.1] text-[#121212] mb-6 tracking-[-0.02em]">{t.rich('ldIntegration.heading', {
             span: (chunks) => <span className="font-semibold">{chunks}</span>,

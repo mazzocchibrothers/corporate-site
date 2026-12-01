@@ -19,7 +19,7 @@ const CATEGORIES = Array.from(new Set(partners.map((p) => p.category))).filter((
 const FILTERS = ['all', ...CATEGORIES] as const;
 type Filter = (typeof FILTERS)[number];
 
-const container = 'max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12';
+const container = 'max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8';
 
 // The line break is desktop-only, so it carries the space the message does
 // not: without it a phone reads the two sentences run together.
@@ -62,7 +62,7 @@ export default function PartnersPage() {
       <Navbar />
       <main>
         {/* Hero */}
-        <section className="section-light relative overflow-hidden min-h-screen flex flex-col justify-center pt-[80px]">
+        <section className="section-light relative overflow-hidden min-h-screen flex flex-col justify-center pt-[80px] tablet:min-h-0 tablet:pt-[168px] tablet:pb-[88px]">
           <div className="absolute inset-0" aria-hidden="true">
             {/* Light wash (interim light standard): the same photo and blur
                 as before, without the dark brightness filter, under a white

@@ -149,10 +149,10 @@ export default function PressPage() {
       <main>
 
         {/* 1. Hero */}
-        <section className="section-light relative pt-[80px] min-h-[60vh] flex items-center overflow-hidden">
-          <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 w-full py-20 lg:py-28">
-            <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-              <Reveal hero duration={0.7} className="lg:col-span-7">
+        <section className="section-light relative pt-[80px] min-h-[60vh] tablet:min-h-0 tablet:pt-[168px] tablet:pb-[88px] flex items-center overflow-hidden">
+          <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8 w-full py-20 lg:py-28 tablet:py-0">
+            <div className="grid lg:grid-cols-12 tablet:grid-cols-1 gap-12 lg:gap-8 items-center">
+              <Reveal hero duration={0.7} className="lg:col-span-7 tablet:col-span-full">
                 <span className="type-eyebrow text-[#4B4DF7] mb-8 block">{t('text')}</span>
                 <HeroCopy>
                   <h1
@@ -173,7 +173,7 @@ export default function PressPage() {
               </Reveal>
               {/* Drawn in code on a transparent background: the video it replaces
                   (/videos/press-hero-showcase.*) has a dark backdrop baked in. */}
-              <div className="flex justify-center lg:col-span-5">
+              <div className="flex justify-center lg:col-span-5 tablet:col-span-full">
                 <PressSequence />
               </div>
             </div>
@@ -182,7 +182,7 @@ export default function PressPage() {
 
         {/* 2. Press Coverage */}
         <section className="section-breathe py-20 lg:py-28">
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
             <Reveal
               y={20}
               duration={0.6}
@@ -238,7 +238,7 @@ export default function PressPage() {
         {/* 2b. Italian Press Coverage — only shown in IT */}
         {lang === 'it' && (
           <section className="section-breathe py-16 lg:py-20 border-t border-[#121212]/[0.04]">
-            <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+            <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
               <Reveal
                 y={20}
                 duration={0.6}
@@ -296,7 +296,7 @@ export default function PressPage() {
 
         {/* 3. Interviews */}
         <section className="section-breathe py-16 lg:py-20 border-t border-[#121212]/[0.04]">
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
             <Reveal
               y={20}
               duration={0.6}
@@ -344,7 +344,7 @@ export default function PressPage() {
 
         {/* 4. Press Releases */}
         <section className="section-light relative py-20 lg:py-28">
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
             <Reveal
               y={20}
               duration={0.6}
@@ -384,7 +384,7 @@ export default function PressPage() {
 
         {/* 5. Investors — animated marquee, same as About (white, continuing the releases) */}
         <section className="section-light relative pt-8 pb-8">
-          <div className="max-w-[1400px] mx-auto px-8 lg:px-12">
+          <div className="max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8">
             <span className="type-eyebrow text-[#4B4DF7] mb-6 block text-center">{t('text5')}</span>
           </div>
           <div

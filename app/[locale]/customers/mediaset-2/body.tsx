@@ -56,13 +56,13 @@ export default function Mediaset2StoryPage() {
       <main>
 
         {/* ===== HERO ===== */}
-        <section className="relative pt-[80px] min-h-screen flex items-center">
+        <section className="relative pt-[80px] tablet:min-h-0 tablet:pt-[168px] tablet:pb-[88px] min-h-screen flex items-center">
           <div className="absolute inset-0 overflow-hidden">
             <img src="/logos/customer-story-cover-mediaset.avif" alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'blur(8px) brightness(0.25)', transform: 'scale(1.1)' }} />
             <div className="absolute inset-0 bg-black/40" />
           </div>
 
-          <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 py-8 lg:py-10">
+          <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 py-8 lg:py-10 tablet:py-0">
             {/* Breadcrumb */}
             <Reveal hero y={0} delay={0.2} className="mb-5 flex items-center gap-2">
               <Button variant="tertiary" mode="dark" icon={null} onClick={() => { router.push(href('customers', lang)); window.scrollTo(0, 0); }}>{t('breadcrumb')}</Button>
@@ -70,7 +70,7 @@ export default function Mediaset2StoryPage() {
               <span className="type-body-sm text-white/[0.65]">Mediaset</span>
             </Reveal>
 
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
+            <div className="grid lg:grid-cols-12 tablet:grid-cols-1 gap-8 lg:gap-12">
               {/* Main content */}
               <div className="lg:col-span-8 flex flex-col">
                 <Reveal hero duration={0.7} delay={0.3} className="flex flex-col flex-1">
@@ -145,7 +145,7 @@ export default function Mediaset2StoryPage() {
 
         {/* ===== CONTENT SECTIONS ===== */}
         <section id="context-section" className="section-breathe relative py-16 lg:py-20" style={{ background: '#F7F7F7' }}>
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
 
             {/* CONTEXT */}
             <Section className="mb-24">
@@ -297,7 +297,7 @@ export default function Mediaset2StoryPage() {
           lang={lang}
           finalHeading={t('finalCta.headline')}
           finalAccent={t('finalCta.accent')}
-          containerClassName="px-8 lg:px-12"
+          containerClassName="px-8 lg:px-12 tablet:px-8"
         />
       </main>
     </>

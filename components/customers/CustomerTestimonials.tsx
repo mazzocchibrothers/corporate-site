@@ -19,7 +19,7 @@ export default function CustomerTestimonials() {
 
   return (
     <section id="customers-testimonials" data-testid="customers-testimonials" className="section-breathe relative py-20 lg:py-28">
-      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
         <Reveal duration={0.7} className="mb-14">
           <span className="type-eyebrow block font-medium text-[#4B4DF7] mb-4">{t('testimonials.eyebrow')}</span>
           <h2 className="max-w-[880px] text-[clamp(1.8rem,3.5vw,3rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-[#1E1E1E] mb-4">{t.rich('testimonials.heading', {

@@ -159,10 +159,10 @@ export default function BlogPage() {
       <Navbar />
       <main>
         {/* 1. Hero */}
-        <section className="section-light relative pt-[80px] min-h-screen flex items-center">
-          <div className="max-w-[1400px] mx-auto px-8 lg:px-12 w-full py-16 lg:py-0">
-            <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-              <Reveal hero duration={0.7} className="lg:col-span-7">
+        <section className="section-light relative pt-[80px] tablet:min-h-0 tablet:pt-[168px] tablet:pb-[88px] min-h-screen flex items-center">
+          <div className="max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8 w-full py-16 lg:py-0 tablet:py-0">
+            <div className="grid lg:grid-cols-12 tablet:grid-cols-1 gap-12 lg:gap-8 items-center">
+              <Reveal hero duration={0.7} className="lg:col-span-7 tablet:col-span-full">
                 <HeroCopy>
                   <h1
                     className="font-semibold text-[#121212] mb-8 text-[48px] md:text-[58px]"
@@ -185,7 +185,7 @@ export default function BlogPage() {
               </Reveal>
               {/* Drawn in code on a transparent background: the video it replaces
                   (/videos/blog-hero-showcase.*) has a black backdrop baked in. */}
-              <div className="flex justify-center lg:col-span-5">
+              <div className="flex justify-center lg:col-span-5 tablet:col-span-full">
                 <BlogStack
                   cards={[
                     { src: '/newsletter-july-cover.avif', tag: t('articles.newsletter-july-2026.tag') },
@@ -202,7 +202,7 @@ export default function BlogPage() {
 
         {/* 2. Newsletters */}
         <section id="articles" className="section-breathe">
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 py-20 lg:py-28">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 py-20 lg:py-28">
             <Reveal y={20} duration={0.6} className="mb-10 md:mb-14">
               <div className="relative overflow-hidden rounded-3xl bg-[#030101] flex flex-col md:flex-row md:items-stretch justify-between gap-2 md:gap-8">
                 <div className="relative z-10 flex flex-col justify-center px-8 py-10 md:px-14 md:py-14 md:flex-[38]">
@@ -235,7 +235,7 @@ export default function BlogPage() {
 
         {/* 3. All Articles */}
         <section className="section-breathe">
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 pb-20 lg:pb-28">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 pb-20 lg:pb-28">
             <Reveal y={20} duration={0.6} className="flex flex-col gap-6 mb-8 md:mb-12">
               <h2 className="max-w-[880px] text-[clamp(1.5rem,4vw,3rem)] font-semibold text-[#121212] tracking-[-0.02em]">{t('heading2')}</h2>
               <div className="flex flex-wrap items-center gap-3">

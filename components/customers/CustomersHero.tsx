@@ -39,8 +39,8 @@ export default function CustomersHero() {
   const logoFiles = [...clientLogos, ...clientLogos];
   return (
     <section id="customers-hero" data-testid="customers-hero" className="section-light relative pt-[80px]">
-      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 py-24 lg:py-32">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] gap-16 lg:gap-12 items-center">
+      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 py-24 lg:py-32">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] tablet:grid-cols-1 gap-16 lg:gap-12 items-center">
           <div>
             <Reveal hero
               y={20}

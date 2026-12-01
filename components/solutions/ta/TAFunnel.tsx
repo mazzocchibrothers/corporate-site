@@ -158,7 +158,7 @@ export default function TAFunnel() {
 
   return (
     <section id="ta-funnel" data-testid="ta-funnel" className="section-breathe relative py-20 lg:py-28">
-      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
 
         {/* Title */}
         <Reveal duration={0.7} className="mb-8 md:mb-14">

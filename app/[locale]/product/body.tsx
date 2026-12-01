@@ -137,7 +137,7 @@ function ReadMore({ product }: { product: 'map' | 'assess' }) {
 export default function SkillvueMapPage() {
   const t = useTranslations('product');
   const locale = useLocale();
-  const container = 'max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12';
+  const container = 'max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8';
   const section = 'scroll-mt-20 border-t border-[#e5e7eb] py-16 lg:pt-[120px] lg:pb-[104px]';
 
   return (
@@ -147,7 +147,7 @@ export default function SkillvueMapPage() {
         <div className="section-light">
           {/* Hero — the headline block and the three-products block together
               make up the hero, sized to the viewport as one unit. */}
-          <div className="min-h-screen flex flex-col justify-center">
+          <div className="min-h-screen tablet:min-h-0 flex flex-col justify-center">
             <section className="pt-[120px] pb-8 lg:pt-[152px] text-center">
               <Reveal hero duration={0.7} className={`${container} flex flex-col items-center`}>
                 <HeroCopy>

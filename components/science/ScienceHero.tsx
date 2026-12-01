@@ -12,10 +12,10 @@ export default function ScienceHero() {
   const lang = useLocale();
   const t = useTranslations('science');
   return (
-    <section id="science-hero" data-testid="science-hero" className="section-light relative min-h-screen flex flex-col justify-center pt-[80px] overflow-hidden">
-      <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 w-full py-10 md:py-16 lg:py-0">
-        <div className="lg:grid lg:grid-cols-12 lg:gap-8 items-center">
-          <div className="lg:col-span-7 flex flex-col gap-6 md:gap-8">
+    <section id="science-hero" data-testid="science-hero" className="section-light relative min-h-screen flex flex-col justify-center pt-[80px] tablet:min-h-0 tablet:pt-[168px] tablet:pb-[88px] overflow-hidden">
+      <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 w-full py-10 md:py-16 lg:py-0 tablet:py-0">
+        <div className="lg:grid lg:grid-cols-12 tablet:grid-cols-1 lg:gap-8 items-center">
+          <div className="lg:col-span-7 tablet:col-span-full flex flex-col gap-6 md:gap-8">
             <HeroCopy className="flex flex-col gap-6 md:gap-8">
               <Reveal hero
                 as="h1"

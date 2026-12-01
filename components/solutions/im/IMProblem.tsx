@@ -48,7 +48,7 @@ export default function IMProblem() {
 
   return (
     <section id="im-problem" data-testid="im-problem" className="section-breathe relative py-20 lg:py-24">
-      <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+      <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
         <Reveal duration={0.7} className="mb-12 md:mb-16">
           <h2 className="max-w-[880px] text-[clamp(1.8rem,3.5vw,3rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-[#121212]">{t.rich('imProblem.heading', {
             span: (chunks) => <span className="font-semibold">{chunks}</span>,

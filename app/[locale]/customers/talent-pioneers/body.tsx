@@ -181,7 +181,7 @@ function DayToDayCarousel({
   const cards = () => items.map((item) => <DayToDayCard key={item.id} item={item} t={t} lang={lang} />);
 
   return (
-    <TalentPioneersCarousel className="px-5 md:px-8 lg:px-12">
+    <TalentPioneersCarousel className="px-5 md:px-8 lg:px-12 tablet:px-8">
       <div className="flex items-stretch gap-5 shrink-0 pr-5">{cards()}</div>
       <div className="flex items-stretch gap-5 shrink-0 pr-5" aria-hidden inert>{cards()}</div>
     </TalentPioneersCarousel>
@@ -199,8 +199,8 @@ export default async function TalentPioneersPage() {
       <Navbar />
       <main>
         {/* Hero */}
-        <section className="section-light min-h-screen flex flex-col justify-center px-5 md:px-8 lg:px-12 pt-24 pb-16">
-          <div className="max-w-[1400px] mx-auto w-full grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+        <section className="section-light min-h-screen flex flex-col justify-center px-5 md:px-8 lg:px-12 tablet:px-8 pt-24 pb-16 tablet:min-h-0 tablet:pt-[168px] tablet:pb-[88px]">
+          <div className="max-w-[1400px] mx-auto w-full grid md:grid-cols-2 tablet:grid-cols-1 gap-10 md:gap-16 items-center">
             <Reveal hero y={24}>
               <p className={`${EYEBROW} text-[#4B4DF7]`}>{t('hero.eyebrow')}</p>
               <HeroCopy>
@@ -231,7 +231,7 @@ export default async function TalentPioneersPage() {
         </section>
 
         {/* Why Talent Pioneers */}
-        <section className="section-breathe max-md:min-h-screen landscape:min-h-screen flex flex-col justify-center bg-[#F7F7F7] px-5 md:px-8 lg:px-12 py-16 md:py-24">
+        <section className="section-breathe min-h-screen tablet:min-h-0 flex flex-col justify-center bg-[#F7F7F7] px-5 md:px-8 lg:px-12 tablet:px-8 py-16 md:py-24">
           <div className="max-w-[1400px] mx-auto w-full grid md:grid-cols-2 gap-10 md:gap-16 items-center">
             <Reveal y={24}>
               <p className={`${EYEBROW} text-[#4b4df7]`}>{t('why.eyebrow')}</p>
@@ -261,7 +261,7 @@ export default async function TalentPioneersPage() {
         </section>
 
         {/* The day-to-day */}
-        <section id="meet-the-pioneers" className="section-light max-md:min-h-screen landscape:min-h-screen flex flex-col justify-center px-5 md:px-8 lg:px-12 py-16 md:py-24">
+        <section id="meet-the-pioneers" className="section-light min-h-screen tablet:min-h-0 flex flex-col justify-center px-5 md:px-8 lg:px-12 tablet:px-8 py-16 md:py-24">
           <div className="max-w-[1400px] mx-auto w-full">
             <Reveal y={24} className="w-full">
               <p className={`${EYEBROW} text-[#4B4DF7]`}>{t('dayToDay.eyebrow')}</p>
@@ -273,14 +273,14 @@ export default async function TalentPioneersPage() {
             </Reveal>
             {/* The strip runs out to the section's edge, into the gutter, and
                 its padding puts the first card back on the content edge. */}
-            <Reveal y={24} delay={0.1} className="pt-12 -mx-5 md:-mx-8 lg:-mx-12">
+            <Reveal y={24} delay={0.1} className="pt-12 -mx-5 md:-mx-8 lg:-mx-12 tablet:-mx-8">
               <DayToDayCarousel items={DAY_TO_DAY_ITEMS} t={t} lang={lang} />
             </Reveal>
           </div>
         </section>
 
         {/* The Chapters */}
-        <section className="section-breathe bg-[#F7F7F7] px-5 md:px-8 lg:px-12 py-16 md:py-24">
+        <section className="section-breathe bg-[#F7F7F7] px-5 md:px-8 lg:px-12 tablet:px-8 py-16 md:py-24">
           <div className="max-w-[1400px] mx-auto w-full">
             <Reveal y={24} className="w-full">
               <p className={`${EYEBROW} text-[#4b4df7]`}>{t('chapters.eyebrow')}</p>
@@ -329,7 +329,7 @@ export default async function TalentPioneersPage() {
         </section>
 
         {/* On the biggest stages */}
-        <section className="section-light px-5 md:px-8 lg:px-12 py-16 md:py-24">
+        <section className="section-light px-5 md:px-8 lg:px-12 tablet:px-8 py-16 md:py-24">
           <div className="max-w-[1400px] mx-auto w-full">
             <Reveal y={24} className="w-full">
               <p className={`${EYEBROW} text-[#4B4DF7]`}>{t('stages.eyebrow')}</p>
@@ -385,7 +385,7 @@ export default async function TalentPioneersPage() {
         </section>
 
         {/* Get in touch: grey section after the white "biggest stages", white card */}
-        <section className="section-breathe px-5 md:px-8 lg:px-12 py-16 md:py-24">
+        <section className="section-breathe px-5 md:px-8 lg:px-12 tablet:px-8 py-16 md:py-24">
           <div className="max-w-[1400px] mx-auto w-full">
             <Reveal
               y={24}

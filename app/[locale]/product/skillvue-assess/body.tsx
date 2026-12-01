@@ -41,7 +41,7 @@ import { ClosingPanel } from '@/components/shared/ClosingPanel';
 // A server component: every word renders on the server. The visuals, the
 // count-ups, the FAQ and the tracked closing button are the client parts.
 
-const CONTAINER = 'max-w-[1440px] mx-auto px-5 md:px-8 lg:px-12';
+const CONTAINER = 'max-w-[1440px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8';
 const SECTION = 'py-16 md:py-[88px] lg:py-[112px]';
 const EYEBROW = 'type-eyebrow text-[#4B4DF7]';
 const H2 = 'font-semibold tracking-[-0.02em] text-[clamp(1.8rem,4vw,3rem)] leading-[1.1] text-[#121212]';

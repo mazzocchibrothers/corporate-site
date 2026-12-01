@@ -60,7 +60,7 @@ export default function EuropAssistance2StoryPage() {
             <div className="absolute inset-0 bg-black/40" />
           </div>
 
-          <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 py-20 lg:py-28">
+          <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8 py-20 lg:py-28">
             {/* Breadcrumb */}
             <Reveal hero y={0} delay={0.2} className="mb-10 flex items-center gap-2">
               <Button variant="tertiary" mode="dark" icon={null} onClick={() => { router.push(href('customers', lang)); window.scrollTo(0, 0); }}>{t('breadcrumb')}</Button>
@@ -128,7 +128,7 @@ export default function EuropAssistance2StoryPage() {
 
         {/* ===== CONTENT SECTIONS ===== */}
         <section id="context-section" className="section-breathe relative py-16 lg:py-20" style={{ background: '#F7F7F7' }}>
-          <div className="max-w-[1400px] mx-auto px-8 lg:px-12">
+          <div className="max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8">
 
             {/* CONTEXT */}
             <Section className="mb-24">
@@ -303,7 +303,7 @@ export default function EuropAssistance2StoryPage() {
           lang={lang}
           finalHeading={t('finalCta.headline')}
           finalAccent={t('finalCta.accent')}
-          containerClassName="px-8 lg:px-12"
+          containerClassName="px-8 lg:px-12 tablet:px-8"
         />
       </main>
     </>

@@ -244,7 +244,7 @@ export default function Navbar() {
           borderBottom: scrolled && !menuActive && !mobileOpen ? `1px solid ${isLight ? 'rgba(26,26,46,0.06)' : 'rgba(255,255,255,0.06)'}` : '1px solid transparent',
         }}
       >
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 flex items-center justify-between h-[80px] relative">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 tablet:px-8 flex items-center justify-between h-[80px] relative">
           <a href="/" onClick={(e) => { e.preventDefault(); navigateTo('/'); }} className={`flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 ${ring} rounded`} data-testid="nav-logo">
             <img
               src={isLight ? '/logos/Skillvue_logo-on_light.svg' : '/logos/Skillvue_logo-on_dark.svg'}

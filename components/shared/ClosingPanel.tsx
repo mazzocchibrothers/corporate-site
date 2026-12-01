@@ -46,7 +46,7 @@ export function ClosingPanel({
       data-testid={testId}
       className={`section-light py-16 md:py-[88px] lg:py-[112px]${rule ? ' border-t border-[#e5e7eb]' : ''}`}
     >
-      <div className="max-w-[1440px] mx-auto px-5 md:px-8 lg:px-12">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
         <Reveal
           y={16}
           className="mx-auto flex max-w-[1144px] flex-col items-center gap-6 rounded-[20px] px-6 py-14 text-center md:rounded-3xl md:px-10 md:py-20"

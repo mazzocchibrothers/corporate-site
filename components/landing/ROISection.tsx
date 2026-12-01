@@ -19,9 +19,9 @@ export default function ROISection() {
     <section
       id="roi"
       data-testid="roi-section"
-      className="section-breathe relative py-20 lg:py-24 md:flex md:items-center md:min-h-screen"
+      className="section-breathe relative py-20 lg:py-24 md:flex md:items-center md:min-h-screen tablet:min-h-0"
     >
-      <div className="relative w-full max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+      <div className="relative w-full max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
         <Reveal duration={0.7} className="mb-10 md:mb-14 lg:mb-16">
           <h2 className="text-[clamp(1.8rem,4vw,3rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-[#1A1A2E]">
             {t.rich('roi.heading', {

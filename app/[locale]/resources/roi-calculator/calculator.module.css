@@ -3,6 +3,8 @@
    a step below the design's where it sets them; this file holds layout,
    surfaces and the controls the scale does not cover. */
 .page { color: #121212; }
+/* On tablet the gutter is 32px, set by `tablet:px-8` beside .wrap in the markup
+   (DESIGN.md §3.1), so the range keeps a single definition. */
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 3.4vw, 48px); }
 
 /* Hero: centred between the fixed navbar and the grey section, the same space

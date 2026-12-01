@@ -52,7 +52,7 @@ export default function PrivacyPolicyPage() {
       <main>
         {/* Hero */}
         <section className="section-light relative pt-[80px] min-h-[45vh] flex items-end">
-          <div className="max-w-[1400px] mx-auto px-8 lg:px-12 w-full py-16 lg:py-24">
+          <div className="max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8 w-full py-16 lg:py-24">
             <Button
               onClick={() => router.back()}
               variant="tertiary"
@@ -74,7 +74,7 @@ export default function PrivacyPolicyPage() {
 
         {/* Content */}
         <section className="section-breathe">
-          <div className="max-w-[860px] mx-auto px-8 lg:px-12 py-20 lg:py-28">
+          <div className="max-w-[860px] mx-auto px-8 lg:px-12 tablet:px-8 py-20 lg:py-28">
 
             <Reveal
               y={20}

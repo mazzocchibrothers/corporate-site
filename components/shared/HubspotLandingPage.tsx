@@ -91,12 +91,12 @@ export default function HubspotLandingPage({
   return (
     <>
       <Navbar />
-      <div className="section-light relative flex flex-col min-h-screen pt-[80px]">
+      <div className="section-light relative flex flex-col min-h-screen pt-[80px] tablet:min-h-0 tablet:pt-[168px] tablet:pb-[88px]">
       <section className="relative flex-1 flex items-center">
-        <div className="max-w-[1400px] mx-auto px-8 lg:px-12 w-full py-6 lg:py-8">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div className="max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8 w-full py-6 lg:py-8 tablet:py-0">
+          <div className="grid lg:grid-cols-12 tablet:grid-cols-1 gap-10 lg:gap-16 items-center">
             {/* Left. Text */}
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 tablet:col-span-full">
               {backRouteId ? (
                 <Button asChild variant="tertiary" mode="light" className="mb-6">
                   <a href={href(backRouteId, lang)}>
@@ -133,7 +133,7 @@ export default function HubspotLandingPage({
             </div>
 
             {/* Right. HubSpot Form */}
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 tablet:col-span-full">
               <div
                 className="rounded-2xl border border-[#e5e7eb] bg-[#f7f7f7] p-5 lg:p-8"
               >

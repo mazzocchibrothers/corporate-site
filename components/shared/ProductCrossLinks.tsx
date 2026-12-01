@@ -37,7 +37,7 @@ export default function ProductCrossLinks() {
 
   return (
     <section className="section-light relative pt-8 pb-2 lg:pt-10 lg:pb-2">
-      <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+      <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
         <Reveal y={20} duration={0.6}>
           <h3 className="text-[16px] md:text-[20px] font-semibold text-[#121212] mb-5 md:mb-8">{t('productCrossLinks.heading')}</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-3">

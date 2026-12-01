@@ -118,7 +118,7 @@ export default function ReportForm({ module, scenario, values }: {
 
   return (
     <section id="report" className={`section-light ${styles.reportSection}`} aria-labelledby="roi-report-title">
-      <div className={`${styles.wrap} ${styles.reportGrid}`}>
+      <div className={`${styles.wrap} ${styles.reportGrid} tablet:px-8`}>
         <div className={styles.reportIntro}>
           <h2 className="max-w-[880px] font-semibold tracking-[-0.02em] text-[clamp(1.8rem,4vw,3rem)] leading-[1.1] text-[#121212]" id="roi-report-title">{t('heading')}</h2>
           <p id="roi-report-description" className="type-body text-[#4B4B4B]">{t('body')}</p>

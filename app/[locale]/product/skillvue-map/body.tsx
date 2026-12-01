@@ -9,7 +9,7 @@ import { HeroCopy } from '@/components/ui/hero-copy';
 import { MapPageScreen, type MapPageScreenId } from '@/components/product/map-page-screens';
 import { DecideDemo } from '@/components/product/decide-demo';
 
-const CONTAINER = 'max-w-[1440px] mx-auto px-5 md:px-8 lg:px-12';
+const CONTAINER = 'max-w-[1440px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8';
 const EYEBROW = 'type-eyebrow';
 const H2 = 'font-semibold tracking-[-0.02em] text-[clamp(1.8rem,4vw,3rem)] leading-[1.1] text-[#121212]';
 const BODY = 'type-body text-[#4B4B4B]';

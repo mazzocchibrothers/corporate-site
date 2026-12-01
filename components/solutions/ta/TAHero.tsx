@@ -12,8 +12,8 @@ export default function TAHero() {
   const lang = useLocale();
   const t = useTranslations('solutions.talent-acquisition');
   return (
-    <section id="ta-hero" data-testid="ta-hero" className="section-light relative min-h-screen flex flex-col justify-center pt-[80px]">
-      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 w-full py-10 md:py-16 lg:py-0">
+    <section id="ta-hero" data-testid="ta-hero" className="section-light relative min-h-screen flex flex-col justify-center pt-[80px] tablet:min-h-0 tablet:pt-[168px] tablet:pb-[88px]">
+      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 w-full py-10 md:py-16 lg:py-0 tablet:py-0">
         <HeroCopy>
           <Reveal hero
             as="h1"

@@ -61,7 +61,7 @@ export default function ClosingBanner({ heading, body, cta, tone = 'dark', rule 
 
   return (
     <section id="cta" data-testid="cta-section" className="relative py-20 lg:py-24">
-      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
         <Reveal
           y={40}
           duration={0.8}

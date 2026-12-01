@@ -68,7 +68,7 @@ export default function SolutionSection() {
 
   return (
     <section id="solutions" data-testid="solution-section" className="section-light relative py-20 lg:py-28">
-      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
         {/* Header */}
         <Reveal duration={0.7} className="mb-16 lg:mb-20">
           <h2 className="max-w-[880px] text-[clamp(1.8rem,3.5vw,3rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-[#121212]">{t.rich('solution.heading', {
