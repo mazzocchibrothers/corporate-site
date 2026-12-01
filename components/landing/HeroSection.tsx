@@ -44,10 +44,10 @@ export default function HeroSection() {
     >
       {/* Hero content. layered above */}
       <div className="relative z-10 flex-1 flex items-start md:items-center pt-6 md:pt-0">
-        <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 w-full py-10 md:py-16 lg:py-0">
-          <div className="grid lg:grid-cols-12 gap-8 md:gap-12 lg:gap-10 items-center">
+        <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 w-full py-10 md:py-16 xl:py-0">
+          <div className="grid xl:grid-cols-12 gap-8 md:gap-12 xl:gap-10 items-center">
             {/* LEFT. Big headline */}
-            <div className="lg:col-span-6 relative">
+            <div className="xl:col-span-6 relative">
               {/* Soft gradient glow behind headline */}
               <div
                 aria-hidden="true"
@@ -113,7 +113,7 @@ export default function HeroSection() {
             </div>
 
             {/* RIGHT. Product video — slightly larger */}
-            <div className="hero-video-in hero-delay-2 lg:col-span-6 lg:-mr-8">
+            <div className="hero-video-in hero-delay-2 xl:col-span-6 xl:-mr-8">
               <div
                 className="relative rounded-2xl overflow-hidden border border-[#e5e7eb] aspect-video bg-[#0d0d1f]"
                 style={{ boxShadow: '0 24px 48px -24px rgba(18,18,18,0.18)' }}
