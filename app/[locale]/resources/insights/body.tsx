@@ -14,7 +14,7 @@ import Link from 'next/link';
 import { HeroCopy } from '@/components/ui/hero-copy';
 import ClosingBanner from '@/components/shared/ClosingBanner';
 import {
-  DIMENSIONS, NO_SELECTION, OPTIONS, filterInsights, fromQuery, isActive, newestFirst, optionCounts, toQuery,
+  DIMENSIONS, NO_SELECTION, filterInsights, fromQuery, isActive, newestFirst, shownOptions, toQuery,
   type Dimension, type Selection,
 } from '@/components/resources/insights-filter';
 
@@ -131,7 +131,6 @@ export default function InsightsPage() {
             <div className="mt-10 flex flex-col gap-4 lg:mt-12 lg:flex-row lg:items-center">
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 {DIMENSIONS.map(d => {
-                  const counts = optionCounts(entries, sel, d);
                   const keys = LABEL_KEYS[d];
                   return (
                     <InsightFilter
@@ -140,7 +139,7 @@ export default function InsightsPage() {
                       allLabel={labels(keys.all)}
                       value={sel[d]}
                       onChange={v => update({ ...sel, [d]: v })}
-                      options={OPTIONS[d].map(id => ({ id, label: labels(`${keys.option}.${id}`), count: counts[id] }))}
+                      options={shownOptions(entries, sel, d).map(o => ({ ...o, label: labels(`${keys.option}.${o.id}`) }))}
                     />
                   );
                 })}

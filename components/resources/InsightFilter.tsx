@@ -15,10 +15,11 @@ type Props = {
 
 /**
  * One single-select filter on /resources/insights: a pill that opens a list.
- * An option with no results under the other filters is shown, disabled.
+ * It lists only the options that have results under the other filters
+ * (shownOptions in insights-filter.ts), each with its count.
  *
  * Keyboard: Tab reaches the pill, Enter or Space opens it and focuses the
- * current choice, Tab and the arrow keys move through the enabled options,
+ * current choice, Tab and the arrow keys move through the options,
  * Enter picks one, Escape closes and hands focus back to the pill.
  */
 export function InsightFilter({ label, allLabel, options, value, onChange }: Props) {
@@ -30,12 +31,12 @@ export function InsightFilter({ label, allLabel, options, value, onChange }: Pro
 
   const current = options.find(o => o.id === value);
 
-  const enabledButtons = () =>
-    Array.from(panelRef.current?.querySelectorAll<HTMLButtonElement>('button:not([disabled])') ?? []);
+  const optionButtons = () =>
+    Array.from(panelRef.current?.querySelectorAll<HTMLButtonElement>('button') ?? []);
 
   useEffect(() => {
     if (!open) return;
-    const buttons = enabledButtons();
+    const buttons = optionButtons();
     (buttons.find(b => b.getAttribute('aria-pressed') === 'true') ?? buttons[0])?.focus();
     const onPointer = (e: PointerEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
@@ -58,15 +59,15 @@ export function InsightFilter({ label, allLabel, options, value, onChange }: Pro
     if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     e.preventDefault();
-    const buttons = enabledButtons();
+    const buttons = optionButtons();
     const i = buttons.indexOf(document.activeElement as HTMLButtonElement);
     const next = e.key === 'ArrowDown' ? (i + 1) % buttons.length : (i - 1 + buttons.length) % buttons.length;
     buttons[next]?.focus();
   };
 
   const optionClass = (selected: boolean) =>
-    `type-body-sm flex w-full items-center justify-between gap-4 rounded-xl px-4 py-2.5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B4DF7] disabled:cursor-not-allowed disabled:text-[#121212]/30 ${
-      selected ? 'bg-[#f7f7f7] text-[#121212]' : 'text-[#4B4B4B] enabled:hover:bg-[#f7f7f7] enabled:hover:text-[#121212] enabled:focus-visible:bg-[#f7f7f7] enabled:focus-visible:text-[#121212]'
+    `type-body-sm flex w-full items-center justify-between gap-4 rounded-xl px-4 py-2.5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B4DF7] ${
+      selected ? 'bg-[#f7f7f7] text-[#121212]' : 'text-[#4B4B4B] hover:bg-[#f7f7f7] hover:text-[#121212] focus-visible:bg-[#f7f7f7] focus-visible:text-[#121212]'
     }`;
 
   return (
@@ -106,14 +107,13 @@ export function InsightFilter({ label, allLabel, options, value, onChange }: Pro
               <button
                 type="button"
                 aria-pressed={value === o.id}
-                disabled={o.count === 0 && value !== o.id}
                 onClick={() => pick(o.id)}
                 className={optionClass(value === o.id)}
               >
                 <span>{o.label}</span>
                 <span className="flex shrink-0 items-center gap-2">
                   {value === o.id && <Check aria-hidden="true" className="h-4 w-4 text-[#4B4DF7]" />}
-                  <span className={`tabular-nums ${o.count > 0 ? 'text-[#707070]' : ''}`}>{o.count}</span>
+                  <span className="tabular-nums text-[#707070]">{o.count}</span>
                 </span>
               </button>
             </li>
