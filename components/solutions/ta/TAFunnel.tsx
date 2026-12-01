@@ -127,13 +127,18 @@ function ColumnCard({ data, delay, t }) {
       ) : (
         <div>
           <p className="type-body-sm text-[#1A1A2E]/60 font-semibold mb-5">{t(`${data.keyPath}.text`)}</p>
-          <div className="grid grid-cols-3 gap-3">
+          {/* Each logo is held to its cell (80px at most), so a narrow card
+              (lg's three columns at 1024px) shrinks the logos instead of letting
+              them touch and spill past its padding. Stacked full width (md),
+              the grid stops at 440px rather than spreading three logos across
+              the whole card. */}
+          <div className="grid grid-cols-3 gap-x-4 gap-y-3 md:max-w-[440px] lg:max-w-none">
             {data.logos.map((logo) => (
-              <div key={logo} className="flex items-center justify-center h-8">
+              <div key={logo} className="flex items-center justify-center h-8 min-w-0">
                 <img
                   src={`/logos/integrations/${logo}_white.avif`}
                   alt={logo}
-                  className="h-5 w-auto max-w-[80px] object-contain"
+                  className="h-5 w-auto max-w-[min(80px,100%)] object-contain"
                   style={{ filter: 'grayscale(1) brightness(0.3)', opacity: 0.5 }}
                   onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                 />
