@@ -274,14 +274,14 @@ export default function AboutPage() {
 
           {/* ── DESKTOP: full-viewport hero with image as cover background ──
               On tablet (DESIGN.md §3.1) the same composition is put in flow:
-              the photo is capped at 45% of the screen (or its 16:9 height),
+              the photo is capped at 40% of the screen (or its 16:9 height),
               and the stats and heading follow it. Pinned to the bottom of a
               100vh photo, the heading sat under Safari's toolbar on an iPad. */}
           <div
             className="hidden lg:block tablet:block relative overflow-hidden lg:min-h-screen tablet:min-h-0 tablet:pt-[80px]"
             style={{ backgroundColor: '#010102' }}
           >
-            <div aria-hidden className="absolute inset-0 pointer-events-none tablet:relative tablet:inset-auto tablet:h-[min(56.25vw,45svh)]">
+            <div aria-hidden className="absolute inset-0 pointer-events-none tablet:relative tablet:inset-auto tablet:h-[min(56.25vw,40svh)]">
               <div style={{ position: 'absolute', inset: 0, backgroundColor: '#010102' }} />
               <img
                 src="/about/Skillvue_Team_photo.avif"
