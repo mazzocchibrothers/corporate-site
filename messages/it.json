@@ -9753,18 +9753,43 @@
         }
       },
       "filters": {
-        "allIndustries": "Tutti i Settori",
-        "allTopics": "Tutti i Topic",
-        "allProcesses": "Tutti i Processi",
+        "contentType": "Tipo di contenuto",
         "industry": "Settore",
-        "topic": "Area Tematica",
-        "hrProcess": "Processo",
-        "noResults": "Nessun insight corrisponde ai filtri selezionati. Prova a modificare la selezione.",
+        "useCase": "Caso d’uso",
+        "allTypes": "Tutti i tipi",
+        "allIndustries": "Tutti i settori",
+        "allUseCases": "Tutti i casi d’uso",
+        "clear": "Azzera filtri",
+        "count": "{count, plural, one {# insight} other {# insights}}",
+        "types": {
+          "caseStudy": "Case study",
+          "onePager": "One-pager",
+          "research": "Ricerca"
+        },
+        "industries": {
+          "cosmeticsBeauty": "Cosmetica e beauty",
+          "fashionLuxury": "Moda e lusso",
+          "financialServices": "Servizi finanziari",
+          "pharmaceuticals": "Farmaceutico",
+          "professionalServices": "Servizi professionali",
+          "retail": "Retail",
+          "telecommunications": "Telecomunicazioni",
+          "crossIndustry": "Trasversale"
+        },
+        "useCases": {
+          "hiring": "Assunzioni",
+          "internalMobility": "Mobilità interna",
+          "learningDevelopment": "Formazione e sviluppo",
+          "succession": "Successione",
+          "retention": "Retention",
+          "workforcePlanning": "Pianificazione della forza lavoro",
+          "compliance": "Compliance"
+        },
         "read": "Leggi",
         "download": "Scarica"
       },
       "text": "Insights",
-      "heading": "Ricerche e approfondimenti<br></br>di settore",
+      "heading": "Ricerche e approfondimenti di settore",
       "body": "Scopri le nostre risorse e scarica ciò che ti serve.",
       "cta": "Esplora tutte le risorse",
       "heading2": "Vuoi vedere la scienza in azione?",
@@ -9787,9 +9812,6 @@
         "description": "Ricerche e approfondimenti per ripensare il modo in cui selezioni, sviluppi e gestisci il talento. Esplora la nostra libreria e scarica le risorse che ti ser..."
       },
       "badge": "Insight",
-      "onePagersHeading": "One Pager",
-      "onePagersBody": "Panoramiche rapide e condivisibili, da aprire o scaricare subito — nessun modulo richiesto.",
-      "insightsHeading": "Ricerche",
       "onePagers": {
         "luxury-retail-customer-story": {
           "title": "Come un brand globale del lusso ha scalato le assunzioni con i dati sulle competenze",

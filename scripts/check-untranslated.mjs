@@ -46,6 +46,7 @@ const MONOLINGUAL = routes
  */
 const DELIBERATE = [
   ['roi-calculator.report.copyright', 'copyright year, brand and domain are identical in both locales'],
+  ['resources.insights.filters.count', '"insights" is the loanword the Italian page uses, as in its eyebrow'],
   ['lp.safety-behaviour-assessment.model.phases.0.badge', 'the name of a business school, the same in both locales'],
   // Job titles are not translated in Italian business writing.
   ['customers.adr.results.quote.role', 'job title'],

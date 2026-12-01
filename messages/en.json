@@ -9753,18 +9753,43 @@
         }
       },
       "filters": {
-        "allIndustries": "All Industries",
-        "allTopics": "All Topics",
-        "allProcesses": "All Processes",
+        "contentType": "Content type",
         "industry": "Industry",
-        "topic": "Topic",
-        "hrProcess": "HR Process",
-        "noResults": "No insights match your current filters. Try adjusting your selection.",
+        "useCase": "Use case",
+        "allTypes": "All types",
+        "allIndustries": "All industries",
+        "allUseCases": "All use cases",
+        "clear": "Clear filters",
+        "count": "{count, plural, one {# insight} other {# insights}}",
+        "types": {
+          "caseStudy": "Case study",
+          "onePager": "One-pager",
+          "research": "Research"
+        },
+        "industries": {
+          "cosmeticsBeauty": "Cosmetics & Beauty",
+          "fashionLuxury": "Fashion & Luxury",
+          "financialServices": "Financial Services",
+          "pharmaceuticals": "Pharmaceuticals",
+          "professionalServices": "Professional Services",
+          "retail": "Retail",
+          "telecommunications": "Telecommunications",
+          "crossIndustry": "Cross-industry"
+        },
+        "useCases": {
+          "hiring": "Hiring",
+          "internalMobility": "Internal Mobility",
+          "learningDevelopment": "Learning & Development",
+          "succession": "Succession",
+          "retention": "Retention",
+          "workforcePlanning": "Workforce Planning",
+          "compliance": "Compliance"
+        },
         "read": "Read",
         "download": "Download"
       },
       "text": "Insights",
-      "heading": "Industry insights<br></br>and research",
+      "heading": "Industry insights and research",
       "body": "Check out our resources and download what matters to you.",
       "cta": "Explore all resources",
       "heading2": "Want to see the science in action?",
@@ -9787,9 +9812,6 @@
         "description": "Research-backed insights to help you rethink how you hire, develop, and manage talent. Browse our library and download the resources that matter to you."
       },
       "badge": "Insight",
-      "onePagersHeading": "One Pagers",
-      "onePagersBody": "Quick, shareable overviews you can open or download directly — no form required.",
-      "insightsHeading": "Research",
       "onePagers": {
         "luxury-retail-customer-story": {
           "title": "How a global luxury brand scaled hiring with skills data",

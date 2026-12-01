@@ -179,7 +179,10 @@ export default function WhitepaperDetailPage({ slug }: { slug: string }) {
               <div className="lg:col-span-8">
                 <Reveal hero duration={0.7}>
                   <div className="flex flex-wrap gap-2 mb-6">
-                    {wp.topic.map(tag => (
+                    {[
+                      ...wp.industries.map(id => t(`filters.industries.${id}`)),
+                      ...wp.useCases.map(id => t(`filters.useCases.${id}`)),
+                    ].map(tag => (
                       <span key={tag} className="type-caption inline-flex px-4 py-1.5 rounded-full font-semibold text-[#4B4DF7] border border-[#4B4DF7]/[0.2] bg-[#4B4DF7]/[0.08]">{tag}</span>
                     ))}
                     <span className="type-caption inline-flex px-4 py-1.5 rounded-full font-semibold text-white/40 border border-white/[0.08]">{t('badge')}</span>
