@@ -64,8 +64,8 @@ const content = {
       badge: 'LA SFIDA',
       title: 'Crescere a questa velocità significa ripensare il modo di fare selezione',
       intro: "Il programma Career Passport aveva già preparato il team HR di Eataly a elaborare centinaia di candidature con il supporto di Skillvue nel giro di poche settimane. Anche il programma NextGen, lanciato all'inizio del 2026, ha confermato la necessità di questo nuovo approccio, raccogliendo oltre 300 candidature per pochi posti disponibili.",
-      businessLabel: 'BUSINESS CHALLENGES',
-      hrLabel: 'HR & PEOPLE CHALLENGES',
+      businessLabel: 'SFIDE DI BUSINESS',
+      hrLabel: 'SFIDE HR & PEOPLE',
       businessChallenges: [
         {
           icon: Heart,
@@ -79,24 +79,24 @@ const content = {
         },
         {
           icon: TrendingUp,
-          title: 'Elaborare centinaia di CV per soli 3 posti',
+          title: 'Elaborare centinaia di CV per pochi posti',
           text: "Le candidature, raccolte tramite università e social, superavano di gran lunga le posizioni aperte: serviva un modo per valutarle tutte con lo stesso rigore.",
         },
       ],
       hrChallenges: [
         {
           icon: Eye,
-          title: 'Serviva un nuovo approccio, più data-driven',
+          title: 'Usare un approccio più data-driven',
           text: "Per selezionare profili spesso senza esperienze lavorative alle spalle servivano dati oggettivi e comparabili su tutti i candidati.",
         },
         {
           icon: CheckCircle,
-          title: 'Andavano fatte emergere le soft skill',
+          title: 'Far emergere le soft skill',
           text: "Problem solving, teamworking e learning agility non si leggono in un CV: andavano osservati prima di arrivare al colloquio.",
         },
         {
           icon: Heart,
-          title: 'Il feedback rimaneva centrale',
+          title: 'Mantenere la centralità del feedback',
           text: "Era fondamentale poter restituire a ciascun candidato un'analisi dettagliata rispetto al possesso di competenze chiave per il ruolo dopo il primo screening.",
         },
       ],
@@ -136,7 +136,7 @@ const content = {
       qualitative: [
         { icon: TrendingUp, title: 'Produttività del team HR aumentata', text: "Grazie al framework di competenze, i colloqui sono diventati più mirati: il team HR ha dedicato il proprio tempo ad approfondire ciò che l'assessment aveva già fatto emergere." },
         { icon: Scale, title: 'Riduzione significativa dei bias nella selezione', text: "Gli strumenti psicometricamente validati hanno ridotto il peso dei bias cognitivi, garantendo standard di valutazione coerenti su tutti i candidati: un processo chiaro, semplice e meritocratico." },
-        { icon: Heart, title: "L'autenticità del tocco umano è rimasta intatta", text: "L'AI ha gestito standardizzazione e scala, le persone relazione, contesto e potenziale. E quanto emerso nell'assessment ha trovato riscontro nei colloqui e negli store di New York." },
+        { icon: Heart, title: "Mantenimento dell'autenticità del tocco umano", text: "L'AI ha gestito standardizzazione e scala, le persone relazione, contesto e potenziale. E quanto emerso nell'assessment ha trovato riscontro nei colloqui e negli store di New York." },
         { icon: CheckCircle, title: 'Un feedback concreto per ogni candidato', text: "Tutti i partecipanti hanno ricevuto un'analisi delle proprie competenze: per giovani spesso alla prima esperienza di lavoro, un riscontro concreto su cui costruire il proprio percorso." },
       ],
     },
@@ -207,24 +207,24 @@ const content = {
         },
         {
           icon: TrendingUp,
-          title: 'Processing hundreds of CVs for just 3 positions',
+          title: 'Processing hundreds of CVs for just a few positions',
           text: "Applications, collected through universities and social media, far outnumbered the open roles: every candidate needed to be assessed with the same rigour.",
         },
       ],
       hrChallenges: [
         {
           icon: Eye,
-          title: 'A new, more data-driven approach was needed',
+          title: 'Adopt a more data-driven approach',
           text: "Hiring profiles often with no work experience behind them required objective, comparable data on every candidate.",
         },
         {
           icon: CheckCircle,
-          title: 'Soft skills had to be brought to light',
+          title: 'Bring soft skills to light',
           text: "Problem solving, teamworking and learning agility can't be read from a CV: they had to be observed before the interview.",
         },
         {
           icon: Heart,
-          title: 'Feedback remained central',
+          title: 'Keep feedback at the centre',
           text: "Being able to provide each candidate with detailed analysis of their possession of key role competencies after the first screening was fundamental.",
         },
       ],
@@ -426,7 +426,6 @@ export default function EatalyStoryPage() {
 
             {/* OBJECTIVES */}
             <Section className="mb-24">
-              <span className="text-[11px] font-bold tracking-[0.15em] uppercase block mb-4" style={{ color: '#4b4df7' }}>{c.objectives.badge}</span>
               <h2 className="text-[clamp(1.8rem,3vw,2.5rem)] font-semibold text-[#121212] leading-[1.4] mb-10">{c.objectives.title}</h2>
               <div className="grid md:grid-cols-2 gap-5">
                 {c.objectives.items.map((o, i) => {
