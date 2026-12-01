@@ -144,10 +144,10 @@ export default function Footer() {
             line and wrap between items. */}
         <div className="border-t border-white/[0.04] pt-6 md:pt-8 flex flex-col xl:flex-row items-center justify-between gap-3 md:gap-4">
           <div className="text-center xl:text-left">
-            <p className="type-caption text-white/50">
+            <p className="type-caption text-[#848484]">
               &copy; {new Date().getFullYear()} Skillvue. {t('footer.rights')}
             </p>
-            <p className="type-caption text-white/50">
+            <p className="type-caption text-[#848484]">
               {t('footer.legalAddress')}
             </p>
           </div>
@@ -165,11 +165,11 @@ export default function Footer() {
               { label: t('footer.legal.aiReporting'), href: href('ai-system-reporting', lang) },
             ].map(({ label, href }) => (
               href.startsWith('http') ? (
-                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="type-caption text-white/50 hover:text-white/50 transition-colors duration-300 py-2 md:py-0 md:whitespace-nowrap">
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="type-caption text-[#848484] hover:text-[#848484] transition-colors duration-300 py-2 md:py-0 md:whitespace-nowrap">
                   {label}
                 </a>
               ) : (
-                <a key={label} href={href} onClick={handleClick(href)} className="type-caption text-white/50 hover:text-white/50 transition-colors duration-300 py-2 md:py-0 md:whitespace-nowrap">
+                <a key={label} href={href} onClick={handleClick(href)} className="type-caption text-[#848484] hover:text-[#848484] transition-colors duration-300 py-2 md:py-0 md:whitespace-nowrap">
                   {label}
                 </a>
               )
@@ -181,7 +181,7 @@ export default function Footer() {
             <button
               type="button"
               onClick={() => (window as any)._iub?.cs?.api?.openPreferences()}
-              className="type-caption text-white/50 hover:text-white/50 transition-colors duration-300 py-2 md:py-0 md:whitespace-nowrap"
+              className="type-caption text-[#848484] hover:text-[#848484] transition-colors duration-300 py-2 md:py-0 md:whitespace-nowrap"
             >
               {t('footer.legal.cookiePreferences')}
             </button>

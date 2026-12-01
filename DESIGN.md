@@ -57,7 +57,7 @@ added there in the same change that draws it.
 | Brand primary hover / pressed | `#3133E7` | `hover:bg-[#3133E7]`, `hover:text-[#3133E7]` | Hover for primary-light and for links |
 | Brand primary (dark bg) | `#6366F8` | `bg-[#6366F8]` | Primary button on dark, `IconTile` dark |
 | Brand primary 400 | `#6B7DFF` | `text-[#6B7DFF]` | Eyebrows on dark sections; trust's stroke icons |
-| Brand tints | `#8587FF` `#A9AAFF` `#D9DAFF` `#E1E2FF` `#F6F7FF` `#EFEEFB` `#EFEEFD` | borders, highlighted column, gradient stops | `#E1E2FF` is also the announcement bar's background |
+| Brand tints | `#8587FF` `#A9AAFF` `#D9DAFF` `#E1E2FF` `#F6F7FF` `#EFEEFB` `#EFEEFD` | borders, highlighted column, gradient stops | `#E1E2FF` is also the announcement bar's background. Its link is `#3133E7` (5.99:1), not `#4B4DF7` (4.46:1, short of AA); the hover there is the underline going solid |
 | Accent orange ("problem") | `#FF5F24` | `text-[#ff5f24]` | Problem eyebrow, ✗ marks, "never" list. ≈ `--accent` (`16 100% 57%`) |
 | Orange, deep | `#D9603F` | `text-[#d9603f]` | Assess: alarm card, "partly" verdict |
 | Orange, UI | `#EA580C` | `text-[#EA580C]` | Trust: "customer" role pill, "in progress" pill |
@@ -490,7 +490,7 @@ border border-white/[0.06] bg-white/[0.02] backdrop-blur-sm`, H2
 
 ### 4.20 Footer — `components/Footer.tsx`
 
-`bg-[#050508] border-t border-white/[0.04] pt-10 md:pt-14 pb-6`, same 1400 container. Render as is. **It stays dark**, also after a light final CTA section: the light-to-dark edge is the page's end.
+`bg-[#050508] border-t border-white/[0.04] pt-10 md:pt-14 pb-6`, same 1400 container. Render as is. The bottom-bar captions (copyright, address, legal links, cookie preferences) are `text-[#848484]`, 5.44:1 on `#050508`; `white/40` was 3.72:1. **It stays dark**, also after a light final CTA section: the light-to-dark edge is the page's end.
 
 ---
 
