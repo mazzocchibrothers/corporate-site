@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { whitepapers } from '../data/whitepapers.ts';
 import { onepagers } from '../data/onepagers.ts';
 import {
-  DIMENSIONS, NO_SELECTION, OPTIONS, filterInsights, fromQuery, newestFirst, optionCounts, toQuery,
+  DIMENSIONS, NO_SELECTION, OPTIONS, filterInsights, fromQuery, newestFirst, optionCounts, shownOptions, toQuery,
 } from '../components/resources/insights-filter.ts';
 
 const entries = newestFirst([
@@ -50,8 +50,10 @@ for (const d of DIMENSIONS) {
   }
 }
 
-// Every combination: the count an option advertises is the list it shows, and
-// every enabled option leads to a non-empty list.
+// Every combination: the count an option advertises is the list it shows, the
+// options offered are exactly those with results (in the usual order, the
+// current choice included), and so every offered option leads to a non-empty
+// list.
 const values = d => [null, ...OPTIONS[d]];
 let reachable = 0;
 for (const type of values('type')) for (const industry of values('industry')) for (const usecase of values('usecase')) {
@@ -64,9 +66,21 @@ for (const type of values('type')) for (const industry of values('industry')) fo
     for (const o of OPTIONS[d]) {
       assert.equal(counts[o], filterInsights(entries, { ...sel, [d]: o }).length, `${JSON.stringify(sel)} → ${d}=${o}`);
     }
+    const shown = shownOptions(entries, sel, d);
+    assert.deepEqual(shown.map(o => o.id), OPTIONS[d].filter(o => counts[o] > 0), `${JSON.stringify(sel)}: ${d} options shown`);
+    if (sel[d]) assert.ok(shown.some(o => o.id === sel[d]), `${JSON.stringify(sel)}: the current ${d} stays listed`);
+    for (const o of shown) assert.ok(o.count > 0 && filterInsights(entries, { ...sel, [d]: o.id }).length === o.count);
   }
 }
 assert.ok(reachable > 1);
+
+// With no filter set, every option is offered.
+for (const d of DIMENSIONS) assert.equal(shownOptions(entries, NO_SELECTION, d).length, OPTIONS[d].length, `${d}: all offered unfiltered`);
+// The screenshot case: Fashion & Luxury hides the use cases it has none of.
+assert.deepEqual(
+  shownOptions(entries, { ...NO_SELECTION, industry: 'fashionLuxury' }, 'usecase').map(o => `${o.id} ${o.count}`),
+  ['hiring 2', 'succession 1', 'workforcePlanning 1', 'compliance 2'],
+);
 
 // The newest is first.
 assert.equal(entries[0].slug, 'luxury-retail-customer-story');

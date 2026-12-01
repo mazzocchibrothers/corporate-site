@@ -3,7 +3,7 @@
 // hand it the entries from data/whitepapers.ts and data/onepagers.ts.
 //
 // Three single-select filters, combined with AND. An option that would leave
-// no results, given the other active filters, is offered but disabled — so no
+// no results, given the other active filters, is not offered at all — so no
 // sequence of clicks reaches an empty list. A shared URL can still name an
 // empty combination; `fromQuery` drops filters until something is left.
 
@@ -54,11 +54,21 @@ export const filterInsights = <T extends Tagged>(entries: T[], sel: Selection): 
 
 /**
  * For each option of `dim`: how many entries it would show, with the other
- * two filters as they are. Zero means the option is disabled.
+ * two filters as they are. Zero means the option is not shown.
  */
 export const optionCounts = (entries: Tagged[], sel: Selection, dim: Dimension): Record<string, number> => {
   const others = filterInsights(entries, { ...sel, [dim]: null });
   return Object.fromEntries(OPTIONS[dim].map(o => [o, others.filter(e => matches(e, dim, o)).length]));
+};
+
+/**
+ * The options of `dim` a visitor is offered: those with results under the
+ * other two filters, in the usual order. The current choice always stays,
+ * though in any reachable state it has results anyway.
+ */
+export const shownOptions = (entries: Tagged[], sel: Selection, dim: Dimension): { id: string; count: number }[] => {
+  const counts = optionCounts(entries, sel, dim);
+  return OPTIONS[dim].filter(o => counts[o] > 0 || sel[dim] === o).map(o => ({ id: o, count: counts[o] }));
 };
 
 export const isActive = (sel: Selection) => DIMENSIONS.some(d => sel[d] !== null);
