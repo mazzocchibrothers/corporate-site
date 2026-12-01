@@ -18,8 +18,11 @@ import React, { useLayoutEffect, useRef } from 'react';
 // ending on the heading's longest line. `!w-full` overrides the fitted width
 // set below; elsewhere the fit is unchanged.
 const STACK_ON_TABLET = 'tablet:!w-full tablet:[&_.hero-subtitle]:max-w-[640px]';
+// A text-only hero (Press, Blog) passes `fullWidth`: the same layout at every
+// width, not only on tablet.
+const FULL_WIDTH = '!w-full [&_.hero-subtitle]:max-w-[640px]';
 
-export function HeroCopy({ className = '', stackOnTablet = false, children }: { className?: string; stackOnTablet?: boolean; children: React.ReactNode }) {
+export function HeroCopy({ className = '', stackOnTablet = false, fullWidth = false, children }: { className?: string; stackOnTablet?: boolean; fullWidth?: boolean; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -52,5 +55,5 @@ export function HeroCopy({ className = '', stackOnTablet = false, children }: { 
     return () => observer.disconnect();
   }, []);
 
-  return <div ref={ref} className={`hero-copy ${stackOnTablet ? STACK_ON_TABLET : ''} ${className}`.replace(/\s+/g, ' ').trim()}>{children}</div>;
+  return <div ref={ref} className={`hero-copy ${fullWidth ? FULL_WIDTH : stackOnTablet ? STACK_ON_TABLET : ''} ${className}`.replace(/\s+/g, ' ').trim()}>{children}</div>;
 }

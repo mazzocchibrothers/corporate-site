@@ -162,12 +162,12 @@ export default function BlogPage() {
           <div className="max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8 w-full py-16 lg:py-0 tablet:py-0">
             {/* Text only: the animated card stack (BlogStack) was removed. */}
             <Reveal hero duration={0.7}>
-              <HeroCopy stackOnTablet>
+              <HeroCopy fullWidth>
                 <h1
                   className="font-semibold text-[#121212] mb-8 text-[48px] md:text-[58px]"
                   style={{ lineHeight: 1.1, letterSpacing: '-0.02em' }}
                 >{t.rich('heading', {
-                  br: () => <>{' '}<br className="tablet:hidden" /></>, // stacked on tablet, the heading runs on (DESIGN.md §3.1)
+                  br: () => <>{' '}</>, // a text-only hero: the heading runs on at every width
                   span: (chunks) => <span>{chunks}</span>,
                 })}</h1>
                 <p className="type-body-lg hero-subtitle text-[#4B4B4B] mb-12">{t('body')}</p>
