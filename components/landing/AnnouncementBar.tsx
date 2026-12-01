@@ -92,7 +92,7 @@ export function AnnouncementBar({ visible }: { visible: boolean }) {
     <div
       ref={ref}
       data-testid="announcement"
-      className="grid bg-[#e1e2ff] transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none"
+      className="grid bg-[#e4e5ff] transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none"
       style={{ gridTemplateRows: visible ? '1fr' : '0fr' }}
       inert={!visible}
       aria-hidden={!visible}
