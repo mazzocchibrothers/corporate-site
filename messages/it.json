@@ -3107,19 +3107,19 @@
     },
     "eataly-3": {
       "breadcrumb": "Storie di Successo",
-      "subtitle": "Con il supporto di Skillvue, Eataly ha ottimizzato la valutazione delle competenze in fase di pre-screening, gestendo oltre 1.000 candidature senza rinunciare alla qualità di valutazione, alla vicinanza alla persona e all'autenticità del brand in ogni fase del processo.",
+      "subtitle": "Con il supporto di Skillvue, Eataly ha selezionato in maniera rapida ed efficace i giovani talenti del programma Eataly NextGen, valutando oltre 300 candidati in meno di 2 settimane.",
       "heroMetrics": [
         {
-          "value": "1.000+",
-          "label": "candidature processate"
+          "value": "300+",
+          "label": "candidati valutati"
         },
         {
-          "value": "50",
-          "label": "punti vendita diretti"
+          "value": "2",
+          "label": "settimane di assessment"
         },
         {
-          "value": "15",
-          "label": "Paesi"
+          "value": "3",
+          "label": "posizioni coperte"
         }
       ],
       "ctaPrimary": "Contattaci",
@@ -3136,8 +3136,8 @@
             "value": "Oltre 5.300"
           },
           {
-            "label": "Fatturato",
-            "value": "684 mln €"
+            "label": "Paesi",
+            "value": "15"
           },
           {
             "label": "Use Case",
@@ -3148,55 +3148,54 @@
       "context": {
         "badge": "CONTESTO",
         "title": "Un brand di respiro globale che non rinuncia alla sua identità",
-        "paragraph": "Eataly non è un operatore qualsiasi del food italiano. Con una <b>crescita del 47% in tre anni</b> e una presenza internazionale reale in <b>15 Paesi</b>, è l'unico brand del food Made in Italy a operare su scala globale. Dal 2022 sta accelerando su tutti i fronti: <b>nuovi flagship in Nord America</b>, nuovi format compatti in hub urbani e aeroporti e un piano di espansione in <b>Medio Oriente</b>.<br></br><br></br> Questa crescita richiede figure professionali capaci di incamerare i valori del brand in contesti multiculturali — dai profili manageriali come <b>Head Chef, Director of Store Operations e General Manager</b>, fino ai profili più junior che rappresentano la <b>prossima generazione di talento Eataly</b>. In uno scenario in cui il mondo del lavoro è diventato più <b>dinamico, digitale e in continua trasformazione</b>, l'obiettivo era chiaro: semplificare e rendere più efficienti i processi di recruiting, senza perdere la <b>qualità, l'autenticità e l'attenzione alla persona</b> che da sempre contraddistinguono il brand. Nasce da qui il <b>Progetto Eataly Career Passport</b>, primo capitolo per la costruzione di una <b>talent strategy</b> sempre più solida e innovativa, orientata a rendere Eataly un riferimento globale del Made in Italy."
+        "paragraph": "Eataly non è un operatore qualsiasi del food italiano. Con una <b>crescita del 47% in tre anni</b> e una presenza internazionale reale in <b>15 Paesi</b>, è l'unico brand del food Made in Italy a operare su scala globale. Dal 2022 sta accelerando su tutti i fronti: <b>nuovi flagship in Nord America</b>, nuovi format compatti in hub urbani e aeroporti e un piano di espansione in <b>Medio Oriente</b>.<br></br><br></br>Questa crescita richiede figure professionali capaci di rappresentare i valori del brand in contesti multiculturali: dai profili manageriali come <b>Head Chef, Director of Store Operations e General Manager</b>, fino ai profili più junior che rappresentano la <b>prossima generazione di talento Eataly</b>. In questo scenario, l'obiettivo di HR è chiaro: semplificare e rendere più efficienti i processi di recruiting, senza perdere la <b>qualità, l'autenticità e l'attenzione alla persona</b> che da sempre contraddistinguono il brand.<br></br><br></br>Nascono così i primi progetti innovativi sui quali entra in supporto Skillvue: inizia tutto con <b>Career Passport</b>, un programma orientato a selezionare i migliori <b>profili manageriali per la mobilità internazionale</b> verso i nuovi store del Nord America. Dopodiché la collaborazione prosegue con il programma <b>NextGen</b>, focalizzato sull'individuare i giovani talenti pronti a lavorare negli store Eataly di New York per rafforzare l'italianità dell'esperienza in negozio."
       },
       "challenge": {
         "badge": "LA SFIDA",
-        "title": "Crescere a questa velocità significa ripensare il modo di lavorare",
-        "intro": "La campagna Eataly Career Passport ha generato oltre mille candidature per 3 posizioni chiave. Un volume che, per essere gestito, richiedeva non solo nuovi strumenti, ma anche un nuovo approccio.",
+        "title": "Crescere a questa velocità significa ripensare il modo di fare selezione",
+        "intro": "Il programma Career Passport aveva già preparato il team HR di Eataly a elaborare centinaia di candidature con il supporto di Skillvue nel giro di poche settimane. Anche il programma NextGen, lanciato all'inizio del 2026, ha confermato la necessità di questo nuovo approccio, raccogliendo oltre 300 candidature per pochi posti disponibili.",
         "businessLabel": "SFIDE DI BUSINESS",
         "hrLabel": "SFIDE HR & PEOPLE",
         "businessChallenges": {
-          "paceExpansionDemanded": {
-            "title": "La velocità di espansione richiedeva nuove strategie nel processo di selezione",
-            "text": "10+ nuovi store in pipeline in Nord America, aperture simultanee su più mercati, date fissate. Andava potenziato lo screening per coniugare alti volumi e maggiore profondità di analisi."
+          "moreItalianCharacter": {
+            "title": "Portare più italianità negli store del Nord America",
+            "text": "Eataly è un \"Gate to Italy\": chi accoglie i clienti in negozio non è solo personale di vendita, ma parte integrante dell'esperienza."
           },
-          "searchWasChallenging": {
-            "title": "La ricerca era sfidante: competenze operative, visione manageriale e respiro internazionale",
-            "text": "Eataly cerca chi sa replicare l'autenticità della cultura enogastronomica italiana su scala globale: un profilo che combina leadership, gestione dei team, inglese fluente e mobilità internazionale."
+          "outOfOrdinaryProfile": {
+            "title": "Trovare un profilo fuori dagli standard",
+            "text": "Giovani spesso alla prima esperienza di lavoro, pronti a trasferirsi negli USA e ad adattarsi a un contesto dinamico e internazionale."
           },
-          "growthDemandedEven": {
-            "title": "La crescita richiedeva un impegno ancora maggiore rispetto a prima nella selezione",
-            "text": "In un contesto di forte crescita, ogni inserimento ha un impatto diretto su operatività e costi: per questo la qualità della selezione diventa ancora più strategica."
+          "hundredsOfCvs": {
+            "title": "Elaborare centinaia di CV per pochi posti",
+            "text": "Le candidature, raccolte tramite università e social, superavano di gran lunga le posizioni aperte: serviva un modo per valutarle tutte con lo stesso rigore."
           }
         },
         "hrChallenges": {
-          "newMoreData": {
-            "title": "Serviva un nuovo modo di lavorare, più data-driven",
-            "text": "La gestione di questi volumi ha spinto il team HR a evolvere verso un approccio agile, guidato dai dati e allineato alla dinamicità del business."
+          "dataDrivenApproach": {
+            "title": "Usare un approccio più data-driven",
+            "text": "Per selezionare profili spesso senza esperienze lavorative alle spalle servivano dati oggettivi e comparabili su tutti i candidati."
           },
-          "softSkillsHad": {
-            "title": "Andava acceso il riflettore sulle soft skill fin da prima del colloquio",
-            "text": "Proprio in virtù della specificità dei ruoli ricercati, l'analisi delle soft skill più rilevanti non poteva essere rimandata a una fase successiva."
+          "surfaceSoftSkills": {
+            "title": "Far emergere le soft skill",
+            "text": "Problem solving, teamworking e learning agility non si leggono in un CV: andavano osservati prima di arrivare al colloquio."
           },
-          "despitePaceFeedback": {
-            "title": "Nonostante la velocità, andava preservato il momento di feedback ai candidati",
+          "keepFeedbackCentral": {
+            "title": "Mantenere la centralità del feedback",
             "text": "Era fondamentale poter restituire a ciascun candidato un'analisi dettagliata rispetto al possesso di competenze chiave per il ruolo dopo il primo screening."
           }
         }
       },
       "objectives": {
-        "badge": "OBIETTIVI DI COLLABORAZIONE",
         "title": "Obiettivi di collaborazione",
         "items": {
           "mapAllKey": {
-            "text": "Mappare fin dal pre-screening tutti i fattori chiave: leadership, gestione del personale, conoscenza dell'inglese e disponibilità alla mobilità internazionale, per arrivare al colloquio con informazioni già strutturate e concentrare il tempo su una conversazione più mirata, personalizzata e di valore."
+            "text": "Mappare fin dal pre-screening tutti i fattori chiave: problem solving, teamworking, learning agility e conoscenza dell'inglese (livello B2), per arrivare al colloquio con informazioni già strutturate e concentrare il tempo su una conversazione più mirata, personalizzata e di valore."
           },
           "maintainingHighStandard": {
             "text": "Mantenere alto lo standard di equità: l'equità per Eataly non è un obiettivo, è una garanzia. Ogni candidato doveva essere valutato attraverso strumenti psicometricamente validati, così da rendere il processo di selezione trasparente e libero da bias strutturali."
           },
           "integrateAiHuman": {
-            "text": "Integrare AI e human touch senza mai perdere l'autenticità del brand: usare la tecnologia come abilitatore — non come sostituzione del valore umano che da sempre contraddistingue Eataly, per processi più efficaci, inclusivi e consapevoli."
+            "text": "Integrare AI e human touch senza mai perdere l'autenticità del brand: usare la tecnologia come abilitatore, non come sostituzione del valore umano che da sempre contraddistingue Eataly, per processi più efficaci, inclusivi e consapevoli."
           },
           "processApplicationsLess": {
             "text": "Processare le candidature in minor tempo senza comprimere la qualità: la velocità non deve essere il risultato di una semplificazione, ma di un'architettura progettata per scalare e mantenere al contempo profondità e qualità di analisi."
@@ -3205,59 +3204,63 @@
       },
       "solution": {
         "badge": "LA SOLUZIONE",
-        "title": "Assessment AI con Skillvue per il progetto Career Passport",
-        "intro": "Skillvue è stato integrato nel processo di selezione di <b>Eataly Career Passport</b>, il programma di global mobility lanciato per supportare l’<b>espansione in Nord America</b>. Dopo una campagna omnichannel che <b>ha raccolto oltre 1.000 candidature</b>, Skillvue ha gestito il pre-screening con un assessment basato su <b>domande filtro e domande situazionali</b> calibrate sui ruoli specifici (<b>Head Chef, Director of Store Operations, General Manager of Restaurant</b>).",
-        "intro2": "L'obiettivo non era <b>sostituire il giudizio umano, ma liberarlo</b>. All'AI il lavoro di standardizzazione su larga scala; al team HR i dati per concentrarsi su ciò che <b>nessun algoritmo può sostituire</b>: la valutazione umana che segue.",
+        "title": "Assessment AI con Skillvue per il progetto Eataly NextGen",
+        "intro": "Skillvue è stato subito integrato nel processo di selezione di <b>Eataly NextGen</b> dopo la ricezione delle candidature. Tutti i candidati hanno svolto un <b>assessment su soft skill e conoscenza della lingua inglese</b>. I risultati hanno costituito la base per <b>colloqui mirati</b>, condotti dal team HR in Italia e poi dai colleghi negli USA, fino all'arrivo alla <b>shortlist finale</b>.",
         "skillsLabel": "COMPETENZE VALUTATE",
         "skills": {
-          "leadership": {
-            "label": "Leadership"
+          "problemSolving": {
+            "label": "Problem solving"
           },
-          "peopleManagement": {
-            "label": "Gestione del personale"
+          "teamworking": {
+            "label": "Teamworking"
           },
-          "opennessInternationalMobility": {
-            "label": "Predisposizione alla mobilità internazionale"
+          "learningAgility": {
+            "label": "Learning agility"
+          },
+          "english": {
+            "label": "Inglese (B2)"
           }
         }
       },
       "results": {
         "badge": "RISULTATI",
-        "title": "Cosa è cambiato e perché conta.",
-        "subtitle": "I risultati del progetto Skillvue × Eataly Career Passport.",
-        "metrics": [
-          {
-            "value": "1.000+",
-            "label": "candidature processate in poche settimane"
+        "title": "Cosa è cambiato e perché conta",
+        "metrics": {
+          "candidatesAssessed": {
+            "value": "300+",
+            "label": "<b>Candidati valutati</b><br></br>in meno di 2 settimane"
           },
-          {
-            "value": "Time‑to‑hire ridotto",
-            "label": "nonostante gli alti volumi"
+          "talentsPlaced": {
+            "value": "3",
+            "label": "<b>Talenti inseriti</b><br></br>negli store di New York"
           },
-          {
-            "value": "Più dati a disposizione",
-            "label": "per le decisioni che contano davvero"
+          "timeToHire": {
+            "value": "Ridotto",
+            "label": "<b>Time-to-hire</b><br></br>con colloqui mirati invece che generici"
+          },
+          "moreData": {
+            "value": "Più dati",
+            "label": "<b>A disposizione</b><br></br>per le decisioni che contano davvero"
           }
-        ],
+        },
         "qualitative": {
           "hrTeamProductivity": {
             "title": "Produttività del team HR aumentata",
-            "text": "Liberato dallo screening manuale, il team Talent Acquisition ha dedicato più tempo alle fasi ad alto valore: colloqui, valutazioni finali, relazione con i candidati."
+            "text": "Grazie al framework di competenze, i colloqui sono diventati più mirati: il team HR ha dedicato il proprio tempo ad approfondire ciò che l'assessment aveva già fatto emergere."
           },
           "significantReductionHiring": {
             "title": "Riduzione significativa dei bias nella selezione",
-            "text": "Gli strumenti psicometricamente validati hanno ridotto il peso dei bias cognitivi, garantendo standard di valutazione coerenti su tutti i candidati, indipendentemente dal valutatore."
+            "text": "Gli strumenti psicometricamente validati hanno ridotto il peso dei bias cognitivi, garantendo standard di valutazione coerenti su tutti i candidati: un processo chiaro, semplice e meritocratico."
           },
           "authenticityHumanTouch": {
-            "title": "L'autenticità del tocco umano è rimasta intatta",
-            "text": "L'AI ha gestito standardizzazione e scala; le persone hanno gestito relazione, contesto e lettura del potenziale. Un processo più efficiente, ma mai impersonale."
+            "title": "Mantenimento dell'autenticità del tocco umano",
+            "text": "L'AI ha gestito standardizzazione e scala, le persone relazione, contesto e potenziale. E quanto emerso nell'assessment ha trovato riscontro nei colloqui e negli store di New York."
+          },
+          "feedbackEveryCandidate": {
+            "title": "Un feedback concreto per ogni candidato",
+            "text": "Tutti i partecipanti hanno ricevuto un'analisi delle proprie competenze: per giovani spesso alla prima esperienza di lavoro, un riscontro concreto su cui costruire il proprio percorso."
           }
         }
-      },
-      "vision": {
-        "badge": "EVOLUZIONE 2026",
-        "title": "Una collaborazione che cresce",
-        "intro": "Il programma <b>Eataly Career Passport</b> ha rappresentato il primo tassello di un <b>percorso di mobilità internazionale</b> dedicato ai profili manageriali. Nel 2026, la collaborazione si estende con <b>Eataly NextGen</b>, rivolto ai profili junior: <b>270+ candidati</b> valutati in un assessment strutturato di <b>lingua inglese (livello B2) e soft skill</b>. Un segnale concreto della volontà di Eataly di consolidare l'integrazione tra <b>AI e human touch</b> come fondamento di una <b>talent strategy inclusiva e scalabile</b>."
       },
       "related": {
         "title": "Storie correlate",
@@ -3284,7 +3287,7 @@
       "headline": "Eataly: come Integrare <hl>Intelligenza Artificiale e tocco umano</hl> per costruire processi di selezione più efficaci, inclusivi e consapevoli",
       "meta": {
         "title": "Eataly: come Integrare Intelligenza Artificiale e tocco umano per costruire processi di selezione più efficaci, inclusivi e consapevoli | Skillvue",
-        "description": "Con il supporto di Skillvue, Eataly ha ottimizzato la valutazione delle competenze in fase di pre-screening, gestendo oltre 1.000 candidature senza rinunciar..."
+        "description": "Con il supporto di Skillvue, Eataly ha selezionato in maniera rapida ed efficace i giovani talenti del programma Eataly NextGen, valutando oltre 300 candidat..."
       }
     },
     "fidia-farmaceutici": {

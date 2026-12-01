@@ -3,7 +3,7 @@
 import React from 'react';
 import { Reveal } from '@/components/ui/reveal';
 import { useLocale, useTranslations } from 'next-intl';
-import { ArrowDown, ArrowRight, Users, Shield, Scale, TrendingUp, Target, Layers, Zap, Eye, Heart, CheckCircle, Clock, BarChart3 } from 'lucide-react';
+import { ArrowDown, Users, Languages, Scale, TrendingUp, Target, Layers, Zap, Eye, Heart, CheckCircle, UserSearch, Store, Timer, ChartNoAxesCombined } from 'lucide-react';
 import { useRouter } from '@/i18n/navigation';
 import Navbar from '@/components/landing/Navbar';
 import { Button } from '@/components/ui/button';
@@ -15,15 +15,15 @@ import { HeroCopy } from '@/components/ui/hero-copy';
 // Structure the catalogue cannot hold: ids and the components the page
 // renders for each row. The words that went with them are in messages/.
 const CHALLENGE_BUSINESS_CHALLENGES = [
-  { id: 'paceExpansionDemanded', icon: Zap },
-  { id: 'searchWasChallenging', icon: Layers },
-  { id: 'growthDemandedEven', icon: TrendingUp },
+  { id: 'moreItalianCharacter', icon: Heart },
+  { id: 'outOfOrdinaryProfile', icon: Layers },
+  { id: 'hundredsOfCvs', icon: TrendingUp },
 ];
 
 const CHALLENGE_HR_CHALLENGES = [
-  { id: 'newMoreData', icon: Eye },
-  { id: 'softSkillsHad', icon: CheckCircle },
-  { id: 'despitePaceFeedback', icon: Heart },
+  { id: 'dataDrivenApproach', icon: Eye },
+  { id: 'surfaceSoftSkills', icon: CheckCircle },
+  { id: 'keepFeedbackCentral', icon: Heart },
 ];
 
 const OBJECTIVES_ITEMS = [
@@ -34,15 +34,24 @@ const OBJECTIVES_ITEMS = [
 ];
 
 const SOLUTION_SKILLS = [
-  { id: 'leadership', icon: Users },
-  { id: 'peopleManagement', icon: Shield },
-  { id: 'opennessInternationalMobility', icon: Target },
+  { id: 'problemSolving', icon: Target },
+  { id: 'teamworking', icon: Users },
+  { id: 'learningAgility', icon: TrendingUp },
+  { id: 'english', icon: Languages },
+];
+
+const RESULTS_METRICS = [
+  { id: 'candidatesAssessed', icon: UserSearch },
+  { id: 'talentsPlaced', icon: Store },
+  { id: 'timeToHire', icon: Timer },
+  { id: 'moreData', icon: ChartNoAxesCombined },
 ];
 
 const RESULTS_QUALITATIVE = [
   { id: 'hrTeamProductivity', icon: TrendingUp },
   { id: 'significantReductionHiring', icon: Scale },
   { id: 'authenticityHumanTouch', icon: Heart },
+  { id: 'feedbackEveryCandidate', icon: CheckCircle },
 ];
 
 export default function EatalyStoryPage() {
@@ -56,41 +65,33 @@ export default function EatalyStoryPage() {
       <main>
 
         {/* ===== HERO ===== */}
-        <section className="relative pt-[80px]">
+        <section className="relative pt-[80px] min-h-screen flex items-center">
           <div className="absolute inset-0 overflow-hidden">
             <img src="/logos/eataly-explore-stories.avif" alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'blur(8px) brightness(0.25)', transform: 'scale(1.1)' }} />
             <div className="absolute inset-0 bg-black/40" />
           </div>
 
-          <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 py-20 lg:py-28">
+          <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 py-8 lg:py-10">
             {/* Breadcrumb */}
-            <Reveal hero y={0} delay={0.2} className="mb-10 flex items-center gap-2">
+            <Reveal hero y={0} delay={0.2} className="mb-5 flex items-center gap-2">
               <Button variant="tertiary" mode="dark" icon={null} onClick={() => { router.push(href('customers', lang)); window.scrollTo(0, 0); }}>{t('breadcrumb')}</Button>
               <span className="text-white/20">/</span>
               <span className="type-body-sm text-white/[0.65]">Eataly</span>
             </Reveal>
 
-            <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
               {/* Main content */}
-              <div className="lg:col-span-7">
-                <Reveal hero duration={0.7} delay={0.3}>
+              <div className="lg:col-span-7 flex flex-col">
+                <Reveal hero duration={0.7} delay={0.3} className="flex flex-col flex-1">
                   <HeroCopy>
-                    <h1 className="text-[48px] md:text-[58px] font-semibold tracking-[-0.02em] text-white/95 mb-6" style={{ lineHeight: 1.1 }}>
+                    <h1 className="text-[48px] md:text-[58px] font-semibold tracking-[-0.02em] text-white/95 mb-4" style={{ lineHeight: 1.1 }}>
                       {t.rich('headline', {
                         hl: (chunks) => <span style={{ color: '#7b7df9' }}>{chunks}</span>,
                         hl2: (chunks) => <span style={{ color: '#7b7df9' }}>{chunks}</span>,
                       })}
                     </h1>
-                    <p className="type-body hero-subtitle text-white/[0.60] mb-10">{t('subtitle')}</p>
+                    <p className="type-body hero-subtitle text-white/[0.60] mb-6">{t('subtitle')}</p>
                   </HeroCopy>
-                  <div className="grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-4 mb-10">
-                    {t.raw('heroMetrics').map(m => (
-                      <div key={m.value} className="rounded-xl border border-white/[0.08] bg-white/[0.04] px-2.5 py-2.5 md:px-5 md:py-4">
-                        <span className="block text-white text-[19px] break-words stat-value md:text-[1.5rem]" style={{ lineHeight: 1, letterSpacing: '-0.03em' }}>{m.value}</span>
-                        <span className="type-caption text-white/[0.55] mt-1.5 block">{m.label}</span>
-                      </div>
-                    ))}
-                  </div>
                   <div className="flex flex-wrap gap-4">
                     <Button variant="primary" mode="dark" onClick={() => { router.push(href('book-meeting', lang)); window.scrollTo(0, 0); }}>
                       {t('ctaPrimary')}
@@ -99,30 +100,41 @@ export default function EatalyStoryPage() {
                       {t('ctaSecondary')}
                     </Button>
                   </div>
+                  {/* Metrics — pinned to bottom, aligned with client card */}
+                  <div className="mt-auto pt-6 grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-4">
+                    {t.raw('heroMetrics').map(m => (
+                      <div key={m.label} className="rounded-2xl border border-white/[0.08] bg-white/[0.04] px-3 py-3 md:px-6 md:py-4">
+                        <span className="block text-white text-[19px] break-words stat-value md:text-[clamp(1.4rem,2.4vw,1.9rem)]" style={{ lineHeight: 1, letterSpacing: '-0.03em' }}>{m.value}</span>
+                        <span className="type-body-sm text-white/[0.55] mt-1.5 block">{m.label}</span>
+                      </div>
+                    ))}
+                  </div>
                 </Reveal>
               </div>
 
-              {/* Client card */}
-              <Reveal hero y={0} x={20} duration={0.6} delay={0.5} className="lg:col-span-5 lg:sticky lg:top-[100px] self-start">
-                <div className="rounded-2xl border border-white/[0.08] bg-white/[0.04] backdrop-blur-sm p-8">
-                  <div className="flex items-center gap-4 mb-6 pb-6 border-b border-white/[0.08]">
-                    <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0 flex items-center justify-center bg-white">
+              {/* Client card + video */}
+              <Reveal hero y={0} x={20} duration={0.6} delay={0.5} className="lg:col-span-5 flex flex-col gap-4">
+                <div className="rounded-2xl border border-white/[0.08] bg-white/[0.04] backdrop-blur-sm p-5">
+                  <div className="flex items-center gap-3 mb-3 pb-3 border-b border-white/[0.08]">
+                    <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 bg-white flex items-center justify-center">
                       <img loading="lazy" decoding="async" src="/logos/Eataly-logo.png" alt="Eataly logo" className="w-full h-full object-contain" />
                     </div>
                     <div>
-                      <span className="type-eyebrow text-white/30 block mb-1">{t('clientCard.label')}</span>
-                      <p className="font-display text-[18px] font-bold text-white/90">Eataly</p>
+                      <span className="type-eyebrow text-white/30 block mb-0.5">{t('clientCard.label')}</span>
+                      <p className="type-body-bold text-white/90">Eataly</p>
                     </div>
                   </div>
-                  <div className="divide-y divide-white/[0.08]">
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
                     {t.raw('clientCard.facts').map(s => (
-                      <div key={s.label} className="py-4 first:pt-0 last:pb-0">
-                        <span className="type-eyebrow text-white/30 block mb-1">{s.label}</span>
+                      <div key={s.label}>
+                        <span className="type-eyebrow text-white/30 block mb-0.5">{s.label}</span>
                         <p className="type-body-sm text-white/[0.65]">{s.value}</p>
                       </div>
                     ))}
                   </div>
                 </div>
+                {/* Video — placeholder, YouTube embed to be added */}
+                <div className="rounded-2xl border border-white/[0.08] overflow-hidden bg-black" style={{ aspectRatio: '16/9' }} />
               </Reveal>
             </div>
           </div>
@@ -130,7 +142,7 @@ export default function EatalyStoryPage() {
 
         {/* ===== CONTENT SECTIONS ===== */}
         <section id="context-section" className="section-breathe relative py-16 lg:py-20" style={{ background: '#F7F7F7' }}>
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+          <div className="max-w-[1400px] mx-auto px-8 lg:px-12">
 
             {/* CONTEXT */}
             <Section className="mb-24">
@@ -140,7 +152,6 @@ export default function EatalyStoryPage() {
     b: (chunks) => <strong className="text-[#121212]/80 font-semibold">{chunks}</strong>,
     br: () => <br />,
   })}</p>
-              {t.has('context.summary') && <p className="type-body text-[#121212]/[0.65]">{t.raw('context').summary}</p>}
             </Section>
 
             {/* CHALLENGE */}
@@ -153,7 +164,7 @@ export default function EatalyStoryPage() {
                 <span className="type-eyebrow text-[#121212]/30 mb-5 block">{t('challenge.businessLabel')}</span>
                 <div className="grid md:grid-cols-3 gap-5">
                   {CHALLENGE_BUSINESS_CHALLENGES.map((ch) => (
-                    <div key={t(`challenge.businessChallenges.${ch.id}.title`)} className="rounded-2xl border border-[#e2e8f0] bg-white p-7 shadow-sm">
+                    <div key={ch.id} className="rounded-2xl border border-[#e2e8f0] bg-white p-7 shadow-sm">
                       <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-5" style={{ background: 'rgba(234,88,12,0.1)' }}>
                         <ch.icon className="h-5 w-5" style={{ color: '#ea580c' }} />
                       </div>
@@ -168,7 +179,7 @@ export default function EatalyStoryPage() {
                 <span className="type-eyebrow text-[#121212]/30 mb-5 block">{t('challenge.hrLabel')}</span>
                 <div className="grid md:grid-cols-3 gap-5">
                   {CHALLENGE_HR_CHALLENGES.map((ch) => (
-                    <div key={t(`challenge.hrChallenges.${ch.id}.title`)} className="rounded-2xl border border-[#e2e8f0] bg-white p-7 shadow-sm">
+                    <div key={ch.id} className="rounded-2xl border border-[#e2e8f0] bg-white p-7 shadow-sm">
                       <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-5" style={{ background: 'rgba(234,88,12,0.1)' }}>
                         <ch.icon className="h-5 w-5" style={{ color: '#ea580c' }} />
                       </div>
@@ -184,11 +195,12 @@ export default function EatalyStoryPage() {
             <Section className="mb-24">
               <h2 className="max-w-[880px] text-[clamp(1.8rem,4vw,3rem)] font-semibold text-[#121212] leading-[1.4] tracking-[-0.02em] mb-10">{t('objectives.title')}</h2>
               <div className="grid md:grid-cols-2 gap-5">
-                {OBJECTIVES_ITEMS.map((o, i) => {
+                {OBJECTIVES_ITEMS.map((o) => {
                   const [title, ...rest] = t(`objectives.items.${o.id}.text`).split(':');
-                  const desc = rest.join(':').trim();
+                  const descRaw = rest.join(':').trim();
+                  const desc = descRaw.charAt(0).toUpperCase() + descRaw.slice(1);
                   return (
-                    <div key={i} className="rounded-2xl border border-[#e2e8f0] bg-white p-7 shadow-sm">
+                    <div key={o.id} className="rounded-2xl border border-[#e2e8f0] bg-white p-7 shadow-sm">
                       <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-5" style={{ background: 'rgba(75,77,247,0.08)' }}>
                         <o.icon className="h-5 w-5" style={{ color: '#4b4df7' }} />
                       </div>
@@ -204,21 +216,19 @@ export default function EatalyStoryPage() {
             <Section className="mb-24">
               <span className="type-eyebrow block mb-4" style={{ color: '#4b4df7' }}>{t('solution.badge')}</span>
               <h2 className="max-w-[880px] text-[clamp(1.8rem,4vw,3rem)] font-semibold text-[#121212] leading-[1.4] tracking-[-0.02em] mb-4">{t('solution.title')}</h2>
-              <p className="max-w-[880px] type-body text-[#121212]/[0.65] mb-4">{t.rich('solution.intro', {
+              <p className="max-w-[880px] type-body text-[#121212]/[0.65] mb-12">{t.rich('solution.intro', {
     b: (chunks) => <strong className="text-[#121212]/80 font-semibold">{chunks}</strong>,
   })}</p>
-              {t.has('solution.intro2') && <p className="type-body text-[#121212]/[0.65] mb-12">{t.rich('solution.intro2', {
-    b: (chunks) => <strong className="text-[#121212]/80 font-semibold">{chunks}</strong>,
-  })}</p>}
+
               <div>
                 <span className="type-eyebrow text-[#121212]/30 mb-5 block">{t('solution.skillsLabel')}</span>
-                <div className="grid md:grid-cols-3 gap-5">
+                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
                   {SOLUTION_SKILLS.map((s) => (
-                    <div key={t(`solution.skills.${s.id}.label`)} className="rounded-2xl border border-[#e2e8f0] bg-white p-7 shadow-sm">
+                    <div key={s.id} className="rounded-2xl border border-[#e2e8f0] bg-white p-7 shadow-sm">
                       <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-5" style={{ background: 'rgba(75,77,247,0.08)' }}>
                         <s.icon className="h-5 w-5" style={{ color: '#4b4df7' }} />
                       </div>
-                      <h4 className="text-[15px] font-semibold text-[#121212] mb-3 leading-[1.4]">{t(`solution.skills.${s.id}.label`)}</h4>
+                      <h4 className="text-[15px] font-semibold text-[#121212] leading-[1.4]">{t(`solution.skills.${s.id}.label`)}</h4>
                     </div>
                   ))}
                 </div>
@@ -228,28 +238,26 @@ export default function EatalyStoryPage() {
             {/* RESULTS */}
             <Section className="mb-24">
               <span className="type-eyebrow block mb-4" style={{ color: '#047857' }}>{t('results.badge')}</span>
-              <h2 className="max-w-[880px] text-[clamp(1.8rem,4vw,3rem)] font-semibold text-[#121212] leading-[1.4] tracking-[-0.02em] mb-4">{t('results.title')}</h2>
-              {t.has('results.subtitle') && <p className="type-body text-[#121212]/[0.65] mb-12">{t('results.subtitle')}</p>}
+              <h2 className="max-w-[880px] text-[clamp(1.8rem,4vw,3rem)] font-semibold text-[#121212] leading-[1.4] tracking-[-0.02em] mb-10">{t('results.title')}</h2>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
-                {t.raw('results.metrics').map((m, i) => {
-                  const resultIcons = [Users, Clock, BarChart3];
-                  const Icon = resultIcons[i];
-                  return (
-                    <div key={m.label} className="rounded-2xl border p-8" style={{ background: '#b7f5d8', borderColor: '#93e0bb' }}>
-                      <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-6" style={{ background: 'rgba(6,78,59,0.14)' }}>
-                        <Icon className="h-[22px] w-[22px]" style={{ color: '#064e3b' }} />
-                      </div>
-                      <h4 className="text-[32px] stat-value text-[#0b3b28] mb-3 leading-[1.3]">{m.value}</h4>
-                      <p className="type-body text-[#0b3b28]/60">{m.label}</p>
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-5">
+                {RESULTS_METRICS.map((m) => (
+                  <div key={m.id} className="rounded-2xl border p-8" style={{ background: '#b7f5d8', borderColor: '#93e0bb' }}>
+                    <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-6" style={{ background: 'rgba(6,78,59,0.14)' }}>
+                      <m.icon className="h-[22px] w-[22px]" style={{ color: '#064e3b' }} />
                     </div>
-                  );
-                })}
+                    <h4 className="text-[32px] stat-value text-[#0b3b28] mb-3 leading-[1.3]">{t(`results.metrics.${m.id}.value`)}</h4>
+                    <p className="type-body text-[#0b3b28]/60">{t.rich(`results.metrics.${m.id}.label`, {
+    b: (chunks) => <strong className="text-[#0b3b28] font-semibold">{chunks}</strong>,
+    br: () => <br />,
+  })}</p>
+                  </div>
+                ))}
               </div>
 
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid md:grid-cols-2 gap-5">
                 {RESULTS_QUALITATIVE.map((q) => (
-                  <div key={t(`results.qualitative.${q.id}.title`)} className="rounded-2xl border border-[#e5e7eb] bg-white p-8">
+                  <div key={q.id} className="rounded-2xl border border-[#e5e7eb] bg-white p-8">
                     <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-6" style={{ background: '#e3f9ec' }}>
                       <q.icon className="h-[22px] w-[22px]" style={{ color: '#10b981' }} />
                     </div>
@@ -257,20 +265,6 @@ export default function EatalyStoryPage() {
                     <p className="type-body text-[#121212]/55">{t(`results.qualitative.${q.id}.text`)}</p>
                   </div>
                 ))}
-              </div>
-            </Section>
-
-            {/* EVOLUTION */}
-            <Section>
-              <div className="rounded-2xl border border-[#4b4df7]/[0.12] bg-gradient-to-br from-[#4b4df7]/[0.04] to-transparent p-10">
-                <span className="type-eyebrow inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 block w-fit" style={{ background: 'rgba(75,77,247,0.1)', color: '#4b4df7', border: '1px solid rgba(75,77,247,0.2)' }}>
-                  {t('vision.badge')}
-                </span>
-                <h2 className="max-w-[880px] text-[clamp(1.8rem,4vw,3rem)] font-semibold text-[#121212] leading-[1.4] tracking-[-0.02em] mb-4">{t('vision.title')}</h2>
-                <p className="max-w-[880px] type-body text-[#121212]/[0.65]">{t.rich('vision.intro', {
-    b: (chunks) => <strong className="text-[#121212]/80 font-semibold">{chunks}</strong>,
-  })}</p>
-                {t.has('vision.nextGen') && <p className="type-body text-[#121212]/[0.65] mt-4">{t.raw('vision').nextGen}</p>}
               </div>
             </Section>
 
