@@ -165,7 +165,7 @@ export default async function SkillvueAssessPage() {
             <div aria-label={t('hero.proofLabel')} role="group" className="mx-auto mt-12 grid max-w-[1040px] grid-cols-1 gap-10 text-center md:mt-16 md:grid-cols-3 md:gap-8">
               {(t.raw('hero.proof') as { value: string; label: string; source: string }[]).map((p, i) => (
                 <Reveal hero key={p.source} y={16} delay={i * 0.1} className="flex flex-col items-center gap-3">
-                  <span className={`${STAT} block text-[36px] md:text-[44px]`} style={{ lineHeight: 1 }}>{p.value}</span>
+                  <span className={`${STAT} block whitespace-nowrap text-[36px] lg:text-[44px]`} style={{ lineHeight: 1 }}>{p.value}</span>
                   <span className="max-w-[300px] type-body text-[#121212]">{p.label}</span>
                   <span className="type-body-sm text-[#707070]">{p.source}</span>
                 </Reveal>
