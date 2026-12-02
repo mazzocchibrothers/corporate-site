@@ -307,7 +307,7 @@ export default function CareersPage() {
               <button
                 type="button"
                 aria-expanded={teamOpen}
-                aria-controls="careers-team-menu"
+                aria-controls={teamOpen ? 'careers-team-menu' : undefined}
                 onClick={() => setTeamOpen((o) => !o)}
                 className="type-body-sm flex items-center gap-2.5 rounded-full border border-[#e5e7eb] bg-white pl-4 pr-3 py-2.5 font-semibold text-[#121212] hover:border-[#121212]/20 transition-colors duration-300"
               >

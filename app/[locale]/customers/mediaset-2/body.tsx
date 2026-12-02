@@ -72,7 +72,7 @@ export default function Mediaset2StoryPage() {
 
             <div className="grid lg:grid-cols-12 tablet:grid-cols-1 gap-8 lg:gap-12">
               {/* Main content */}
-              <div className="lg:col-span-8 flex flex-col">
+              <div className="lg:col-span-8 tablet:col-span-full flex flex-col">
                 <Reveal hero duration={0.7} delay={0.3} className="flex flex-col flex-1">
                   <HeroCopy stackOnTablet>
                     <h1 className="text-[48px] md:text-[58px] font-semibold tracking-[-0.02em] text-white/95 mb-4" style={{ lineHeight: 1.1 }}>
@@ -105,7 +105,7 @@ export default function Mediaset2StoryPage() {
               </div>
 
               {/* Client card + quote — no video */}
-              <Reveal hero y={0} x={20} duration={0.6} delay={0.5} className="lg:col-span-4 flex flex-col gap-4">
+              <Reveal hero y={0} x={20} duration={0.6} delay={0.5} className="lg:col-span-4 tablet:col-span-full flex flex-col gap-4">
                 <div className="rounded-2xl border border-white/[0.08] bg-white/[0.04] backdrop-blur-sm p-5">
                   <div className="flex items-center gap-3 mb-3 pb-3 border-b border-white/[0.08]">
                     <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 flex items-center justify-center">

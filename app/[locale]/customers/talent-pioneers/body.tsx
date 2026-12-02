@@ -277,9 +277,12 @@ export default async function TalentPioneersPage() {
             </Reveal>
             {/* The strip runs out to the section's edge, into the gutter, and
                 its padding puts the first card back on the content edge. */}
-            <Reveal y={24} delay={0.1} className="pt-12 -mx-5 md:-mx-8 lg:-mx-12 tablet:-mx-8">
+            {/* Not in a <Reveal>: the strip is masked and animated, and mobile
+                Safari stops repainting it when an ancestor's transform toggles
+                (CLAUDE.md, Conventions). */}
+            <div className="pt-12 -mx-5 md:-mx-8 lg:-mx-12 tablet:-mx-8">
               <DayToDayCarousel items={DAY_TO_DAY_ITEMS} t={t} lang={lang} />
-            </Reveal>
+            </div>
           </div>
         </section>
 

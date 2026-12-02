@@ -55,7 +55,7 @@ export default function PRConsulting() {
   };
 
   return (
-    <section id="pr-consulting" data-testid="pr-consulting" className="section-breathe relative md:flex md:items-center md:min-h-screen tablet:min-h-0">
+    <section id="pr-consulting" data-testid="pr-consulting" className="section-breathe relative md:flex md:items-center min-h-screen tablet:min-h-0">
       <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 w-full py-20 lg:py-28">
 
         {/* Header */}

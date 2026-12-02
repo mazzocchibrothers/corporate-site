@@ -72,7 +72,7 @@ export default function Mediaset1StoryPage() {
 
             <div className="grid lg:grid-cols-12 tablet:grid-cols-1 gap-12 lg:gap-16">
               {/* Main content */}
-              <div className="lg:col-span-6">
+              <div className="lg:col-span-6 tablet:col-span-full">
                 <Reveal hero duration={0.7} delay={0.3}>
                   <HeroCopy stackOnTablet>
                     <h1 className="text-[48px] md:text-[58px] font-semibold tracking-[-0.02em] text-white/95 mb-8" style={{ lineHeight: 1.1 }}>
