@@ -57,7 +57,7 @@ added there in the same change that draws it.
 | Brand primary hover / pressed | `#3133E7` | `hover:bg-[#3133E7]`, `hover:text-[#3133E7]` | Hover for primary-light and for links |
 | Brand primary (dark bg) | `#6366F8` | `bg-[#6366F8]` | Primary button on dark, `IconTile` dark |
 | Brand primary 400 | `#6B7DFF` | `text-[#6B7DFF]` | Eyebrows on dark sections; trust's stroke icons |
-| Brand tints | `#8587FF` `#A9AAFF` `#D9DAFF` `#E1E2FF` `#F6F7FF` `#EFEEFB` `#EFEEFD` | borders, highlighted column, gradient stops | `#E1E2FF` is also the announcement bar's background. Its link is `#3133E7` (5.99:1), not `#4B4DF7` (4.46:1, short of AA); the hover there is the underline going solid |
+| Brand tints | `#8587FF` `#A9AAFF` `#D9DAFF` `#E1E2FF` `#F6F7FF` `#EFEEFB` `#EFEEFD` | borders, highlighted column, gradient stops | |
 | Accent orange ("problem") | `#FF5F24` | `text-[#ff5f24]` | Problem eyebrow, ✗ marks, "never" list. ≈ `--accent` (`16 100% 57%`) |
 | Orange, deep | `#D9603F` | `text-[#d9603f]` | Assess: alarm card, "partly" verdict |
 | Orange, UI | `#EA580C` | `text-[#EA580C]` | Trust: "customer" role pill, "in progress" pill |
@@ -374,7 +374,7 @@ Product sections only. Not the `Button` secondary-light variant (§7).
 - Background: `#ffffff` over light sections, `#000000` over dark ones once scrolled or with a menu open, transparent at the top of a dark page. Never a translucent tint.
 - Dropdown panels: `rounded-2xl border p-2 min-w-[220px]`, `#ffffff` on light, `#1e1e1e` on dark. Items `px-4 py-3 rounded-xl type-body`.
 - Right side: EN/IT segmented control (`rounded-full p-[3px]`, items `type-body-sm px-3 py-1`) and a primary `Button` whose `mode` follows the section.
-- The announcement bar (`components/landing/AnnouncementBar.tsx`, `bg-[#e1e2ff]`) sits above it, with a spacer. Hero top padding must clear both.
+- Nothing sits above it: the launch announcement bar was removed when its campaign closed. Hero top padding clears the 80px bar.
 - Every page renders `<Navbar />` and `<Footer />` itself.
 
 ### 4.6 Hero copy — `components/ui/hero-copy.tsx` (`<HeroCopy>`)
@@ -603,7 +603,7 @@ border border-white/[0.06] bg-white/[0.02] backdrop-blur-sm`, H2
 |---|---|---|---|
 | 1 | Page container | `/product` 1400, Assess 1440, Trust 1184 with `px-8 max-[760px]:px-5` | 1400 + `px-5 md:px-8 lg:px-12` (matches Navbar, Footer, ClosingBanner) |
 | 2 | Section padding | Product `py-16 lg:pt-[120px] lg:pb-[104px]`. Assess `py-16 md:py-[88px] lg:py-[112px]`. Trust `pt-[136px] pb-[120px]/[128px]`, `max-[760px]:py-[72px]` | Assess's `SECTION` (symmetric, three steps) |
-| 3 | Hero top padding | Product `pt-[120px] lg:pt-[152px]`, Assess `pt-[144px] md:168 lg:192`, Trust `pt-[168px]` / `120` on phones | **unverified**. Pick one after checking each against the announcement bar's height |
+| 3 | Hero top padding | Product `pt-[120px] lg:pt-[152px]`, Assess `pt-[144px] md:168 lg:192`, Trust `pt-[168px]` / `120` on phones | **unverified**. Pick one after checking each against the 80px navbar |
 | 4 | Breakpoints | Trust uses `max-[1080/900/760px]` | Tailwind `sm/md/lg` |
 | 5 | H3 | Product `20 / semibold / 1.3 / −0.01em`. Assess `20→22 / semibold / 1.25 / −0.01em` + `font-display`. Trust `20 / font-medium / 1.25 / −0.02em` | `text-[20px] font-semibold leading-[1.25] tracking-[-0.01em]` (`font-display` is redundant on an `h3`) |
 | 6 | Border grey | `#e5e7eb` (product, tag pill), `#EBEBEB` (trust, FAQ), `black/[0.06]`, `black/[0.08]` (Assess) | `#e5e7eb` for card and pill borders. Choose one of `black/[0.06]` / `[0.08]` for rules |
