@@ -13,7 +13,9 @@
 // this, it ships two.
 //
 // The animation is deliberately the same one: opacity 0 -> 1 and a 30px rise,
-// once, when the element is 100px inside the viewport. `x` and `scale` are here
+// once, as soon as the element enters the viewport. It used to wait until the
+// element was 100px inside; on a tall portrait tablet that, with the fade on
+// top, left a visitor looking at a blank band. `x` and `scale` are here
 // because the site's `initial` objects use them too — 27 elements slide in from
 // the side and one photo grows — and they are the same transform, not a second
 // animation.
@@ -86,7 +88,7 @@ export function Reveal({
         setShown(true);
         io.disconnect();          // once: true
       },
-      { rootMargin: '-100px' },
+      { rootMargin: '0px' },
     );
     io.observe(el);
     return () => io.disconnect();

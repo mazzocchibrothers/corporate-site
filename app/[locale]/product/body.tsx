@@ -107,7 +107,9 @@ function Features({ product }: { product: Product }) {
   const t = useTranslations('product');
   const items = FEATURES[product];
   return (
-    <div className={`mt-6 lg:mt-8 grid gap-3 lg:gap-6 sm:grid-cols-2 ${items.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
+    // Four cards are 2×2 on tablet (DESIGN.md §3.1): four across at 1024–1100px
+    // portrait or on a landscape iPad, the text wrapped into narrow columns.
+    <div className={`mt-6 lg:mt-8 grid gap-3 lg:gap-6 sm:grid-cols-2 ${items.length === 4 ? 'lg:grid-cols-4 tablet:grid-cols-2' : 'lg:grid-cols-3'}`}>
       {items.map(([key, icon], i) => (
         <Reveal key={key} y={16} duration={0.6} delay={i * 0.06} className="rounded-2xl border border-[#e5e7eb] bg-[#f7f7f7] p-5 lg:p-6 lg:pb-7">
           <IconTile icon={icon} mode="light" />
@@ -137,7 +139,7 @@ function ReadMore({ product }: { product: 'map' | 'assess' }) {
 export default function SkillvueMapPage() {
   const t = useTranslations('product');
   const locale = useLocale();
-  const container = 'max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12';
+  const container = 'max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8';
   const section = 'scroll-mt-20 border-t border-[#e5e7eb] py-16 lg:pt-[120px] lg:pb-[104px]';
 
   return (
@@ -147,7 +149,7 @@ export default function SkillvueMapPage() {
         <div className="section-light">
           {/* Hero — the headline block and the three-products block together
               make up the hero, sized to the viewport as one unit. */}
-          <div className="min-h-screen flex flex-col justify-center">
+          <div className="min-h-screen tablet:min-h-0 flex flex-col justify-center">
             <section className="pt-[120px] pb-8 lg:pt-[152px] text-center">
               <Reveal hero duration={0.7} className={`${container} flex flex-col items-center`}>
                 <HeroCopy>

@@ -64,7 +64,7 @@ export default function MethodologyLifecycle() {
 
   return (
     <section id="methodology" data-testid="methodology" className="section-light border-t border-[#e5e7eb] relative py-16 md:py-20 lg:py-28">
-      <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+      <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
 
         {/* Title */}
         <Reveal duration={0.7} className="mb-8 md:mb-16">

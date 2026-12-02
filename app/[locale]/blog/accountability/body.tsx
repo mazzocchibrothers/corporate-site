@@ -44,7 +44,7 @@ export default async function BlogArticle4() {
         <section className="relative pt-[80px]">
           <img src="https://images.unsplash.com/photo-1545005785-a4a5554b8efe?w=1400&h=600&fit=crop" alt="" className="absolute inset-0 w-full h-full object-cover opacity-[0.12]" />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/30" />
-          <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 w-full py-20 lg:py-28">
+          <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8 w-full py-20 lg:py-28">
             <Button asChild
               variant="tertiary"
               mode="dark"
@@ -72,7 +72,7 @@ export default async function BlogArticle4() {
 
         {/* Definition */}
         <section className="section-breathe">
-          <div className="max-w-[780px] mx-auto px-8 lg:px-12 py-16 lg:py-20">
+          <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal y={20} duration={0.6}>
               <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-5 tracking-[-0.02em]">
                 {t('heading2')}
@@ -117,7 +117,7 @@ export default async function BlogArticle4() {
 
         {/* Low vs High — Clean editorial format */}
         <section className="section-breathe">
-          <div className="max-w-[780px] mx-auto px-8 lg:px-12 py-16 lg:py-20">
+          <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal y={20} duration={0.6}>
               <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-4 tracking-[-0.02em]">
                 {t('heading5')}
@@ -164,7 +164,7 @@ export default async function BlogArticle4() {
 
         {/* How to Develop */}
         <section className="section-breathe">
-          <div className="max-w-[780px] mx-auto px-8 lg:px-12 py-16 lg:py-20">
+          <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal y={20} duration={0.6}>
               <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-5 tracking-[-0.02em]">
                 {t('heading6')}

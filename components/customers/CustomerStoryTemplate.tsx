@@ -23,7 +23,7 @@ export function CustomerStoryFooter({
   lang,
   finalHeading,
   finalAccent,
-  containerClassName = 'px-5 md:px-8 lg:px-12',
+  containerClassName = 'px-5 md:px-8 lg:px-12 tablet:px-8',
 }: {
   title: string;
   cta: string;

@@ -65,7 +65,7 @@ export default function ScienceTeam() {
 
   return (
     <section id="science-team" data-testid="science-team" className="section-light relative py-16 lg:py-24">
-      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
 
         {/* Section title */}
         <Reveal duration={0.7} className="mb-8 md:mb-12">

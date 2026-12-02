@@ -177,9 +177,9 @@ export default async function TrustPage() {
       <Navbar />
       <main className="trust-page section-light text-[#121212] [line-height:normal]">
         {/* ── Hero ── */}
-        <section className={cn(CONTAINER, 'pt-[168px] pb-16 grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] gap-14 items-stretch max-[760px]:pt-[120px] max-[760px]:pb-10 max-[760px]:gap-10')}>
+        <section className={cn(CONTAINER, 'pt-[168px] pb-16 grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] tablet:grid-cols-1 gap-14 items-stretch max-[760px]:pt-[120px] max-[760px]:pb-10 max-[760px]:gap-10')}>
           <Reveal hero className="flex flex-col justify-center gap-8">
-            <HeroCopy>
+            <HeroCopy stackOnTablet>
               <h1 className="font-semibold text-[48px] md:text-[58px] text-[#121212]" style={{ lineHeight: 1.1, letterSpacing: '-0.02em' }}>
                 {t('hero.title')}
               </h1>
@@ -201,11 +201,13 @@ export default async function TrustPage() {
         <section className={cn(CONTAINER, 'pt-16 flex flex-col gap-5 items-center max-[760px]:pt-10')}>
           <Reveal as="h2" className={cn(H2, 'mx-auto mb-5 text-center')}>{t('certs.title')}</Reveal>
           <div className="w-full border border-[#EBEBEB] rounded-[14px] overflow-hidden bg-white">
-            <div className="w-[calc(100%+1px)] -mb-px grid grid-cols-7 bg-white max-[1080px]:grid-cols-4 max-[760px]:grid-cols-1">
+            {/* Tablet (DESIGN.md §3.1): four equal columns, 4 + 3, no card spanning
+                two — the max-[1080px] last-card span made the second row uneven. */}
+            <div className="w-[calc(100%+1px)] -mb-px grid grid-cols-7 bg-white max-[1080px]:grid-cols-4 max-[760px]:grid-cols-1 tablet:grid-cols-4">
               {CERTS.map((cert) => (
                 <div
                   key={cert.id}
-                  className="bg-white shadow-[inset_-1px_-1px_0_#EBEBEB] min-h-[208px] max-[1080px]:last:col-span-2 max-[760px]:last:col-span-1 flex flex-col items-center justify-start gap-1 px-3 pt-7 pb-6 text-center max-[760px]:min-h-0 max-[760px]:px-4 max-[760px]:py-7"
+                  className="bg-white shadow-[inset_-1px_-1px_0_#EBEBEB] min-h-[208px] max-[1080px]:last:col-span-2 max-[760px]:last:col-span-1 tablet:last:col-span-1 flex flex-col items-center justify-start gap-1 px-3 pt-7 pb-6 text-center max-[760px]:min-h-0 max-[760px]:px-4 max-[760px]:py-7"
                 >
                   {cert.img ? (
                     <img src={cert.img} alt="" loading="lazy" decoding="async" className="w-[88px] h-[88px] object-contain block" />

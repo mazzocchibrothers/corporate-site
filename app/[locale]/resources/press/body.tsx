@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { Reveal } from '@/components/ui/reveal';
-import { PressSequence } from '@/components/resources/PressSequence';
 import { useLocale, useTranslations } from 'next-intl';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/landing/Navbar';
@@ -149,40 +148,35 @@ export default function PressPage() {
       <main>
 
         {/* 1. Hero */}
-        <section className="section-light relative pt-[80px] min-h-[60vh] flex items-center overflow-hidden">
-          <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 w-full py-20 lg:py-28">
-            <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-              <Reveal hero duration={0.7} className="lg:col-span-7">
-                <span className="type-eyebrow text-[#4B4DF7] mb-8 block">{t('text')}</span>
-                <HeroCopy>
-                  <h1
-                    className="font-semibold text-[#121212] mb-6 text-[48px] md:text-[58px]"
-                    style={{ lineHeight: 1.1, letterSpacing: '-0.02em' }}
-                  >{t.rich('heading', {
-                    br: () => <br />,
-                    span: (chunks) => <span>{chunks}</span>,
-                  })}</h1>
-                  <p className="type-body-lg hero-subtitle text-[#4B4B4B] mb-10">{t('body')}</p>
-                </HeroCopy>
-                <Button asChild variant="tertiary" mode="light">
-                  <a href="mailto:press@skillvue.ai">
-                    <Mail aria-hidden />
-                    press@skillvue.ai
-                  </a>
-                </Button>
-              </Reveal>
-              {/* Drawn in code on a transparent background: the video it replaces
-                  (/videos/press-hero-showcase.*) has a dark backdrop baked in. */}
-              <div className="flex justify-center lg:col-span-5">
-                <PressSequence />
-              </div>
-            </div>
+        {/* Sized to its content with the Insights hero's padding (no minimum height); tablet takes the tablet hero spacing. */}
+        <section className="section-light relative pt-[80px] tablet:pt-[168px] tablet:pb-[88px] overflow-hidden">
+          <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 w-full pt-16 pb-12 lg:pt-24 lg:pb-16 tablet:py-0">
+            {/* Text only: the animated press sequence (PressSequence) was removed. */}
+            <Reveal hero duration={0.7}>
+              <span className="type-eyebrow text-[#4B4DF7] mb-8 block">{t('text')}</span>
+              <HeroCopy fullWidth>
+                <h1
+                  className="font-semibold text-[#121212] mb-6 text-[48px] md:text-[58px]"
+                  style={{ lineHeight: 1.1, letterSpacing: '-0.02em' }}
+                >{t.rich('heading', {
+                  br: () => <>{' '}</>, // a text-only hero: the heading runs on at every width
+                  span: (chunks) => <span>{chunks}</span>,
+                })}</h1>
+                <p className="type-body-lg hero-subtitle text-[#4B4B4B] mb-10">{t('body')}</p>
+              </HeroCopy>
+              <Button asChild variant="tertiary" mode="light">
+                <a href="mailto:press@skillvue.ai">
+                  <Mail aria-hidden />
+                  press@skillvue.ai
+                </a>
+              </Button>
+            </Reveal>
           </div>
         </section>
 
         {/* 2. Press Coverage */}
         <section className="section-breathe py-20 lg:py-28">
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
             <Reveal
               y={20}
               duration={0.6}
@@ -238,7 +232,7 @@ export default function PressPage() {
         {/* 2b. Italian Press Coverage — only shown in IT */}
         {lang === 'it' && (
           <section className="section-breathe py-16 lg:py-20 border-t border-[#121212]/[0.04]">
-            <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+            <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
               <Reveal
                 y={20}
                 duration={0.6}
@@ -296,7 +290,7 @@ export default function PressPage() {
 
         {/* 3. Interviews */}
         <section className="section-breathe py-16 lg:py-20 border-t border-[#121212]/[0.04]">
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
             <Reveal
               y={20}
               duration={0.6}
@@ -344,7 +338,7 @@ export default function PressPage() {
 
         {/* 4. Press Releases */}
         <section className="section-light relative py-20 lg:py-28">
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
             <Reveal
               y={20}
               duration={0.6}
@@ -384,7 +378,7 @@ export default function PressPage() {
 
         {/* 5. Investors — animated marquee, same as About (white, continuing the releases) */}
         <section className="section-light relative pt-8 pb-8">
-          <div className="max-w-[1400px] mx-auto px-8 lg:px-12">
+          <div className="max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8">
             <span className="type-eyebrow text-[#4B4DF7] mb-6 block text-center">{t('text5')}</span>
           </div>
           <div

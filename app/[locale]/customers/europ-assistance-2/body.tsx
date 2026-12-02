@@ -60,7 +60,7 @@ export default function EuropAssistance2StoryPage() {
             <div className="absolute inset-0 bg-black/40" />
           </div>
 
-          <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 py-20 lg:py-28">
+          <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8 py-20 lg:py-28">
             {/* Breadcrumb */}
             <Reveal hero y={0} delay={0.2} className="mb-10 flex items-center gap-2">
               <Button variant="tertiary" mode="dark" icon={null} onClick={() => { router.push(href('customers', lang)); window.scrollTo(0, 0); }}>{t('breadcrumb')}</Button>
@@ -68,11 +68,11 @@ export default function EuropAssistance2StoryPage() {
               <span className="type-body-sm text-white/[0.65]">Europ Assistance</span>
             </Reveal>
 
-            <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
+            <div className="grid lg:grid-cols-12 tablet:grid-cols-1 gap-12 lg:gap-16">
               {/* Main content */}
-              <div className="lg:col-span-7">
+              <div className="lg:col-span-7 tablet:col-span-full">
                 <Reveal hero duration={0.7} delay={0.3}>
-                  <HeroCopy>
+                  <HeroCopy stackOnTablet>
                     <h1 className="text-[48px] md:text-[58px] font-semibold tracking-[-0.02em] text-white/95 mb-8" style={{ lineHeight: 1.1 }}>
                       {t.rich('headline', {
                         hl: (chunks) => <span style={{ color: '#7b7df9' }}>{chunks}</span>,
@@ -101,7 +101,7 @@ export default function EuropAssistance2StoryPage() {
               </div>
 
               {/* Client card */}
-              <Reveal hero y={0} x={20} duration={0.6} delay={0.5} className="lg:col-span-5 lg:sticky lg:top-[100px] self-start">
+              <Reveal hero y={0} x={20} duration={0.6} delay={0.5} className="lg:col-span-5 lg:sticky lg:top-[100px] self-start tablet:col-span-full tablet:static">
                 <div className="rounded-2xl border border-white/[0.08] bg-white/[0.04] backdrop-blur-sm p-8">
                   <div className="flex items-center gap-4 mb-6 pb-6 border-b border-white/[0.08]">
                     <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0 bg-white flex items-center justify-center">
@@ -128,7 +128,7 @@ export default function EuropAssistance2StoryPage() {
 
         {/* ===== CONTENT SECTIONS ===== */}
         <section id="context-section" className="section-breathe relative py-16 lg:py-20" style={{ background: '#F7F7F7' }}>
-          <div className="max-w-[1400px] mx-auto px-8 lg:px-12">
+          <div className="max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8">
 
             {/* CONTEXT */}
             <Section className="mb-24">
@@ -248,7 +248,7 @@ export default function EuropAssistance2StoryPage() {
                       <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-6" style={{ background: 'rgba(6,78,59,0.14)' }}>
                         <Icon className="h-[22px] w-[22px]" style={{ color: '#064e3b' }} />
                       </div>
-                      <h4 className="text-[32px] stat-value text-[#0b3b28] mb-3 leading-[1.3]">{m.value}</h4>
+                      <h4 className="text-[32px] tablet:text-[28px] stat-value text-[#0b3b28] mb-3 leading-[1.3]">{m.value}</h4>
                       <p className="type-body text-[#0b3b28]/60">{m.label}</p>
                     </div>
                   );
@@ -303,7 +303,7 @@ export default function EuropAssistance2StoryPage() {
           lang={lang}
           finalHeading={t('finalCta.headline')}
           finalAccent={t('finalCta.accent')}
-          containerClassName="px-8 lg:px-12"
+          containerClassName="px-8 lg:px-12 tablet:px-8"
         />
       </main>
     </>

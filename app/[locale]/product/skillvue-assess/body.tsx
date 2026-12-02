@@ -41,7 +41,7 @@ import { ClosingPanel } from '@/components/shared/ClosingPanel';
 // A server component: every word renders on the server. The visuals, the
 // count-ups, the FAQ and the tracked closing button are the client parts.
 
-const CONTAINER = 'max-w-[1440px] mx-auto px-5 md:px-8 lg:px-12';
+const CONTAINER = 'max-w-[1440px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8';
 const SECTION = 'py-16 md:py-[88px] lg:py-[112px]';
 const EYEBROW = 'type-eyebrow text-[#4B4DF7]';
 const H2 = 'font-semibold tracking-[-0.02em] text-[clamp(1.8rem,4vw,3rem)] leading-[1.1] text-[#121212]';
@@ -165,7 +165,7 @@ export default async function SkillvueAssessPage() {
             <div aria-label={t('hero.proofLabel')} role="group" className="mx-auto mt-12 grid max-w-[1040px] grid-cols-1 gap-10 text-center md:mt-16 md:grid-cols-3 md:gap-8">
               {(t.raw('hero.proof') as { value: string; label: string; source: string }[]).map((p, i) => (
                 <Reveal hero key={p.source} y={16} delay={i * 0.1} className="flex flex-col items-center gap-3">
-                  <span className={`${STAT} block text-[36px] md:text-[44px]`} style={{ lineHeight: 1 }}>{p.value}</span>
+                  <span className={`${STAT} block whitespace-nowrap text-[36px] lg:text-[44px]`} style={{ lineHeight: 1 }}>{p.value}</span>
                   <span className="max-w-[300px] type-body text-[#121212]">{p.label}</span>
                   <span className="type-body-sm text-[#707070]">{p.source}</span>
                 </Reveal>
@@ -183,7 +183,7 @@ export default async function SkillvueAssessPage() {
               title={t.rich('whyNow.title', { span: orange })}
               body={t('whyNow.body')}
             />
-            <div className="mx-auto mt-12 grid max-w-[1144px] grid-cols-1 gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-4">
+            <div className="mx-auto mt-12 grid max-w-[1144px] grid-cols-1 gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 tablet:grid-cols-2">
               {(t.raw('whyNow.cards') as { tag: string; title: string; basis: string; result: string }[]).map((c, i) => (
                 <Reveal key={c.tag} y={16} delay={i * 0.08} className="flex flex-col rounded-2xl bg-white p-6">
                   <p className="type-eyebrow text-[#4B4B4B]">{c.tag}</p>
@@ -427,7 +427,7 @@ export default async function SkillvueAssessPage() {
         <section id="use-cases" className={`scroll-mt-20 ${SECTION}`}>
           <div className={CONTAINER}>
             <Head eyebrow={t('useCases.eyebrow')} title={t('useCases.title')} body={t('useCases.body')} />
-            <div className="mx-auto mt-12 grid max-w-[1144px] grid-cols-1 gap-10 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-8">
+            <div className="mx-auto mt-12 grid max-w-[1144px] grid-cols-1 gap-10 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 tablet:grid-cols-2 lg:gap-8">
               {(t.raw('useCases.cards') as { tag: string; title: string; body: string; value: string; result: string; source: string }[]).map((c, i) => (
                 <Reveal key={c.tag} y={16} delay={i * 0.08} className="flex flex-col">
                   <p className={EYEBROW}>{c.tag}</p>
@@ -510,7 +510,7 @@ export default async function SkillvueAssessPage() {
         <section id="trust" className={SECTION}>
           <div className={CONTAINER}>
             <Head eyebrow={t('trust.eyebrow')} title={t('trust.title')} body={t('trust.body')} />
-            <div className="mx-auto mt-12 grid max-w-[1144px] grid-cols-1 gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-4">
+            <div className="mx-auto mt-12 grid max-w-[1144px] grid-cols-1 gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 tablet:grid-cols-2">
               {(t.raw('trust.cards') as { tag: string; title: string; body: string }[]).map((c, i) => (
                 <Reveal key={c.tag} y={16} delay={i * 0.08} className="flex flex-col rounded-2xl border border-black/[0.06] bg-white p-6">
                   <p className={EYEBROW}>{c.tag}</p>

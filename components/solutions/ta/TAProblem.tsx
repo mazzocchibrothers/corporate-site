@@ -24,7 +24,7 @@ export default function TAProblem() {
 
   return (
     <section id="ta-problem" data-testid="ta-problem" className="section-breathe relative py-20 lg:py-24 md:flex md:items-center">
-      <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+      <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
         <Reveal duration={0.7} className="max-w-[900px] mb-16">
           <h2 className="max-w-[880px] text-[clamp(1.8rem,3.5vw,3rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-[#1A1A2E] mb-8">{t.rich('taProblem.heading', {
             span: (chunks) => <span className="font-semibold">{chunks}</span>,

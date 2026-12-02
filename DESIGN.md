@@ -57,7 +57,7 @@ added there in the same change that draws it.
 | Brand primary hover / pressed | `#3133E7` | `hover:bg-[#3133E7]`, `hover:text-[#3133E7]` | Hover for primary-light and for links |
 | Brand primary (dark bg) | `#6366F8` | `bg-[#6366F8]` | Primary button on dark, `IconTile` dark |
 | Brand primary 400 | `#6B7DFF` | `text-[#6B7DFF]` | Eyebrows on dark sections; trust's stroke icons |
-| Brand tints | `#8587FF` `#A9AAFF` `#D9DAFF` `#E1E2FF` `#F6F7FF` `#EFEEFB` `#EFEEFD` | borders, highlighted column, gradient stops | `#E1E2FF` is also the announcement bar's background. Its link is `#3133E7` (5.99:1), not `#4B4DF7` (4.46:1, short of AA); the hover there is the underline going solid |
+| Brand tints | `#8587FF` `#A9AAFF` `#D9DAFF` `#E1E2FF` `#F6F7FF` `#EFEEFB` `#EFEEFD` | borders, highlighted column, gradient stops | |
 | Accent orange ("problem") | `#FF5F24` | `text-[#ff5f24]` | Problem eyebrow, ✗ marks, "never" list. ≈ `--accent` (`16 100% 57%`) |
 | Orange, deep | `#D9603F` | `text-[#d9603f]` | Assess: alarm card, "partly" verdict |
 | Orange, UI | `#EA580C` | `text-[#EA580C]` | Trust: "customer" role pill, "in progress" pill |
@@ -175,7 +175,8 @@ cards). Largest site-wide: `text-[32px] md:text-[54px]`. Animate with
 - **Scale:** Tailwind's default 4px scale. No custom `spacing` in the config.
   Arbitrary px values (`mt-[26px]`, `pt-[168px]`) are common. Prefer the scale
   values in the table below for new work.
-- **Container gutters (canonical):** `px-5 md:px-8 lg:px-12` = 20 / 32 / 48px.
+- **Container gutters (canonical):** `px-5 md:px-8 lg:px-12 tablet:px-8` = 20 / 32 / 48px,
+  and **32px on tablet** (§3.1) at every tablet width, the navbar included.
 
 | Purpose | Canonical value |
 |---|---|
@@ -222,7 +223,7 @@ Flat by default. Elevation marks *the one item that matters* or a hover.
 
 | Name | Value | Source |
 |---|---|---|
-| Scroll entrance | `<Reveal>`: opacity 0→1 + rise `y`px, once, `rootMargin -100px`, default `0.5s ease-out` | `components/ui/reveal.tsx` |
+| Scroll entrance | `<Reveal>`: opacity 0→1 + rise `y`px, once, starting as the element enters the viewport (`rootMargin 0px`), default `0.5s ease-out` | `components/ui/reveal.tsx` |
 | Reveal presets in use | Section head / cards `y={16}`. Visuals `y={24}–{40} scale={0.98} duration={0.8–0.9}`. Stagger `delay={i * 0.06–0.1}` | page sources |
 | Hero entrance (CSS, LCP-safe) | `.hero-fade-up` 0.7s `cubic-bezier(0.22,1,0.36,1)`, `.hero-delay-1/2/3` | `globals.css` |
 | Colour transitions | `transition-colors duration-200` (Button). Navbar bg `0.3s ease` | |
@@ -244,6 +245,43 @@ Tailwind defaults (the config defines no `screens`): `sm` 640, `md` 768,
 `lg` 1024, `xl` 1280, `2xl` 1536. Mobile-first `min-width`. The marquee also has
 a `max-width: 767px` media query in CSS.
 
+**Tablet — the `tablet:` variant.** Defined once, as `TABLET_MEDIA` in
+`tailwind.config.ts`, and used everywhere through `tablet:` utilities:
+
+| Orientation | Range | Condition |
+|---|---|---|
+| Portrait | 768–1100px wide | `orientation: portrait` |
+| Landscape | 768–1366px wide | `orientation: landscape`, touch screen (`hover: none` and `pointer: coarse`), at least 600px tall |
+
+- Landscape needs the touch condition because width alone cannot tell an iPad
+  Pro (1366 × 1024) from a 1366px laptop, whose layout must not change. The
+  height keeps landscape phones out. An iPad with a trackpad attached reports
+  `hover: hover` and gets the desktop layout.
+- Portrait has no touch condition, on purpose: a desktop window 768–1100px
+  wide and taller than it is wide is a tablet-shaped viewport and gets the
+  tablet layout. Resizing such a window across square switches between the
+  two layouts.
+- `tablet:` utilities carry one extra class of specificity (`:root &`), so they
+  win over `md:`, `lg:` and `xl:` whatever the CSS order. Write the desktop
+  rule as usual and add the `tablet:` override beside it.
+- Test at 768, 820, 834, 1024 and 1032 portrait and 1180 and 1366 landscape
+  (landscape with touch emulation), in EN and IT.
+- A CSS module cannot use the variant. Put `tablet:` classes next to the module
+  class in the markup instead of repeating the media query (ROI calculator).
+
+**What tablet changes** (and nothing else does):
+
+| Rule | How |
+|---|---|
+| Gutter 32px | `tablet:px-8` beside every `lg:px-12` (and `tablet:-mx-8` beside `lg:-mx-12`) |
+| No full-height sections | `tablet:min-h-0` beside every `min-h-screen`; no inline `minHeight: '100vh'` (a class cannot override it) |
+| Hero spacing | hero section `tablet:min-h-0 tablet:pt-[168px] tablet:pb-[88px]`, inner container `tablet:py-0` |
+| Heroes stack | the hero grid `tablet:grid-cols-1`, its columns `tablet:col-span-full`: text first, media below |
+| Four-up rows go 2×2 | `tablet:grid-cols-2` beside `lg:grid-cols-4` / `xl:grid-cols-4` |
+
+Width-driven fixes (content that does not fit a narrow desktop window either,
+e.g. the homepage hero below 1280px) stay on the width breakpoints.
+
 *Exception:* `/trust` uses `max-[1080px]:`, `max-[900px]:`, `max-[760px]:` from
 its own design. Don't copy that to new pages (§7).
 
@@ -251,7 +289,7 @@ its own design. Don't copy that to new pages (§7).
 
 | Container | Classes | Use |
 |---|---|---|
-| Page container (canonical) | `max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12` | Navbar, Footer, `ClosingBanner`, `/product` |
+| Page container (canonical) | `max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8` | Navbar, Footer, `ClosingBanner`, `/product` |
 | Wide variant | `max-w-[1440px] …` same gutters | `/product/skillvue-assess`. Variant |
 | Narrow variant | `max-w-[1184px] mx-auto px-8 max-[760px]:px-5` | `/trust`. Variant |
 | Inset card band | `max-w-[1344px] mx-5 md:mx-8 lg:mx-auto` | `PlatformCards`, product closing CTA |
@@ -270,12 +308,12 @@ its own design. Don't copy that to new pages (§7).
 
 | Pattern | Classes |
 |---|---|
-| 4-up cards | `grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4` |
+| 4-up cards | `grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 tablet:grid-cols-2` |
 | 3-up cards | `grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-6` |
 | 3 columns with rules | `md:grid-cols-3 md:gap-0`. Items `md:pr-10`, items 2+ `md:border-l md:border-black/[0.08] md:pl-10` |
 | Copy / visual split | `grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16` |
 | Title left, lede right | `grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] gap-x-16 gap-y-6` (trust) |
-| Feature row (product) | `grid gap-3 lg:gap-6 sm:grid-cols-2 lg:grid-cols-4` (or `lg:grid-cols-3` for 3 items) |
+| Feature row (product) | `grid gap-3 lg:gap-6 sm:grid-cols-2 lg:grid-cols-4 tablet:grid-cols-2` (or `lg:grid-cols-3` for 3 items) |
 
 ### 3.4 Section rhythm
 
@@ -336,11 +374,11 @@ Product sections only. Not the `Button` secondary-light variant (§7).
 
 ### 4.5 Navbar — `components/landing/Navbar.tsx`
 
-- Fixed, `z-40`, inner `max-w-[1400px] mx-auto px-6 lg:px-12 h-[80px]`. Hides on scroll down (`-translate-y-full`, 0.5s).
+- Fixed, `z-40`, inner `max-w-[1400px] mx-auto px-6 lg:px-12 tablet:px-8 h-[80px]` (32px on tablet, like the page). Full menu from `lg` (1024px); below it, the mobile menu. Hides on scroll down (`-translate-y-full`, 0.5s).
 - Background: `#ffffff` over light sections, `#000000` over dark ones once scrolled or with a menu open, transparent at the top of a dark page. Never a translucent tint.
 - Dropdown panels: `rounded-2xl border p-2 min-w-[220px]`, `#ffffff` on light, `#1e1e1e` on dark. Items `px-4 py-3 rounded-xl type-body`.
 - Right side: EN/IT segmented control (`rounded-full p-[3px]`, items `type-body-sm px-3 py-1`) and a primary `Button` whose `mode` follows the section.
-- The announcement bar (`components/landing/AnnouncementBar.tsx`, `bg-[#e1e2ff]`) sits above it, with a spacer. Hero top padding must clear both.
+- Nothing sits above it: the launch announcement bar was removed when its campaign closed. Hero top padding clears the 80px bar.
 - Every page renders `<Navbar />` and `<Footer />` itself.
 
 ### 4.6 Hero copy — `components/ui/hero-copy.tsx` (`<HeroCopy>`)
@@ -352,6 +390,8 @@ Product sections only. Not the `Button` secondary-light variant (§7).
 </HeroCopy>
 ```
 The subtitle has no `max-w-*`. It ends on the h1's longest line. Optional eyebrow above (`type-eyebrow text-[#4B4DF7]`), CTA row below (`mt-8`).
+
+Props: `stackOnTablet` for a two-column hero that stacks on tablet (there the copy is full width and the subtitle stops at 640px); `fullWidth` for a text-only hero (Press, Blog), the same at every width.
 
 ### 4.7 Section head (eyebrow + H2 + lede)
 
@@ -569,7 +609,7 @@ border border-white/[0.06] bg-white/[0.02] backdrop-blur-sm`, H2
 |---|---|---|---|
 | 1 | Page container | `/product` 1400, Assess 1440, Trust 1184 with `px-8 max-[760px]:px-5` | 1400 + `px-5 md:px-8 lg:px-12` (matches Navbar, Footer, ClosingBanner) |
 | 2 | Section padding | Product `py-16 lg:pt-[120px] lg:pb-[104px]`. Assess `py-16 md:py-[88px] lg:py-[112px]`. Trust `pt-[136px] pb-[120px]/[128px]`, `max-[760px]:py-[72px]` | Assess's `SECTION` (symmetric, three steps) |
-| 3 | Hero top padding | Product `pt-[120px] lg:pt-[152px]`, Assess `pt-[144px] md:168 lg:192`, Trust `pt-[168px]` / `120` on phones | **unverified**. Pick one after checking each against the announcement bar's height |
+| 3 | Hero top padding | Product `pt-[120px] lg:pt-[152px]`, Assess `pt-[144px] md:168 lg:192`, Trust `pt-[168px]` / `120` on phones | **unverified**. Pick one after checking each against the 80px navbar |
 | 4 | Breakpoints | Trust uses `max-[1080/900/760px]` | Tailwind `sm/md/lg` |
 | 5 | H3 | Product `20 / semibold / 1.3 / −0.01em`. Assess `20→22 / semibold / 1.25 / −0.01em` + `font-display`. Trust `20 / font-medium / 1.25 / −0.02em` | `text-[20px] font-semibold leading-[1.25] tracking-[-0.01em]` (`font-display` is redundant on an `h3`) |
 | 6 | Border grey | `#e5e7eb` (product, tag pill), `#EBEBEB` (trust, FAQ), `black/[0.06]`, `black/[0.08]` (Assess) | `#e5e7eb` for card and pill borders. Choose one of `black/[0.06]` / `[0.08]` for rules |

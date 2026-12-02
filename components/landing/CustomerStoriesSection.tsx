@@ -29,7 +29,7 @@ export default function CustomerStoriesSection() {
   const router = useRouter();
   return (
     <section id="customers" data-testid="customer-stories-section" className="section-light relative py-16 md:py-20 lg:py-28">
-      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
         {/* Header */}
         <Reveal duration={0.7} className="mb-8 md:mb-16">
           <h2 className="max-w-[880px] text-[clamp(1.6rem,3.5vw,3rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-[#121212] mb-3 md:mb-4">{t.rich('customerStories.heading', {

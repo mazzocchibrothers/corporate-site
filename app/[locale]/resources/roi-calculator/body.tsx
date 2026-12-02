@@ -110,7 +110,7 @@ export default function ROICalculator() {
       <Navbar />
       <main className={styles.page}>
         <section className={`section-light ${styles.hero}`}>
-          <div className={`${styles.wrap} ${styles.heroInner}`}>
+          <div className={`${styles.wrap} ${styles.heroInner} tablet:px-8`}>
             <p className="type-eyebrow text-[#4B4B4B]">{t('eyebrow')}</p>
             <HeroCopy>
               <h1 className="max-w-[840px] font-semibold text-[48px] md:text-[58px] tracking-[-0.02em] text-[#121212]" style={{ lineHeight: 1.1 }}>{t('heading')}</h1>
@@ -120,7 +120,7 @@ export default function ROICalculator() {
         </section>
 
         <section className={`section-breathe ${styles.calculatorSection}`} aria-label={t('calculator')}>
-          <div className={styles.wrap}>
+          <div className={`${styles.wrap} tablet:px-8`}>
             <div className={styles.card}>
               <div className={styles.tabsBar}>
                 <div className={styles.tabs} role="group" aria-label={t('useCase')}>

@@ -62,13 +62,13 @@ export default function CredemStoryPage() {
       <main>
 
         {/* ===== HERO ===== */}
-        <section className="relative pt-[80px] min-h-screen flex items-center">
+        <section className="relative pt-[80px] tablet:min-h-0 tablet:pt-[168px] tablet:pb-[88px] min-h-screen flex items-center">
           <div className="absolute inset-0 overflow-hidden">
             <img src="/logos/customer-story-cover-credem.avif" alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'blur(8px) brightness(0.25)', transform: 'scale(1.1)' }} />
             <div className="absolute inset-0 bg-black/40" />
           </div>
 
-          <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 py-8 lg:py-10">
+          <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 py-8 lg:py-10 tablet:py-0">
             {/* Breadcrumb */}
             <Reveal hero y={0} delay={0.2} className="mb-5 flex items-center gap-2">
               <Button variant="tertiary" mode="dark" icon={null} onClick={() => { router.push(href('customers', lang)); window.scrollTo(0, 0); }}>{t('breadcrumb')}</Button>
@@ -76,11 +76,11 @@ export default function CredemStoryPage() {
               <span className="type-body-sm text-white/[0.65]">Gruppo Credem</span>
             </Reveal>
 
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
+            <div className="grid lg:grid-cols-12 tablet:grid-cols-1 gap-8 lg:gap-12">
               {/* Main content */}
-              <div className="lg:col-span-7 flex flex-col">
+              <div className="lg:col-span-7 tablet:col-span-full flex flex-col">
                 <Reveal hero duration={0.7} delay={0.3} className="flex flex-col flex-1">
-                  <HeroCopy>
+                  <HeroCopy stackOnTablet>
                     <h1 className="text-[48px] md:text-[58px] font-semibold tracking-[-0.02em] text-white/95 mb-4" style={{ lineHeight: 1.1 }}>
                       {t.rich('headline', {
                         hl: (chunks) => <span style={{ color: '#7b7df9' }}>{chunks}</span>,
@@ -110,7 +110,7 @@ export default function CredemStoryPage() {
               </div>
 
               {/* Client card + video */}
-              <Reveal hero y={0} x={20} duration={0.6} delay={0.5} className="lg:col-span-5 flex flex-col gap-4">
+              <Reveal hero y={0} x={20} duration={0.6} delay={0.5} className="lg:col-span-5 tablet:col-span-full flex flex-col gap-4">
                 <div className="rounded-2xl border border-white/[0.08] bg-white/[0.04] backdrop-blur-sm p-5">
                   <div className="flex items-center gap-3 mb-3 pb-3 border-b border-white/[0.08]">
                     <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 bg-white flex items-center justify-center">
@@ -148,7 +148,7 @@ export default function CredemStoryPage() {
 
         {/* ===== CONTENT SECTIONS ===== */}
         <section id="context-section" className="section-breathe relative py-16 lg:py-20" style={{ background: '#F7F7F7' }}>
-          <div className="max-w-[1400px] mx-auto px-8 lg:px-12">
+          <div className="max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8">
 
             {/* CONTEXT */}
             <Section className="mb-24">
@@ -253,7 +253,7 @@ export default function CredemStoryPage() {
                       <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-6" style={{ background: 'rgba(6,78,59,0.14)' }}>
                         <Icon className="h-[22px] w-[22px]" style={{ color: '#064e3b' }} />
                       </div>
-                      <h4 className="text-[32px] stat-value text-[#0b3b28] mb-3 leading-[1.3]">{t(`results.metrics.${m.id}.value`)}</h4>
+                      <h4 className="text-[32px] tablet:text-[28px] stat-value text-[#0b3b28] mb-3 leading-[1.3]">{t(`results.metrics.${m.id}.value`)}</h4>
                       <p className="type-body text-[#0b3b28]/60">{t.rich(`results.metrics.${m.id}.label`, {
     b: (chunks) => <strong className="text-[#0b3b28] font-semibold">{chunks}</strong>,
     br: () => <br />,
@@ -289,7 +289,7 @@ export default function CredemStoryPage() {
           lang={lang}
           finalHeading={t('finalCta.headline')}
           finalAccent={t('finalCta.accent')}
-          containerClassName="px-8 lg:px-12"
+          containerClassName="px-8 lg:px-12 tablet:px-8"
         />
       </main>
     </>

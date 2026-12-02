@@ -159,14 +159,14 @@ export default function WhitepaperDetailPage({ slug }: { slug: string }) {
       <Navbar />
       <main>
         {/* 1. Hero */}
-        <section className="relative pt-[80px] min-h-screen flex items-end">
+        <section className="relative pt-[80px] tablet:min-h-0 tablet:pt-[168px] tablet:pb-[88px] min-h-screen flex items-end">
           {wp.coverBg && (
             <>
               <img src={wp.coverBg} alt="" className="absolute inset-0 w-full h-full object-cover opacity-50" />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/40" />
             </>
           )}
-          <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 w-full pb-20 lg:pb-28 pt-32">
+          <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8 w-full pb-20 lg:pb-28 pt-32 tablet:py-0">
             <Button
               onClick={() => { router.push('/resources/insights'); window.scrollTo(0, 0); }}
               variant="tertiary"
@@ -224,7 +224,7 @@ export default function WhitepaperDetailPage({ slug }: { slug: string }) {
 
         {/* 2. Key Stats */}
         <section className="section-light relative py-20 lg:py-24">
-          <div className="max-w-[1400px] mx-auto px-8 lg:px-12">
+          <div className="max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8">
             <div className="grid grid-cols-3 gap-8">
               {Array.from({ length: stats }, (_, i) => i + 1).map((n, i) => (
                 <Reveal y={15} delay={i * 0.12} key={i} className="text-center">
@@ -240,7 +240,7 @@ export default function WhitepaperDetailPage({ slug }: { slug: string }) {
 
         {/* 3. What's Inside */}
         <section className="section-breathe">
-          <div className="max-w-[1400px] mx-auto px-8 lg:px-12 py-20 lg:py-28">
+          <div className="max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8 py-20 lg:py-28">
             <Reveal y={20} duration={0.6} className="mb-14 grid lg:grid-cols-2 gap-6 lg:gap-16 items-start">
               <h2 className="max-w-[880px] text-[clamp(1.8rem,4vw,3rem)] font-semibold text-[#121212] tracking-[-0.02em]">
                 {t.rich('detail.insideHeading', { span: (chunks) => <span>{chunks}</span> })}
@@ -274,7 +274,7 @@ export default function WhitepaperDetailPage({ slug }: { slug: string }) {
 
         {/* 5. Download Form */}
         <section id="download-form" className="section-light relative py-16 lg:py-20">
-          <div className="max-w-[1400px] mx-auto px-8 lg:px-12">
+          <div className="max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
               <Reveal duration={0.7}>
                 <div className="w-14 h-14 rounded-2xl bg-[#4B4DF7]/[0.12] border border-[#4B4DF7]/[0.15] flex items-center justify-center mb-8">
@@ -295,7 +295,7 @@ export default function WhitepaperDetailPage({ slug }: { slug: string }) {
         {/* 6. Related */}
         {related.length > 0 && (
           <section className="section-light border-t border-[#e5e7eb] relative pt-8 pb-2 lg:pt-10 lg:pb-2">
-            <div className="max-w-[1400px] mx-auto px-8 lg:px-12">
+            <div className="max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8">
               <h2 className="max-w-[880px] text-[clamp(1.5rem,4vw,3rem)] font-semibold text-[#121212] mb-10 tracking-[-0.02em]">{t('detail.heading2')}</h2>
               <div className="grid md:grid-cols-2 gap-6">
                 {related.map((rw, i) => {

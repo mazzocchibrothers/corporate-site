@@ -233,7 +233,7 @@ export default function AboutPage() {
         <section style={{ flexShrink: 0 }}>
 
           {/* ── MOBILE: image at full width, text + stats below ── */}
-          <div className="lg:hidden" style={{ backgroundColor: '#010102' }}>
+          <div className="lg:hidden tablet:hidden" style={{ backgroundColor: '#010102' }}>
             <div style={{ position: 'relative', aspectRatio: '16/9' }}>
               <img
                 src="/about/Skillvue_Team_photo.avif"
@@ -272,12 +272,16 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* ── DESKTOP: full-viewport hero with image as cover background ── */}
+          {/* ── DESKTOP: full-viewport hero with image as cover background ──
+              On tablet (DESIGN.md §3.1) the same composition is put in flow:
+              the photo is capped at 40% of the screen (or its 16:9 height),
+              and the stats and heading follow it. Pinned to the bottom of a
+              100vh photo, the heading sat under Safari's toolbar on an iPad. */}
           <div
-            className="hidden lg:block"
-            style={{ position: 'relative', minHeight: '100vh', overflow: 'hidden' }}
+            className="hidden lg:block tablet:block relative overflow-hidden lg:min-h-screen tablet:min-h-0 tablet:pt-[80px]"
+            style={{ backgroundColor: '#010102' }}
           >
-            <div aria-hidden style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+            <div aria-hidden className="absolute inset-0 pointer-events-none tablet:relative tablet:inset-auto tablet:h-[min(56.25vw,40svh)]">
               <div style={{ position: 'absolute', inset: 0, backgroundColor: '#010102' }} />
               <img
                 src="/about/Skillvue_Team_photo.avif"
@@ -286,20 +290,21 @@ export default function AboutPage() {
                   position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover',
                 }}
               />
-              <div style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(180deg, rgb(0,0,0) 0%, rgba(0,0,0,0) 8%, rgba(0,0,0,0) 30%, rgb(0,0,0) 72%)' }} />
+              {/* Desktop: the lower photo fades to black under the stats and heading.
+                  Tablet: nothing sits on the photo, so only its edges fade. */}
+              <div className="tablet:hidden" style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(180deg, rgb(0,0,0) 0%, rgba(0,0,0,0) 8%, rgba(0,0,0,0) 30%, rgb(0,0,0) 72%)' }} />
+              <div className="hidden tablet:block" style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(180deg, rgb(0,0,0) 0%, rgba(0,0,0,0) 12%, rgba(0,0,0,0) 85%, rgb(1,1,2) 100%)' }} />
             </div>
             <div
-              style={{
-                position: 'absolute', bottom: 0, left: 0, right: 0,
-                display: 'flex', justifyContent: 'center', padding: '0 0 56px',
-              }}
+              className="absolute bottom-0 left-0 right-0 pb-14 tablet:relative tablet:pt-10 tablet:pb-16"
+              style={{ display: 'flex', justifyContent: 'center' }}
             >
-              <div className="px-5 md:px-8 lg:px-12" style={{ width: '100%', maxWidth: 1304, display: 'flex', flexDirection: 'column', gap: 40 }}>
+              <div className="px-5 md:px-8 lg:px-12 tablet:px-8" style={{ width: '100%', maxWidth: 1304, display: 'flex', flexDirection: 'column', gap: 40 }}>
                 {/* Stats row */}
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: 24 }}>
                   {stats.map((s, i) => (
                     <div key={i} style={{ flex: '1 0 0', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2, alignItems: 'center' }}>
-                      <p style={{ fontFamily: 'Mona Sans, sans-serif', fontWeight: 600, fontSize: 48, lineHeight: 1.4, color: '#9395ff', letterSpacing: '-1.75px', margin: 0 }}>
+                      <p className="text-[48px] tablet:text-[40px] whitespace-nowrap" style={{ fontFamily: 'Mona Sans, sans-serif', fontWeight: 600, lineHeight: 1.4, color: '#9395ff', letterSpacing: '-1.75px', margin: 0 }}>
                         {getCounterDisplay(s.value, counts[i])}
                       </p>
                       <p className="type-body-sm" style={{ color: '#a9a9a9', margin: 0 }}>
@@ -313,7 +318,7 @@ export default function AboutPage() {
                   const line1 = t('heroLine1').split(' ');
                   const line2 = t('heroLine2').split(' ');
                   return (
-                    <div role="heading" aria-level={1} className="font-display text-[48px] md:text-[clamp(36px,4.2vw,64px)] font-semibold md:font-medium" style={{ fontFamily: 'Mona Sans, sans-serif', lineHeight: 1.1, color: '#fff', letterSpacing: '-1.28px', margin: 0, textAlign: 'center' }}>
+                    <div role="heading" aria-level={1} className="font-display text-[48px] md:text-[clamp(36px,4.2vw,64px)] tablet:text-[48px] font-semibold md:font-medium" style={{ fontFamily: 'Mona Sans, sans-serif', lineHeight: 1.1, color: '#fff', letterSpacing: '-1.28px', margin: 0, textAlign: 'center' }}>
                       {line1.map((word, i) => (
                         <span key={`l1-${i}`} style={{ display: 'inline-block', opacity: heroVisible ? 1 : 0, transform: heroVisible ? 'translateY(0)' : 'translateY(10px)', transition: 'opacity 0.7s ease-out, transform 0.7s ease-out', transitionDelay: heroVisible ? `${0.3 + i * 0.08}s` : '0s', marginRight: '0.25em' }}>{word}</span>
                       ))}
@@ -331,7 +336,7 @@ export default function AboutPage() {
 
         {/* ─── 2. VISION + MISSION (compound) ──────────────────────────────── */}
         <section
-          className="section-light px-5 md:px-8 lg:px-12"
+          className="section-light px-5 md:px-8 lg:px-12 tablet:px-8"
           style={{
             position: 'relative',
             paddingTop: 112,
@@ -396,7 +401,7 @@ export default function AboutPage() {
         </section>
 
         {/* ─── 4. WHO WE ARE — Skills Operating System ─────────────────────── */}
-        <section className="section-breathe px-5 md:px-8 lg:px-12" style={{ paddingTop: 112, paddingBottom: 112, minHeight: '100vh', display: 'flex', alignItems: 'center' }}>
+        <section className="section-breathe px-5 md:px-8 lg:px-12 tablet:px-8 min-h-screen tablet:min-h-0" style={{ paddingTop: 112, paddingBottom: 112, display: 'flex', alignItems: 'center' }}>
           <div style={{ maxWidth: 1304, margin: '0 auto', width: '100%' }}>
             <p className="type-body-sm"
               style={{ fontWeight: 500, color: '#4b4df7', textTransform: 'uppercase', margin: '0 0 24px' }}
@@ -445,14 +450,13 @@ export default function AboutPage() {
 
         {/* ─── 5. OUR STORY ────────────────────────────────────────────────── */}
         <section
-          className="px-5 md:px-8 lg:px-12"
+          className="px-5 md:px-8 lg:px-12 tablet:px-8 min-h-screen tablet:min-h-0"
           style={{
             position: 'relative',
             paddingTop: 112,
             paddingBottom: 112,
             backgroundColor: '#040404',
             overflow: 'hidden',
-            minHeight: '100vh',
             display: 'flex',
             alignItems: 'center',
           }}
@@ -548,7 +552,7 @@ export default function AboutPage() {
         </section>
 
         {/* ─── 6. FOUNDERS ─────────────────────────────────────────────────── */}
-        <section className="section-breathe px-5 md:px-8 lg:px-12" style={{ paddingTop: 112, paddingBottom: 112, minHeight: '100vh', display: 'flex', alignItems: 'center' }}>
+        <section className="section-breathe px-5 md:px-8 lg:px-12 tablet:px-8 min-h-screen tablet:min-h-0" style={{ paddingTop: 112, paddingBottom: 112, display: 'flex', alignItems: 'center' }}>
           <div style={{ maxWidth: 1304, margin: '0 auto', width: '100%' }}>
             {/* Header */}
             <div style={{ marginBottom: 36 }}>
@@ -571,13 +575,16 @@ export default function AboutPage() {
               >{t('body13')}</p>
             </div>
 
-            {/* Cards */}
+            {/* Cards. Side by side only from xl: between lg and xl each half
+                left the bio beside the 288px photo about 110-190px wide.
+                On tablet (DESIGN.md §3.1) the founders sit side by side and
+                each stacks its photo above its bio. */}
             <div
               style={{ display: 'flex', gap: 64 }}
-              className="flex-col lg:flex-row"
+              className="flex-col xl:flex-row tablet:flex-row"
             >
               {/* Nicolò */}
-              <div style={{ flex: '1 0 0', minWidth: 0, display: 'flex', gap: 32 }} className="flex-col sm:flex-row">
+              <div style={{ flex: '1 0 0', minWidth: 0, display: 'flex', gap: 32 }} className="flex-col sm:flex-row tablet:flex-col">
                 <a
                   href="https://www.linkedin.com/in/nicolo-mazzocchi-16a39215b/"
                   target="_blank"
@@ -592,7 +599,7 @@ export default function AboutPage() {
                     style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                 </a>
-                <div>
+                <div className="max-w-[600px]">
                   <p
                     style={{
                       fontFamily: 'Mona Sans, sans-serif',
@@ -616,7 +623,7 @@ export default function AboutPage() {
               </div>
 
               {/* Simone */}
-              <div style={{ flex: '1 0 0', minWidth: 0, display: 'flex', gap: 32 }} className="flex-col sm:flex-row">
+              <div style={{ flex: '1 0 0', minWidth: 0, display: 'flex', gap: 32 }} className="flex-col sm:flex-row tablet:flex-col">
                 <a
                   href="https://www.linkedin.com/in/simone-patera/"
                   target="_blank"
@@ -631,7 +638,7 @@ export default function AboutPage() {
                     style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                 </a>
-                <div>
+                <div className="max-w-[600px]">
                   <p
                     style={{
                       fontFamily: 'Mona Sans, sans-serif',
@@ -659,13 +666,12 @@ export default function AboutPage() {
 
         {/* ─── 7. ONE TEAM ─────────────────────────────────────────────────── */}
         <section
-          className="section-light px-5 md:px-8 lg:px-12"
+          className="section-light px-5 md:px-8 lg:px-12 tablet:px-8 min-h-screen tablet:min-h-0"
           style={{
             position: 'relative',
             paddingTop: 80,
             paddingBottom: 80,
             overflow: 'hidden',
-            minHeight: '100vh',
             display: 'flex',
             alignItems: 'center',
           }}
@@ -729,7 +735,7 @@ export default function AboutPage() {
         </section>
 
         {/* ─── 8. LIFE AT SKILLVUE ─────────────────────────────────────────── */}
-        <section className="section-breathe px-5 md:px-8 lg:px-12" style={{ paddingTop: 128, paddingBottom: 128, minHeight: '100vh', display: 'flex', alignItems: 'center' }}>
+        <section className="section-breathe px-5 md:px-8 lg:px-12 tablet:px-8 min-h-screen tablet:min-h-0" style={{ paddingTop: 128, paddingBottom: 128, display: 'flex', alignItems: 'center' }}>
           <div style={{ maxWidth: 1304, margin: '0 auto', width: '100%', display: 'flex', flexDirection: 'column', gap: 40 }}>
             {/* Header */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>

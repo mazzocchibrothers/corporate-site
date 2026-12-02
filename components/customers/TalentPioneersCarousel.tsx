@@ -7,9 +7,16 @@ import {
 } from './talent-pioneers-carousel';
 
 const LOOP_SECONDS = 45;
+/** Once fully in view, the strip holds still this long before it moves. */
+const START_DELAY_MS = 1500;
 
-export default function TalentPioneersCarousel({ children }: { children: ReactNode }) {
+export default function TalentPioneersCarousel({ children, className }: { children: ReactNode; className?: string }) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  // The strip waits where it starts, first card on the content edge, until it
+  // is in view. Running from page load, it had travelled ~450px by the time a
+  // visitor scrolled down to it, and met them with a card cut in half.
+  const startedRef = useRef(false);
   const offsetRef = useRef(0);
   const loopWidthRef = useRef(0);
   const draggingRef = useRef(false);
@@ -34,10 +41,29 @@ export default function TalentPioneersCarousel({ children }: { children: ReactNo
     window.addEventListener('resize', measure);
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    let io: IntersectionObserver | null = null;
+    let startTimer: ReturnType<typeof setTimeout> | undefined;
+    if (rootRef.current && typeof IntersectionObserver !== 'undefined') {
+      io = new IntersectionObserver(
+        ([entry]) => {
+          // In view: 90% of it, or most of the screen when the strip is taller
+          // than a short (landscape phone) viewport and can never reach 90%.
+          const inView = entry.intersectionRatio >= 0.9 || entry.intersectionRect.height >= window.innerHeight * 0.8;
+          if (!inView) return;
+          io?.disconnect();
+          startTimer = setTimeout(() => { startedRef.current = true; }, START_DELAY_MS);
+        },
+        { threshold: [0, 0.25, 0.5, 0.75, 0.9, 1] },
+      );
+      io.observe(rootRef.current);
+    } else {
+      startedRef.current = true;
+    }
+
     const tick = (time: number) => {
       const dt = (time - (lastTimeRef.current ?? time)) / 1000;
       lastTimeRef.current = time;
-      if (!draggingRef.current && !pausedRef.current && !reduceMotion && loopWidthRef.current) {
+      if (startedRef.current && !draggingRef.current && !pausedRef.current && !reduceMotion && loopWidthRef.current) {
         offsetRef.current = wrapCarouselOffset(offsetRef.current + (loopWidthRef.current / LOOP_SECONDS) * dt, loopWidthRef.current);
         applyTransform();
       }
@@ -47,6 +73,8 @@ export default function TalentPioneersCarousel({ children }: { children: ReactNo
 
     return () => {
       window.removeEventListener('resize', measure);
+      io?.disconnect();
+      clearTimeout(startTimer);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
   }, []);
@@ -90,8 +118,12 @@ export default function TalentPioneersCarousel({ children }: { children: ReactNo
   };
 
   return (
+    // `className` may pad the root: overflow clips at the padding box, so the
+    // track starts after the padding yet stays visible as it slides into it,
+    // and the edge mask falls on the padding instead of on the first card.
     <div
-      className="relative w-full overflow-hidden select-none"
+      ref={rootRef}
+      className={`relative w-full overflow-hidden select-none${className ? ` ${className}` : ''}`}
       style={{
         maskImage: 'linear-gradient(to right, transparent 0%, black 2%, black 98%, transparent 100%)',
         WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 2%, black 98%, transparent 100%)',

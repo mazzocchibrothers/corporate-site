@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Reveal } from '@/components/ui/reveal';
 import { useTranslations } from 'next-intl';
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, ChevronDown } from 'lucide-react';
 import Navbar from '@/components/landing/Navbar';
 import Footer from '@/components/Footer';
 import { useRouter } from '@/i18n/navigation';
@@ -56,29 +56,29 @@ const allRoles = [
   { team: 'Sales', title: 'Enterprise Account Executive – Italy', location: 'Milan', work: 'Hybrid · Full-time', url: 'https://skillvue.factorial.it/job_posting/enterprise-account-executive-italy-294480' },
 ];
 
-const filters = ['All teams', 'Product', 'Design', 'People', 'Sales'];
-
-
+// The Team filter's options are the teams the roles name, so a tab can no
+// longer read "People" over a role labelled "People & Talent".
+const ALL_TEAMS = 'All teams';
+const teams = [...new Set(allRoles.map((r) => r.team))];
 
 export default function CareersPage() {
   const t = useTranslations('careers');
   const router = useRouter();
-  const [activeFilter, setActiveFilter] = useState('All teams');
+  const [activeTeam, setActiveTeam] = useState(ALL_TEAMS);
+  const [teamOpen, setTeamOpen] = useState(false);
+  const teamRef = useRef<HTMLDivElement>(null);
 
-  const filtered =
-    activeFilter === 'All teams'
-      ? allRoles
-      : allRoles.filter(
-          (r) =>
-            r.team.toLowerCase().includes(activeFilter.toLowerCase()) ||
-            r.location === activeFilter
-        );
+  // Close the Team menu on Escape or a click outside it.
+  useEffect(() => {
+    if (!teamOpen) return;
+    const onDown = (e: PointerEvent) => { if (!teamRef.current?.contains(e.target as Node)) setTeamOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setTeamOpen(false); };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey); };
+  }, [teamOpen]);
 
-  const grouped = filtered.reduce<Record<string, typeof allRoles>>((acc, role) => {
-    if (!acc[role.team]) acc[role.team] = [];
-    acc[role.team].push(role);
-    return acc;
-  }, {});
+  const filtered = activeTeam === ALL_TEAMS ? allRoles : allRoles.filter((r) => r.team === activeTeam);
 
   return (
     <>
@@ -86,14 +86,14 @@ export default function CareersPage() {
       <main>
 
         {/* ── 1. HERO ─────────────────────────────────────────────── */}
-        <section className="section-light relative overflow-hidden pt-[80px] min-h-screen flex flex-col justify-center">
-          <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 py-16 lg:py-24">
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <section className="section-light relative overflow-hidden pt-[80px] tablet:min-h-0 tablet:pt-[168px] tablet:pb-[88px] min-h-screen flex flex-col justify-center">
+          <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 py-16 lg:py-24 tablet:py-0">
+            <div className="grid lg:grid-cols-2 tablet:grid-cols-1 gap-12 lg:gap-16 items-center">
 
               {/* Left — headline + CTAs */}
               <Reveal hero duration={0.7}>
                 <span className="type-eyebrow text-[#4B4DF7] mb-6 block">{t('text')}</span>
-                <HeroCopy>
+                <HeroCopy stackOnTablet>
                   <h1
                     className="font-semibold text-[#121212] mb-6 text-[48px] md:text-[58px]"
                     style={{ lineHeight: 1.1, letterSpacing: '-0.02em' }}
@@ -148,7 +148,7 @@ export default function CareersPage() {
               y={20}
               duration={0.7}
               delay={0.5}
-              className="grid grid-cols-2 lg:grid-cols-4 mt-14 lg:mt-16"
+              className="grid grid-cols-2 lg:grid-cols-4 tablet:grid-cols-2 mt-14 lg:mt-16"
             >
               {stats.map((s, i) => (
                 <div
@@ -166,8 +166,8 @@ export default function CareersPage() {
         </section>
 
         {/* ── 2. WHY SKILLVUE ─────────────────────────────────────── */}
-        <section className="section-breathe py-20 lg:py-28 min-h-screen flex flex-col justify-center">
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 w-full">
+        <section className="section-breathe py-20 lg:py-28 min-h-screen tablet:min-h-0 flex flex-col justify-center">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 w-full">
             <Reveal duration={0.7} className="max-w-4xl">
               <span className="type-eyebrow text-[#4B4DF7] mb-6 block">{t('text2')}</span>
               <h2
@@ -188,7 +188,7 @@ export default function CareersPage() {
         </section>
 
         {/* ── 3. HOW WE HIRE ──────────────────────────────────────── */}
-        <section className="section-light relative py-20 lg:py-28 min-h-screen flex flex-col justify-center">
+        <section className="section-light relative py-20 lg:py-28 min-h-screen tablet:min-h-0 flex flex-col justify-center">
           <div
             className="absolute inset-0 pointer-events-none"
             aria-hidden
@@ -196,7 +196,7 @@ export default function CareersPage() {
               background: 'radial-gradient(ellipse 80% 60% at 70% 50%, rgba(75,77,247,0.07) 0%, transparent 70%)',
             }}
           />
-          <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+          <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
             <Reveal duration={0.7} className="mb-12 lg:mb-16 max-w-2xl">
               <span className="type-eyebrow text-[#4B4DF7] mb-6 block">{t('text3')}</span>
               <h2
@@ -247,8 +247,8 @@ export default function CareersPage() {
         </section>
 
         {/* ── 4. LIFE AT SKILLVUE ─────────────────────────────────── */}
-        <section id="life-at-skillvue" className="section-breathe py-20 lg:py-28 min-h-screen flex flex-col justify-center">
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+        <section id="life-at-skillvue" className="section-breathe py-20 lg:py-28 min-h-screen tablet:min-h-0 flex flex-col justify-center">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
             <Reveal duration={0.7} className="mb-10 lg:mb-12">
               <span className="type-eyebrow text-[#4B4DF7] mb-4 block">{t('text4')}</span>
               <h2
@@ -265,11 +265,15 @@ export default function CareersPage() {
               delay={0.2}
               className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4"
             >
-              <div className="rounded-2xl overflow-hidden aspect-video">
+              {/* Side by side, the large photo fills the row the 2×2 sets: the
+                  2×2 is 16:9 tiles plus a gap, so a 16:9 photo ended 7px short.
+                  The image is absolute from md, so its own (taller) intrinsic
+                  height does not size the row; the tiles alone do. */}
+              <div className="relative rounded-2xl overflow-hidden aspect-video md:aspect-auto">
                 <img loading="lazy" decoding="async"
                   src="/careers/life_at_skillvue.avif"
                   alt="Skillvue team"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover md:absolute md:inset-0"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3 md:gap-4">
@@ -288,8 +292,8 @@ export default function CareersPage() {
         </section>
 
         {/* ── 5. OPEN ROLES ───────────────────────────────────────── */}
-        <section id="open-roles" className="section-light relative py-20 lg:py-28 min-h-screen flex flex-col justify-start">
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 w-full">
+        <section id="open-roles" className="section-light relative py-20 lg:py-28 min-h-screen tablet:min-h-0 flex flex-col justify-start">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 w-full">
             <Reveal duration={0.7} className="mb-8 lg:mb-10">
               <span className="type-eyebrow text-[#4B4DF7] mb-4 block">{t('text5')}</span>
               <h2
@@ -298,62 +302,64 @@ export default function CareersPage() {
               >{t('heading5')}</h2>
             </Reveal>
 
-            {/* Filter pills */}
-            <div className="flex flex-wrap gap-2 mb-10">
-              {filters.map((f) => (
-                <button
-                  key={f}
-                  onClick={() => setActiveFilter(f)}
-                  className={`type-body-sm px-4 py-2 md:px-5 md:py-2.5 rounded-full font-medium transition-all duration-300 ${
- activeFilter === f
- ? 'bg-[#E7E7E8] text-[#121212] border border-[#E7E7E8]'
- : 'text-[#4B4B4B] border border-transparent hover:text-[#121212]'
- }`}
-                >
-                  {f}
-                </button>
-              ))}
+            {/* Team filter: the customer stories filter pill (ExploreStories). */}
+            <div ref={teamRef} className="relative mb-10 inline-block">
+              <button
+                type="button"
+                aria-expanded={teamOpen}
+                aria-controls={teamOpen ? 'careers-team-menu' : undefined}
+                onClick={() => setTeamOpen((o) => !o)}
+                className="type-body-sm flex items-center gap-2.5 rounded-full border border-[#e5e7eb] bg-white pl-4 pr-3 py-2.5 font-semibold text-[#121212] hover:border-[#121212]/20 transition-colors duration-300"
+              >
+                <span className="type-eyebrow font-medium text-[#4B4B4B]">{t('teamFilter')}</span>
+                <span>{activeTeam}</span>
+                <ChevronDown className="h-4 w-4 text-[#4B4B4B]" aria-hidden="true" />
+              </button>
+              {teamOpen && (
+                <div id="careers-team-menu" className="absolute z-20 mt-2 min-w-[220px] rounded-2xl border border-[#e5e7eb] bg-white p-2 shadow-xl">
+                  {[ALL_TEAMS, ...teams].map((team) => (
+                    <button
+                      key={team}
+                      type="button"
+                      aria-pressed={activeTeam === team}
+                      onClick={() => { setActiveTeam(team); setTeamOpen(false); }}
+                      className={`type-body-sm block w-full text-left px-4 py-2.5 rounded-xl whitespace-nowrap transition-colors duration-200 hover:bg-[#f7f7f7] ${activeTeam === team ? 'text-[#121212] bg-[#f7f7f7]' : 'text-[#4B4B4B] hover:text-[#121212]'}`}
+                    >
+                      {team}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
-            {/* Grouped listings */}
+            {/* One list of roles */}
             <div className="flex flex-col gap-8">
-              {Object.entries(grouped).map(([team, teamRoles], gi) => (
-                <Reveal
-                  y={20}
-                  delay={gi * 0.07}
-                  key={team}
-                >
-                  <p className="type-eyebrow font-medium text-[#707070] mb-3">
-                    {team}
-                  </p>
-                  <div className="flex flex-col gap-2">
-                    {teamRoles.map((role) => (
-                      <a
-                        key={role.title}
-                        href={role.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-6 rounded-2xl border border-[#e5e7eb] bg-[#f7f7f7] hover:border-[#121212]/20 focus-visible:border-[#121212]/20 hover:bg-[#f1f5f9] focus-visible:bg-[#f1f5f9] px-5 py-5 md:px-8 md:py-6 transition-all duration-300"
-                      >
-                        <span className="type-body-bold text-[#121212]">
-                          {role.title}
-                        </span>
-                        <div className="flex items-center justify-between w-full gap-4 md:w-auto md:justify-start shrink-0">
-                          <span className="type-body-sm text-[#707070]">
-                            {role.location} · {role.work}
-                          </span>
-                          <span className={cn(buttonVariants({ variant: 'secondary', mode: 'light' }), SECONDARY_ON_LIGHT)}>
-                            {t('cta4')}
-                            <ArrowRight aria-hidden className="group-hover:translate-x-1 group-focus-visible:translate-x-1 transition-transform duration-300" />
-                          </span>
-                        </div>
-                      </a>
-                    ))}
-                  </div>
-                </Reveal>
-              ))}
+              <Reveal y={20} className="flex flex-col gap-2">
+                {filtered.map((role) => (
+                  <a
+                    key={role.title}
+                    href={role.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-6 rounded-2xl border border-[#e5e7eb] bg-[#f7f7f7] hover:border-[#121212]/20 focus-visible:border-[#121212]/20 hover:bg-[#f1f5f9] focus-visible:bg-[#f1f5f9] px-5 py-5 md:px-8 md:py-6 transition-all duration-300"
+                  >
+                    <span className="type-body-bold text-[#121212]">
+                      {role.title}
+                    </span>
+                    <div className="flex items-center justify-between w-full gap-4 md:w-auto md:justify-start shrink-0">
+                      <span className="type-body-sm text-[#707070]">
+                        {role.location} · {role.work}
+                      </span>
+                      <span className={cn(buttonVariants({ variant: 'secondary', mode: 'light' }), SECONDARY_ON_LIGHT)}>
+                        {t('cta4')}
+                        <ArrowRight aria-hidden className="group-hover:translate-x-1 group-focus-visible:translate-x-1 transition-transform duration-300" />
+                      </span>
+                    </div>
+                  </a>
+                ))}
+              </Reveal>
 
-              {Object.keys(grouped).length === 0 && (
+              {filtered.length === 0 && (
                 <p className="type-body text-[#707070] py-8">{t('body5')}</p>
               )}
             </div>

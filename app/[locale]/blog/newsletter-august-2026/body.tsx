@@ -107,7 +107,7 @@ export default async function AugustNewsletter() {
       <main>
         {/* HERO — light (interim standard) */}
         <section className="section-light relative pt-[80px] overflow-hidden">
-          <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-8 lg:px-12 w-full py-16 lg:py-24">
+          <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-8 lg:px-12 tablet:px-8 w-full py-16 lg:py-24">
             <Button asChild variant="tertiary" mode="light" className="mb-10">
               <a href={href('blog', lang)}><ArrowLeft aria-hidden />{t('back')}</a>
             </Button>
@@ -127,7 +127,7 @@ export default async function AugustNewsletter() {
 
         {/* BODY — light panel */}
         <section className="section-breathe">
-          <div className="max-w-[780px] mx-auto px-6 md:px-8 lg:px-12 py-16 lg:py-20">
+          <div className="max-w-[780px] mx-auto px-6 md:px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             {/* Intro */}
             <Reveal y={20} duration={0.6} className="space-y-5">
               {t.raw('intro').map((p, i) => <p key={i} className="type-body text-[#121212]/[0.7]">{renderRich(p)}</p>)}

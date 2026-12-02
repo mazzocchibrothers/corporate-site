@@ -55,8 +55,8 @@ export default function LDHowSolves() {
   };
 
   return (
-    <section id="ld-how" data-testid="ld-how" className="section-breathe relative md:flex md:items-center" style={{ minHeight: '100vh' }}>
-      <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 w-full py-20 lg:py-28">
+    <section id="ld-how" data-testid="ld-how" className="section-breathe relative md:flex md:items-center min-h-screen tablet:min-h-0">
+      <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 w-full py-20 lg:py-28">
 
         <Reveal duration={0.7} className="max-w-3xl mb-12 md:mb-16">
           <h2 className="max-w-[880px] text-[clamp(1.8rem,3.5vw,3rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-[#121212] mb-5">{t.rich('ldHowSolves.heading', {

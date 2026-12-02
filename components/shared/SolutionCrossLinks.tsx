@@ -32,7 +32,7 @@ export default function SolutionCrossLinks({ currentId }) {
 
   return (
     <section className="section-light relative pt-20 pb-16 lg:pt-24 lg:pb-20">
-      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12">
+      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
         <Reveal y={20} duration={0.6}>
           {/* Mobile: vertical stack for Platform + Science */}
           <div className="md:hidden flex flex-col gap-3 mb-6">

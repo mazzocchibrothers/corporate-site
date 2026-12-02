@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Reveal } from '@/components/ui/reveal';
 import { HeroVideo } from '@/components/ui/hero-video';
-import { BlogStack } from '@/components/resources/BlogStack';
 import { useLocale, useTranslations } from 'next-intl';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/landing/Navbar';
@@ -159,50 +158,37 @@ export default function BlogPage() {
       <Navbar />
       <main>
         {/* 1. Hero */}
-        <section className="section-light relative pt-[80px] min-h-screen flex items-center">
-          <div className="max-w-[1400px] mx-auto px-8 lg:px-12 w-full py-16 lg:py-0">
-            <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-              <Reveal hero duration={0.7} className="lg:col-span-7">
-                <HeroCopy>
-                  <h1
-                    className="font-semibold text-[#121212] mb-8 text-[48px] md:text-[58px]"
-                    style={{ lineHeight: 1.1, letterSpacing: '-0.02em' }}
-                  >{t.rich('heading', {
-                    br: () => <br />,
-                    span: (chunks) => <span>{chunks}</span>,
-                  })}</h1>
-                  <p className="type-body-lg hero-subtitle text-[#4B4B4B] mb-12">{t('body')}</p>
-                </HeroCopy>
-                <Button asChild variant="secondary" mode="light" className={`group ${SECONDARY_ON_LIGHT}`}>
-                  <a
-                    href="#articles"
-                    onClick={(e) => { e.preventDefault(); document.getElementById('articles')?.scrollIntoView({ behavior: 'smooth' }); }}
-                  >
-                    <span>{t('cta')}</span>
-                    <ArrowDown aria-hidden="true" className="transition-transform duration-500 group-hover:translate-y-0.5" />
-                  </a>
-                </Button>
-              </Reveal>
-              {/* Drawn in code on a transparent background: the video it replaces
-                  (/videos/blog-hero-showcase.*) has a black backdrop baked in. */}
-              <div className="flex justify-center lg:col-span-5">
-                <BlogStack
-                  cards={[
-                    { src: '/newsletter-july-cover.avif', tag: t('articles.newsletter-july-2026.tag') },
-                    { src: '/covers/blog-attitude-vs-competence.avif', tag: t('articles.attitude-vs-competence.tag') },
-                    { src: '/covers/blog-recruitment-biases.avif', tag: t('articles.recruitment-biases.tag') },
-                    { src: '/covers/blog-critical-thinking.avif', tag: t('articles.critical-thinking.tag') },
-                    { src: '/covers/blog-managerial-skills.avif', tag: t('articles.managerial-skills.tag') },
-                  ]}
-                />
-              </div>
-            </div>
+        {/* Sized to its content with the Insights hero's padding (no full screen height); tablet takes the tablet hero spacing. */}
+        <section className="section-light relative pt-[80px] tablet:pt-[168px] tablet:pb-[88px]">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 w-full pt-16 pb-12 lg:pt-24 lg:pb-16 tablet:py-0">
+            {/* Text only: the animated card stack (BlogStack) was removed. */}
+            <Reveal hero duration={0.7}>
+              <HeroCopy fullWidth>
+                <h1
+                  className="font-semibold text-[#121212] mb-8 text-[48px] md:text-[58px]"
+                  style={{ lineHeight: 1.1, letterSpacing: '-0.02em' }}
+                >{t.rich('heading', {
+                  br: () => <>{' '}</>, // a text-only hero: the heading runs on at every width
+                  span: (chunks) => <span>{chunks}</span>,
+                })}</h1>
+                <p className="type-body-lg hero-subtitle text-[#4B4B4B] mb-12">{t('body')}</p>
+              </HeroCopy>
+              <Button asChild variant="secondary" mode="light" className={`group ${SECONDARY_ON_LIGHT}`}>
+                <a
+                  href="#articles"
+                  onClick={(e) => { e.preventDefault(); document.getElementById('articles')?.scrollIntoView({ behavior: 'smooth' }); }}
+                >
+                  <span>{t('cta')}</span>
+                  <ArrowDown aria-hidden="true" className="transition-transform duration-500 group-hover:translate-y-0.5" />
+                </a>
+              </Button>
+            </Reveal>
           </div>
         </section>
 
         {/* 2. Newsletters */}
         <section id="articles" className="section-breathe">
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 py-20 lg:py-28">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 py-20 lg:py-28">
             <Reveal y={20} duration={0.6} className="mb-10 md:mb-14">
               <div className="relative overflow-hidden rounded-3xl bg-[#030101] flex flex-col md:flex-row md:items-stretch justify-between gap-2 md:gap-8">
                 <div className="relative z-10 flex flex-col justify-center px-8 py-10 md:px-14 md:py-14 md:flex-[38]">
@@ -235,7 +221,7 @@ export default function BlogPage() {
 
         {/* 3. All Articles */}
         <section className="section-breathe">
-          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 pb-20 lg:pb-28">
+          <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8 pb-20 lg:pb-28">
             <Reveal y={20} duration={0.6} className="flex flex-col gap-6 mb-8 md:mb-12">
               <h2 className="max-w-[880px] text-[clamp(1.5rem,4vw,3rem)] font-semibold text-[#121212] tracking-[-0.02em]">{t('heading2')}</h2>
               <div className="flex flex-wrap items-center gap-3">

@@ -23,8 +23,8 @@ export default function PMShift() {
   const t = useTranslations('solutions.performance-management');
 
   return (
-    <section id="pm-shift" data-testid="pm-shift" className="section-light relative py-20 lg:py-28 flex items-center" style={{ minHeight: '100vh' }}>
-      <div className="max-w-[1400px] mx-auto px-8 lg:px-12">
+    <section id="pm-shift" data-testid="pm-shift" className="section-light relative py-20 lg:py-28 flex items-center min-h-screen tablet:min-h-0">
+      <div className="max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8">
         <Reveal duration={0.7} className="mb-16">
           <h2 className="max-w-[880px] text-[clamp(1.8rem,3.5vw,3rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-[#121212]">{t.rich('pmShift.heading', {
             span: (chunks) => <span className="font-semibold">{chunks}</span>,
