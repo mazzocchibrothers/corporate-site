@@ -210,6 +210,13 @@ it now applies only to the sections that stay dark.
   `<HeroCopy>` (`components/ui/hero-copy.tsx`) and give the subtitle the
   `hero-subtitle` class, with no `max-w-*` of its own. The subtitle then ends
   on the heading's longest line, whatever the copy or the language.
+  Two exceptions, both props of `<HeroCopy>`: a two-column hero that stacks
+  on tablet passes `stackOnTablet` (on tablet the copy is full width and the
+  subtitle stops at 640px), and a text-only hero (Press, Blog) passes
+  `fullWidth` (the same at every width).
+- **Tablet** is its own range, `tablet:` in Tailwind (portrait 768–1100px;
+  landscape up to 1366px on a touch screen). Gutter 32px, no full-height
+  sections, heroes stack, four-up rows go 2×2. DESIGN.md §3.1 has the rules.
 - **Titles run continuously.** No `<br>` to force a heading onto a new line
   before the line above is full, and the accent phrase wraps word by word
   (`h1 .gradient-text` is `display: inline`). A deliberate stacked heading
@@ -260,9 +267,11 @@ it now applies only to the sections that stay dark.
   the `secondary` variant is a solid white outline that fills white with a
   `#121212` label on hover — use `<Button variant="secondary" mode="dark">`,
   never a hand-rolled outline pill.
-- **Resources page heroes** (Insights, Press) are a `lg:grid-cols-12` grid: copy
-  on the left, a `<HeroVideo>` on the right (webm + mp4 + poster in
-  `public/videos/`).
+- **Resources page heroes:** Insights is a `lg:grid-cols-12` grid, copy on the
+  left, a `<HeroVideo>` on the right (webm + mp4 + poster in `public/videos/`).
+  Press and Blog are text only (their animated visuals were removed):
+  `<HeroCopy fullWidth>`, sized to their content with the Insights hero's
+  padding.
 - **Navbar** is flat `#ffffff` on light sections and `#000000` on dark ones —
   no translucent tints. The **mobile menu**, its focus rings and its CTA
   follow the same rule: white with `#121212` text and a `#4B4DF7` ring over a

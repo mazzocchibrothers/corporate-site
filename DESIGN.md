@@ -257,6 +257,10 @@ a `max-width: 767px` media query in CSS.
   Pro (1366 × 1024) from a 1366px laptop, whose layout must not change. The
   height keeps landscape phones out. An iPad with a trackpad attached reports
   `hover: hover` and gets the desktop layout.
+- Portrait has no touch condition, on purpose: a desktop window 768–1100px
+  wide and taller than it is wide is a tablet-shaped viewport and gets the
+  tablet layout. Resizing such a window across square switches between the
+  two layouts.
 - `tablet:` utilities carry one extra class of specificity (`:root &`), so they
   win over `md:`, `lg:` and `xl:` whatever the CSS order. Write the desktop
   rule as usual and add the `tablet:` override beside it.
@@ -386,6 +390,8 @@ Product sections only. Not the `Button` secondary-light variant (§7).
 </HeroCopy>
 ```
 The subtitle has no `max-w-*`. It ends on the h1's longest line. Optional eyebrow above (`type-eyebrow text-[#4B4DF7]`), CTA row below (`mt-8`).
+
+Props: `stackOnTablet` for a two-column hero that stacks on tablet (there the copy is full width and the subtitle stops at 640px); `fullWidth` for a text-only hero (Press, Blog), the same at every width.
 
 ### 4.7 Section head (eyebrow + H2 + lede)
 
