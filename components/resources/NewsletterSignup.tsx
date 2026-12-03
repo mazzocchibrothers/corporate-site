@@ -26,7 +26,7 @@ const FORM_CSS = `
 .hs-input:not([type=checkbox]):not([type=radio])::placeholder { color: transparent !important; }
 .hs-form { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; align-items: start !important; }
 .legal-consent-container, .legal-consent-container p { color: #4b4b4b !important; }
-.legal-consent-container .hs-form-booleancheckbox-display input { width: 18px !important; height: 18px !important; margin-top: 1px !important; }
+.legal-consent-container .hs-form-booleancheckbox-display input { flex: none !important; width: 18px !important; height: 18px !important; margin-top: 1px !important; }
 .hs_submit { margin-top: 8px !important; }
 .hs_submit .hs-field-desc:empty { display: none !important; }
 .hs_submit .actions { margin: 0 !important; padding: 0 !important; }
@@ -105,11 +105,11 @@ export function NewsletterSignup() {
           <p className="type-body text-[#4B4B4B]">{t('body')}</p>
         </div>
         {formId && (
-          <div className="-mx-1 min-w-0">
+          <div className="min-w-0">
             {/* -4px each side: the form's iframe keeps 4px of room for its focus
                 rings, and the fields then line up with the heading. Hidden, not
                 unmounted, once sent: HubSpot owns the nodes inside it. */}
-            <div id={TARGET} ref={ref} className={submitted ? 'hidden' : undefined} style={{ minHeight: '240px' }} />
+            <div id={TARGET} ref={ref} className={submitted ? 'hidden' : '-mx-1'} style={{ minHeight: '240px' }} />
             {submitted && (
               <p role="status" data-testid="insights-newsletter-thanks" className="flex items-center gap-3 border-t border-[#121212] pt-5 font-display text-[20px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#121212]">
                 <Check aria-hidden="true" className="h-5 w-5 text-[#16a34a]" />
