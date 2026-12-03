@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { ClosingPanel } from '@/components/shared/ClosingPanel';
+import { Check } from 'lucide-react';
 import { styleHubspotForm } from '@/components/shared/hubspot-form-theme';
 import { trackLead } from '@/components/shared/track-lead';
 import { SKILLS_SIGNAL_FORM } from '@/data/newsletter';
@@ -10,24 +10,40 @@ import { SKILLS_SIGNAL_FORM } from '@/data/newsletter';
 const TARGET = 'skills-signal-form';
 
 /**
- * The signup's own layout, on top of the house form look: first name, last
- * name and email side by side, the consent and the button full width below
- * them. Inside HubSpot's iframe, so its media query reads the form's width:
- * one column below 560px.
+ * The ROI calculator's report form, redrawn on HubSpot's markup, on top of
+ * the house form look (styleHubspotForm, whose 3:1 field border it keeps):
+ * 48px fields with an 8px radius, labels with no required mark and fields
+ * with no placeholder, as there; the fields two to a row (name and email),
+ * the consent and the button full width under them. The button carries the
+ * house arrow. Inside HubSpot's iframe, so the media query reads the form's
+ * width: one column below 420px.
  */
-const ROW_CSS = `
-@media (min-width: 560px) {
-  .hs-form { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; column-gap: 12px !important; align-items: start !important; }
-  .hs-form > :not(.hs_firstname):not(.hs_lastname):not(.hs_email) { grid-column: 1 / -1 !important; }
+const FORM_CSS = `
+.hs-form-required { display: none !important; }
+.hs-form-field { margin-bottom: 0 !important; }
+.hs-form-field > label { margin-bottom: 6px !important; color: #121212 !important; }
+.hs-input:not([type=checkbox]):not([type=radio]) { height: 48px !important; padding: 0 14px !important; border-radius: 8px !important; }
+.hs-input:not([type=checkbox]):not([type=radio])::placeholder { color: transparent !important; }
+.hs-form { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; align-items: start !important; }
+.legal-consent-container, .legal-consent-container p { color: #4b4b4b !important; }
+.legal-consent-container .hs-form-booleancheckbox-display input { width: 18px !important; height: 18px !important; margin-top: 1px !important; }
+.hs_submit { margin-top: 8px !important; }
+.hs_submit .hs-field-desc:empty { display: none !important; }
+.hs_submit .actions { margin: 0 !important; padding: 0 !important; }
+.hs-form .hs-button, .hs-form .hs-button:hover { padding-right: 52px !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 28px center !important; background-size: 16px !important; }
+@media (min-width: 420px) {
+  .hs-form { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .hs-form > :not(.hs-form-field), .hs-form > .hs_recaptcha { grid-column: 1 / -1 !important; }
 }
 `;
 
 /**
  * The insights listing's closing: a signup for The Skills Signal in place of
- * the demo button. The shared light closing panel, with the HubSpot form as
- * its action. The field, the consent text, the button and the error messages
- * are the form's own, edited in HubSpot; once it is sent, the form gives way
- * to the site's own one-line thank-you.
+ * the demo button, laid out like the ROI calculator's report form: heading and
+ * sentence on the left, the HubSpot form on the right, stacked when the two
+ * do not fit side by side. The fields, the consent text, the button and the
+ * error messages are the form's own, edited in HubSpot; once it is sent, the
+ * form gives way to the site's own one-line thank-you, as the ROI form does.
  */
 export function NewsletterSignup() {
   const t = useTranslations('resources.insights.newsletter');
@@ -54,23 +70,23 @@ export function NewsletterSignup() {
         target: `#${TARGET}`,
         onFormReady: () => {
           styleHubspotForm(ref.current, 'light');
-          const doc = ref.current?.querySelector('iframe')?.contentDocument;
+          const frame = ref.current?.querySelector('iframe');
+          const doc = frame?.contentDocument;
           if (doc && !doc.getElementById('skills-signal-layout')) {
             const style = doc.createElement('style');
             style.id = 'skills-signal-layout';
-            style.textContent = ROW_CSS;
+            style.textContent = FORM_CSS;
             doc.head.appendChild(style);
           }
           // HubSpot's iframe is titled after its own form id; name it for a screen reader.
-          ref.current?.querySelector('iframe')?.setAttribute('title', formLabel);
+          frame?.setAttribute('title', formLabel);
         },
         onFormSubmitted: () => {
           trackLead('resources/insights/newsletter');
           setSubmitted(true);
         },
-        // The form is set in HubSpot to redirect to a thank-you page. Any
-        // non-empty inline message stops that; the visitor sees the line
-        // below, not this.
+        // Any non-empty inline message keeps HubSpot from following a redirect
+        // set on the form; the visitor sees the line below, not this.
         inlineMessage: thanks,
       });
     };
@@ -82,24 +98,27 @@ export function NewsletterSignup() {
   }, [formId, thanks, formLabel]);
 
   return (
-    <ClosingPanel
-      id="newsletter"
-      testId="insights-newsletter"
-      heading={t('heading')}
-      body={t('body')}
-      action={
-        formId ? (
-          <div className="w-full max-w-[880px]">
-            {/* Hidden, not unmounted: HubSpot owns the nodes inside it. */}
-            <div id={TARGET} ref={ref} className={submitted ? 'hidden' : 'text-left'} style={{ minHeight: '160px' }} />
+    <section id="newsletter" data-testid="insights-newsletter" className="section-light scroll-mt-[120px] py-16 md:py-[88px] lg:py-[104px]" aria-labelledby="newsletter-title">
+      <div className="mx-auto grid max-w-[1240px] grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-start gap-x-16 gap-y-10 px-5 md:px-8 lg:px-12 tablet:px-8">
+        <div className="flex max-w-[440px] flex-col gap-4">
+          <h2 id="newsletter-title" className="font-semibold tracking-[-0.02em] text-[clamp(1.8rem,4vw,3rem)] leading-[1.1] text-[#121212]">{t('heading')}</h2>
+          <p className="type-body text-[#4B4B4B]">{t('body')}</p>
+        </div>
+        {formId && (
+          <div className="-mx-1 min-w-0">
+            {/* -4px each side: the form's iframe keeps 4px of room for its focus
+                rings, and the fields then line up with the heading. Hidden, not
+                unmounted, once sent: HubSpot owns the nodes inside it. */}
+            <div id={TARGET} ref={ref} className={submitted ? 'hidden' : undefined} style={{ minHeight: '240px' }} />
             {submitted && (
-              <p role="status" data-testid="insights-newsletter-thanks" className="type-body-bold text-[#121212]">
+              <p role="status" data-testid="insights-newsletter-thanks" className="flex items-center gap-3 border-t border-[#121212] pt-5 font-display text-[20px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#121212]">
+                <Check aria-hidden="true" className="h-5 w-5 text-[#16a34a]" />
                 {thanks}
               </p>
             )}
           </div>
-        ) : <></>
-      }
-    />
+        )}
+      </div>
+    </section>
   );
 }
