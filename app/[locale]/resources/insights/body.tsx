@@ -12,7 +12,7 @@ import { onepagers } from '@/data/onepagers';
 import { localizePath } from '@/i18n/routes';
 import Link from 'next/link';
 import { HeroCopy } from '@/components/ui/hero-copy';
-import ClosingBanner from '@/components/shared/ClosingBanner';
+import { NewsletterSignup } from '@/components/resources/NewsletterSignup';
 import {
   DIMENSIONS, NO_SELECTION, filterInsights, fromQuery, isActive, newestFirst, shownOptions, toQuery,
   type Dimension, type Selection,
@@ -169,8 +169,8 @@ export default function InsightsPage() {
           </div>
         </section>
 
-        {/* Closing banner — the homepage's, with this page's copy. */}
-        <ClosingBanner heading={t('heading2')} body={t('body2')} cta={t('cta2')} tone="light" />
+        {/* Closing: a signup for The Skills Signal, the monthly newsletter. */}
+        <NewsletterSignup />
       <Footer />
       </main>
     </>
