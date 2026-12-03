@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { ClosingPanel } from '@/components/shared/ClosingPanel';
 import { styleHubspotForm } from '@/components/shared/hubspot-form-theme';
@@ -12,15 +12,20 @@ const TARGET = 'skills-signal-form';
 /**
  * The insights listing's closing: a signup for The Skills Signal in place of
  * the demo button. The shared light closing panel, with the HubSpot form as
- * its action. Only the heading and the sentence are the site's copy; the
- * field, the consent text, the button and the error and thank-you messages
- * are the form's own, edited in HubSpot, in the visitor's language.
+ * its action. The field, the consent text, the button and the error messages
+ * are the form's own, edited in HubSpot; once it is sent, the form gives way
+ * to the site's own one-line thank-you.
  */
 export function NewsletterSignup() {
   const t = useTranslations('resources.insights.newsletter');
   const locale = useLocale();
   const formId = SKILLS_SIGNAL_FORM[locale === 'it' ? 'it' : 'en'];
   const ref = useRef<HTMLDivElement>(null);
+  const [submitted, setSubmitted] = useState(false);
+  // Strings, not `t`, in the effect's dependencies: the submit re-renders the
+  // section, and that must not tear the form down and build it again.
+  const thanks = t('thanks');
+  const formLabel = t('formLabel');
 
   useEffect(() => {
     if (!formId) return;
@@ -37,9 +42,16 @@ export function NewsletterSignup() {
         onFormReady: () => {
           styleHubspotForm(ref.current, 'light');
           // HubSpot's iframe is titled after its own form id; name it for a screen reader.
-          ref.current?.querySelector('iframe')?.setAttribute('title', t('formLabel'));
+          ref.current?.querySelector('iframe')?.setAttribute('title', formLabel);
         },
-        onFormSubmitted: () => trackLead('resources/insights/newsletter'),
+        onFormSubmitted: () => {
+          trackLead('resources/insights/newsletter');
+          setSubmitted(true);
+        },
+        // The form is set in HubSpot to redirect to a thank-you page. Any
+        // non-empty inline message stops that; the visitor sees the line
+        // below, not this.
+        inlineMessage: thanks,
       });
     };
     document.body.appendChild(script);
@@ -47,7 +59,7 @@ export function NewsletterSignup() {
       script.remove();
       if (ref.current) ref.current.innerHTML = '';
     };
-  }, [formId, t]);
+  }, [formId, thanks, formLabel]);
 
   return (
     <ClosingPanel
@@ -55,7 +67,19 @@ export function NewsletterSignup() {
       testId="insights-newsletter"
       heading={t('heading')}
       body={t('body')}
-      action={formId ? <div id={TARGET} ref={ref} className="w-full max-w-[480px] text-left" style={{ minHeight: '160px' }} /> : <></>}
+      action={
+        formId ? (
+          <div className="w-full max-w-[480px]">
+            {/* Hidden, not unmounted: HubSpot owns the nodes inside it. */}
+            <div id={TARGET} ref={ref} className={submitted ? 'hidden' : 'text-left'} style={{ minHeight: '160px' }} />
+            {submitted && (
+              <p role="status" data-testid="insights-newsletter-thanks" className="type-body-bold text-[#121212]">
+                {thanks}
+              </p>
+            )}
+          </div>
+        ) : <></>
+      }
     />
   );
 }
