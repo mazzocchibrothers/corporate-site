@@ -10,6 +10,19 @@ import { SKILLS_SIGNAL_FORM } from '@/data/newsletter';
 const TARGET = 'skills-signal-form';
 
 /**
+ * The signup's own layout, on top of the house form look: first name, last
+ * name and email side by side, the consent and the button full width below
+ * them. Inside HubSpot's iframe, so its media query reads the form's width:
+ * one column below 560px.
+ */
+const ROW_CSS = `
+@media (min-width: 560px) {
+  .hs-form { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; column-gap: 12px !important; align-items: start !important; }
+  .hs-form > :not(.hs_firstname):not(.hs_lastname):not(.hs_email) { grid-column: 1 / -1 !important; }
+}
+`;
+
+/**
  * The insights listing's closing: a signup for The Skills Signal in place of
  * the demo button. The shared light closing panel, with the HubSpot form as
  * its action. The field, the consent text, the button and the error messages
@@ -41,6 +54,13 @@ export function NewsletterSignup() {
         target: `#${TARGET}`,
         onFormReady: () => {
           styleHubspotForm(ref.current, 'light');
+          const doc = ref.current?.querySelector('iframe')?.contentDocument;
+          if (doc && !doc.getElementById('skills-signal-layout')) {
+            const style = doc.createElement('style');
+            style.id = 'skills-signal-layout';
+            style.textContent = ROW_CSS;
+            doc.head.appendChild(style);
+          }
           // HubSpot's iframe is titled after its own form id; name it for a screen reader.
           ref.current?.querySelector('iframe')?.setAttribute('title', formLabel);
         },
@@ -69,7 +89,7 @@ export function NewsletterSignup() {
       body={t('body')}
       action={
         formId ? (
-          <div className="w-full max-w-[480px]">
+          <div className="w-full max-w-[880px]">
             {/* Hidden, not unmounted: HubSpot owns the nodes inside it. */}
             <div id={TARGET} ref={ref} className={submitted ? 'hidden' : 'text-left'} style={{ minHeight: '160px' }} />
             {submitted && (
