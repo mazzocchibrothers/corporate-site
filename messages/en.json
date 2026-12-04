@@ -9904,6 +9904,11 @@
       "heading2": "Want to see how this applies to your company?",
       "body2": "Book a demo and we'll show you Skillvue working on your own roles and talent decisions.",
       "cta2": "Book a demo",
+      "newsletter": {
+        "heading": "Get new insights in your inbox",
+        "body": "The Skills Signal brings our latest research and case studies to your inbox, once a month.",
+        "formLabel": "The Skills Signal signup form"
+      },
       "detail": {
         "body": "Insight not found.",
         "cta": "Back to Insights",

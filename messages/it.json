@@ -9904,6 +9904,11 @@
       "heading2": "Vuoi vedere come si applica alla tua azienda?",
       "body2": "Prenota una demo: ti mostriamo Skillvue al lavoro sui tuoi ruoli e sulle tue decisioni sul talento.",
       "cta2": "Prenota una demo",
+      "newsletter": {
+        "heading": "Ricevi i nuovi approfondimenti via email",
+        "body": "The Skills Signal porta le nostre ultime ricerche e case study nella tua casella, una volta al mese.",
+        "formLabel": "Modulo di iscrizione a The Skills Signal"
+      },
       "detail": {
         "body": "Insight non trovato.",
         "cta": "Torna a Insights",
