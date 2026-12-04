@@ -16,7 +16,10 @@ const TARGET = 'skills-signal-form';
  * with no placeholder, as there; the fields two to a row (name and email),
  * the consent and the button full width under them. The button carries the
  * house arrow. Inside HubSpot's iframe, so the media query reads the form's
- * width: one column below 420px.
+ * width: one column below 420px. HubSpot sizes the iframe to the form's box,
+ * so the form keeps no margin of its own (HubSpot's 16px left the iframe that
+ * much too short, and focusing the button scrolled the labels out of view) and
+ * 4px of padding below for the button's focus ring.
  */
 const FORM_CSS = `
 .hs-form-required { display: none !important; }
@@ -24,7 +27,7 @@ const FORM_CSS = `
 .hs-form-field > label { margin-bottom: 6px !important; color: #121212 !important; }
 .hs-input:not([type=checkbox]):not([type=radio]) { height: 48px !important; padding: 0 14px !important; border-radius: 8px !important; }
 .hs-input:not([type=checkbox]):not([type=radio])::placeholder { color: transparent !important; }
-.hs-form { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; align-items: start !important; }
+.hs-form { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; align-items: start !important; margin: 0 !important; padding-bottom: 4px !important; }
 .legal-consent-container, .legal-consent-container p { color: #4b4b4b !important; }
 .legal-consent-container .hs-form-booleancheckbox-display input { flex: none !important; width: 18px !important; height: 18px !important; margin-top: 1px !important; }
 .hs_submit { margin-top: 8px !important; }
@@ -42,18 +45,21 @@ const FORM_CSS = `
  * the demo button, laid out like the ROI calculator's report form: heading and
  * sentence on the left, the HubSpot form on the right, stacked when the two
  * do not fit side by side. The fields, the consent text, the button and the
- * error messages are the form's own, edited in HubSpot; once it is sent, the
- * form gives way to the site's own one-line thank-you, as the ROI form does.
+ * error messages are the form's own, edited in HubSpot, in each language. Once
+ * it is sent, the form gives way to a one-line thank-you in the ROI form's
+ * style; its words are the form's own inline message, read from HubSpot's
+ * iframe, so they too are edited in HubSpot.
  */
 export function NewsletterSignup() {
   const t = useTranslations('resources.insights.newsletter');
   const locale = useLocale();
   const formId = SKILLS_SIGNAL_FORM[locale === 'it' ? 'it' : 'en'];
   const ref = useRef<HTMLDivElement>(null);
-  const [submitted, setSubmitted] = useState(false);
-  // Strings, not `t`, in the effect's dependencies: the submit re-renders the
+  const resize = useRef<ResizeObserver | null>(null);
+  // HubSpot's thank-you text, once the form is sent; null before.
+  const [thanks, setThanks] = useState<string | null>(null);
+  // A string, not `t`, in the effect's dependencies: the submit re-renders the
   // section, and that must not tear the form down and build it again.
-  const thanks = t('thanks');
   const formLabel = t('formLabel');
 
   useEffect(() => {
@@ -66,7 +72,7 @@ export function NewsletterSignup() {
       window.hbspt?.forms.create({
         portalId: '48438018',
         formId,
-        region: 'na1',
+        region: 'eu1',
         target: `#${TARGET}`,
         onFormReady: () => {
           styleHubspotForm(ref.current, 'light');
@@ -80,22 +86,42 @@ export function NewsletterSignup() {
           }
           // HubSpot's iframe is titled after its own form id; name it for a screen reader.
           frame?.setAttribute('title', formLabel);
+          // HubSpot grows the iframe late when an error message appears, and a
+          // field focused in between scrolls the form inside it, labels out of
+          // view. Keep the iframe exactly as tall as the form, as it changes.
+          const form = doc?.querySelector('form');
+          const Observer = doc?.defaultView?.ResizeObserver;
+          if (frame && form && Observer) {
+            resize.current?.disconnect();
+            resize.current = new Observer(() => {
+              frame.style.height = `${form.offsetHeight}px`;
+              doc.scrollingElement?.scrollTo(0, 0);
+            });
+            resize.current.observe(form);
+          }
         },
         onFormSubmitted: () => {
           trackLead('resources/insights/newsletter');
-          setSubmitted(true);
+          // HubSpot writes its inline thank-you into the iframe as it calls
+          // this; give it a few frames, then show its words outside.
+          let tries = 0;
+          const read = () => {
+            const text = ref.current?.querySelector('iframe')?.contentDocument
+              ?.querySelector('.submitted-message')?.textContent?.trim();
+            if (text || ++tries > 30) setThanks(text || '');
+            else window.requestAnimationFrame(read);
+          };
+          read();
         },
-        // Any non-empty inline message keeps HubSpot from following a redirect
-        // set on the form; the visitor sees the line below, not this.
-        inlineMessage: thanks,
       });
     };
     document.body.appendChild(script);
     return () => {
+      resize.current?.disconnect();
       script.remove();
       if (ref.current) ref.current.innerHTML = '';
     };
-  }, [formId, thanks, formLabel]);
+  }, [formId, formLabel]);
 
   return (
     <section id="newsletter" data-testid="insights-newsletter" className="section-light scroll-mt-[120px] py-16 md:py-[88px] lg:py-[104px]" aria-labelledby="newsletter-title">
@@ -109,8 +135,8 @@ export function NewsletterSignup() {
             {/* -4px each side: the form's iframe keeps 4px of room for its focus
                 rings, and the fields then line up with the heading. Hidden, not
                 unmounted, once sent: HubSpot owns the nodes inside it. */}
-            <div id={TARGET} ref={ref} className={submitted ? 'hidden' : '-mx-1'} style={{ minHeight: '240px' }} />
-            {submitted && (
+            <div id={TARGET} ref={ref} className={thanks ? 'hidden' : '-mx-1'} style={{ minHeight: '240px' }} />
+            {thanks && (
               <p role="status" data-testid="insights-newsletter-thanks" className="flex items-center gap-3 border-t border-[#121212] pt-5 font-display text-[20px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#121212]">
                 <Check aria-hidden="true" className="h-5 w-5 text-[#16a34a]" />
                 {thanks}
