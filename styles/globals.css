@@ -648,6 +648,30 @@ h2 .gradient-text {
   .reveal-hero { animation: none; }
 }
 
+/* ===== BLOG DIAGRAMS (components/blog/BlockDiagram.tsx) =====
+   A diagram builds itself step by step when it scrolls into view: boxes fade
+   up, lines draw from their start, then the arrowhead and the edge label
+   appear. `--i` is the step; `.dg-shown` is set once by DiagramReveal. A line
+   is drawn through a mask, so a dashed line draws the same way as a solid one. */
+.dg-step, .dg-head {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.dg-head { transform: none; transition-delay: calc(var(--i, 0) * 110ms + 450ms); }
+.dg-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.dg-shown .dg-step, .dg-shown .dg-head { opacity: 1; transform: none; }
+.dg-shown .dg-draw { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .dg-step, .dg-head, .dg-draw { transition: none; }
+}
+
 /* ===== TALENT PIONEERS HERO COLLAGE (components/customers/PioneersCollage.tsx) =====
    One 6 s loop per photo, four photos offset by 1.5 s (25% of the loop). Each
    photo holds 1 s and moves 0.5 s in each place: middle → bottom left → out of

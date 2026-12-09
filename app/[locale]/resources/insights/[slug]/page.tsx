@@ -38,8 +38,13 @@ export async function generateMetadata({ params }: Props) {
   // not exist as its canonical, which tells Google to index none of them.
   // app/sitemap.ts fills the slug the same way.
   const fill = (url: string) => url.replace('[slug]', slug);
+  // An insight published in one language names no alternate in the other,
+  // whose URL 404s.
+  const served = whitepapers.find((w) => w.slug === slug)?.languageAvailability ?? [];
   const languages = Object.fromEntries(
-    Object.entries(meta.alternates?.languages ?? {}).map(([k, v]) => [k, fill(String(v))]),
+    Object.entries(meta.alternates?.languages ?? {})
+      .filter(([k]) => k === 'x-default' || served.includes(k as 'en' | 'it'))
+      .map(([k, v]) => [k, fill(String(v))]),
   );
 
   // Four URLs share this route's namespace, so buildMetadata alone would give
@@ -75,7 +80,9 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function Page({ params }: Props) {
   const { locale, slug } = await params;
-  if (!whitepapers.some((w) => w.slug === slug)) notFound();
+  const wp = whitepapers.find((w) => w.slug === slug);
+  // Not published in this language: 404, rather than the other language's copy.
+  if (!wp || !wp.languageAvailability.includes(locale as 'en' | 'it')) notFound();
   setRequestLocale(locale);
 
   return (

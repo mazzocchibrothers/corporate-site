@@ -7,7 +7,38 @@
 // under resources.insights.filters.
 //
 // The HubSpot form GUIDs stay: they identify a form, not a translation of one.
-export const whitepapers = [
+// `languageAvailability` decides which locales the page exists in;
+// in any other it 404s and is left out of the sitemap and the hreflang set.
+type Whitepaper = {
+  slug: string;
+  published: boolean;
+  publishDate: string;
+  languageAvailability: ('en' | 'it')[];
+  contentType: string;
+  industries: string[];
+  useCases: string[];
+  coverImage: string;
+  coverBg?: string;
+  hubspotFormEN?: string;
+  hubspotFormIT?: string;
+  takeawayCount: number;
+  relatedSlugs: string[];
+};
+
+export const whitepapers: Whitepaper[] = [
+  {
+    slug: 'how-reliable-is-your-skills-data',
+    published: true,
+    publishDate: '2026-12-09',
+    languageAvailability: ['en'],
+    contentType: 'research',
+    industries: ['crossIndustry'],
+    useCases: ['hiring', 'succession', 'learningDevelopment'],
+    coverImage: '/covers/skills-data-series.avif',
+    hubspotFormEN: '5462aaef-b621-4e89-b762-091f0e1aba6e',
+    takeawayCount: 4,
+    relatedSlugs: ['beyond-skills', 'future-leaders'],
+  },
   {
     slug: 'beyond-skills',
     published: true,
