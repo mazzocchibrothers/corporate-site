@@ -19,6 +19,13 @@ import { ClosingPanel } from '@/components/shared/ClosingPanel';
 // The one dynamic route on the site. Its paths come from the same array the
 // sitemap expands, so a whitepaper cannot exist in one and not the other.
 const CHAPTERS: Record<string, { num: string; icon: any }[]> = {
+  'how-reliable-is-your-skills-data': [
+    { num: '01', icon: Zap },
+    { num: '02', icon: Users },
+    { num: '03', icon: Brain },
+    { num: '04', icon: BookOpen },
+    { num: '05', icon: TrendingUp },
+  ],
   'beyond-skills': [
     { num: '01', icon: Zap },
     { num: '02', icon: Brain },
@@ -95,6 +102,7 @@ const CHAPTERS: Record<string, { num: string; icon: any }[]> = {
 };
 
 const STAT_COUNT: Record<string, number> = {
+  'how-reliable-is-your-skills-data': 3,
   'beyond-skills': 3,
   'future-leaders': 3,
   'sales-network-turnover': 3,

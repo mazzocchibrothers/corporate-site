@@ -29,6 +29,11 @@ const DYNAMIC: Record<string, string[]> = {
 const PUBLISH_DATE: Record<string, string> = Object.fromEntries(
   whitepapers.map((w) => [w.slug, w.publishDate]),
 );
+// An insight exists only in the languages it is published in; its other URL
+// 404s, so it is neither listed nor named as an alternate.
+const INSIGHT_LANGS: Record<string, string[]> = Object.fromEntries(
+  whitepapers.map((w) => [w.slug, w.languageAvailability]),
+);
 const BLOG_DATE: Record<string, string> = Object.fromEntries(
   Object.entries(en.blog.articles as Record<string, { date?: string }>).flatMap(([id, a]) => {
     const iso = a.date ? isoDate(a.date) : undefined;
@@ -64,14 +69,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const fill = (url: string) => (slug ? url.replace('[slug]', slug) : url);
       const lastModified = slug ? PUBLISH_DATE[slug] : BLOG_DATE[route.id];
 
+      const langs = slug ? INSIGHT_LANGS[slug] : undefined;
+      const served = (l: string) => !langs || langs.includes(l);
+      const cluster = Object.entries(languages).filter(([k]) => k === 'x-default' || served(k));
       for (const locale of localesOf(route)) {
+        if (!served(locale)) continue;
         entries.push({
           url: fill(urlFor(route, locale)!),
           ...(lastModified ? { lastModified } : {}),
           alternates: {
-            languages: Object.fromEntries(
-              Object.entries(languages).map(([k, v]) => [k, fill(v)]),
-            ),
+            languages: Object.fromEntries(cluster.map(([k, v]) => [k, fill(v)])),
           },
         });
       }

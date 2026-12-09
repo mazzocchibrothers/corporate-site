@@ -30,7 +30,18 @@ const NEWSLETTERS = [
   { id: 'newsletter-july-2026', image: '/newsletter-july-cover.avif' },
 ];
 
-const ARTICLES = [
+// `enOnly`: the route has no Italian page (no `it` path in the registry), and
+// no Italian card copy, so the card is left out of the Italian index.
+type ArticleCard = { id: string; image?: string; enOnly?: boolean };
+
+const ALL_ARTICLES: ArticleCard[] = [
+  { id: 'skills-data-decision-grade', image: '/covers/skills-data-series.avif', enOnly: true },
+  { id: 'types-of-skills-data', image: '/covers/skills-data-series.avif', enOnly: true },
+  { id: 'self-assessed-skills-overrate', image: '/covers/skills-data-series.avif', enOnly: true },
+  { id: 'manager-ratings-rater-bias', image: '/covers/skills-data-series.avif', enOnly: true },
+  { id: 'ai-skills-inference-limits', image: '/covers/skills-data-series.avif', enOnly: true },
+  { id: 'structured-skills-assessment', image: '/covers/skills-data-series.avif', enOnly: true },
+  { id: 'match-skills-data-to-decision', image: '/covers/skills-data-series.avif', enOnly: true },
   { id: 'attitude-vs-competence', image: '/covers/blog-attitude-vs-competence.avif' },
   { id: 'recruitment-biases', image: '/covers/blog-recruitment-biases.avif' },
   { id: 'negotiation-techniques', image: '/covers/blog-negotiation-techniques.avif' },
@@ -46,6 +57,7 @@ export default function BlogPage() {
   const lang = useLocale();
   const t = useTranslations('blog');
   const router = useRouter();
+  const ARTICLES = ALL_ARTICLES.filter((a) => !a.enOnly || lang === 'en');
 
   // The topics are the cards' own tags, so a topic with no article cannot be
   // offered. The tag is copy, so the filter holds the localized label — a

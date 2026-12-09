@@ -23,7 +23,7 @@ export default function InsightsPage() {
   const labels = (key: string) => t(`filters.${key}`);
 
   const published = whitepapers
-    .filter(w => w.published && w.languageAvailability.includes(lang))
+    .filter(w => w.published && w.languageAvailability.includes(lang as 'en' | 'it'))
     .sort((a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime());
 
   const publishedOnePagers = onepagers
