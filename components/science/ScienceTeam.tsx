@@ -1,126 +1,83 @@
-'use client';
-
-import React from 'react';
+import { getTranslations } from 'next-intl/server';
 import { Reveal } from '@/components/ui/reveal';
-import { useTranslations } from 'next-intl';
-import { LinkedinIcon } from '@/components/ui/linkedin-icon';
+import { EASE } from '@/components/science/reveal-ease';
+import { CONTAINER, H2, SECTION } from '@/components/science/parts';
 
-const lead = {
-  name: 'Dr. Tony Lee, Ph.D.',
-  photo: '/team/tony-lee.avif',
-  linkedin: 'https://www.linkedin.com/in/dr-tony-lee/',
-};
-
-const members = [
-  {
-    id: 'seniorMachineLearning',
-    name: 'Jatin Babbar',
-    photo: '/team/jatin-babbar.avif',
-    linkedin: 'https://www.linkedin.com/in/jatin-babbar/',
-  },
-  {
-    id: 'peopleScientist',
-    name: 'Dr. Serena Dolfi, Ph.D.',
-    photo: '/team/serena-dolfi.avif',
-    linkedin: 'https://www.linkedin.com/in/serena-dolfi/',
-  },
-  {
-    id: 'machineLearningEngineer',
-    name: 'Wamiq Raza',
-    photo: '/team/wamiq-raza.avif',
-    linkedin: 'https://www.linkedin.com/in/wamiq-raza/',
-  },
-  {
-    id: 'peopleScientist2',
-    name: 'Luca Sbrollini',
-    photo: '/team/luca-sbrollini.avif',
-    linkedin: 'https://www.linkedin.com/in/luca-sbrollini/',
-  },
+/** The two columns beside the lead, in the design's order, each with its reveal step. */
+const COLUMNS: [id: string, photo: string, step: number][][] = [
+  [
+    ['adrianoRusso', '/team/adriano-russo.avif', 1],
+    ['graziaPiaPalmiotti', '/team/grazia-pia-palmiotti.avif', 2],
+    ['ismailTatlici', '/team/ismail-tatlici.avif', 3],
+    ['jatinBabbar', '/team/jatin-babbar-2026.avif', 4],
+  ],
+  [
+    ['lucaSbrollini', '/team/luca-sbrollini-2026.avif', 2],
+    ['serenaDolfi', '/team/serena-dolfi-2026.avif', 3],
+    ['simoneTavolucci', '/team/simone-tavolucci.avif', 5],
+    ['wamiqRaza', '/team/wamiq-raza-2026.avif', 6],
+  ],
 ];
 
-export default function ScienceTeam() {
-  const t = useTranslations('science');
-
-  const renderMember = (m, i) => (
-    <Reveal
-      y={20}
-      delay={0.2 + i * 0.08}
-      key={m.id}
-      data-testid={`team-${m.name.split(' ')[0]?.toLowerCase()}`}
-      className="group text-center"
-    >
-      <div className="rounded-xl md:rounded-2xl border border-[#e5e7eb] bg-[#f7f7f7] overflow-hidden mb-2 md:mb-4 transition-all duration-500">
-        <div className="w-full aspect-[3/4]">
-          <img src={m.photo} alt={m.name} className="w-full h-full object-cover" />
-        </div>
-      </div>
-      <h4 className="text-[13px] md:text-[15px] font-semibold text-[#1A1A2E] mb-0.5 md:mb-1 leading-tight">
-        {m.name}
-      </h4>
-      <p className="type-body-sm text-[#707070]">
-        {t(`team.members.${m.id}.role`)}
-      </p>
-    </Reveal>
-  );
+// The team behind our science: the lead, then everyone else in two columns.
+// The photos are alt="": each sits beside its name, which is read already.
+// Three columns from 1200px; between 768 and 1199 the lead's card runs across
+// the top, photo beside the text, and the two lists sit side by side under it.
+export default async function ScienceTeam() {
+  const t = await getTranslations('science.team');
 
   return (
-    <section id="science-team" data-testid="science-team" className="section-light relative py-16 lg:py-24">
-      <div className="max-w-[1400px] mx-auto px-5 md:px-8 lg:px-12 tablet:px-8">
-
-        {/* Section title */}
-        <Reveal duration={0.7} className="mb-8 md:mb-12">
-          <h2 className="max-w-[880px] text-[clamp(1.5rem,3.5vw,3rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-[#1A1A2E]">{t.rich('team.heading', {
-            span: (chunks) => <span className="font-semibold">{chunks}</span>,
-          })}</h2>
+    <section id="scientists" className={SECTION}>
+      <div className={CONTAINER}>
+        <Reveal y={24} duration={0.8} ease={EASE} className="mx-auto flex max-w-[880px] flex-col items-center gap-5 text-center">
+          <p className="type-eyebrow text-[#707070]">{t('eyebrow')}</p>
+          <h2 className={H2}>{t('title')}</h2>
         </Reveal>
 
-        {/* Lead card */}
-        <Reveal
-          y={20}
-          duration={0.6}
-          delay={0.1}
-          className="rounded-xl md:rounded-2xl border border-[#e5e7eb] bg-[#f7f7f7] p-5 md:p-6 lg:p-10 mb-8 md:mb-14"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-5 md:gap-8 lg:gap-12">
-            <div className="relative shrink-0 w-full md:w-auto aspect-square rounded-xl md:rounded-2xl overflow-hidden bg-[#F5F5FA]">
-              <img loading="lazy" decoding="async" src={lead.photo} alt={lead.name} className="absolute inset-0 w-full h-full object-cover" />
-            </div>
-            <div className="flex-1 pt-0 md:pt-2">
-              <h3 className="text-[clamp(1.5rem,2.5vw,2rem)] font-semibold text-[#1A1A2E] mb-1.5">
-                {lead.name}
-              </h3>
-              <p className="type-body-bold text-[#4B4DF7]/70 mb-3 md:mb-6">
-                {t('team.lead.role')}
-              </p>
-              <p className="type-body text-[#707070] max-w-2xl">
-                {t('team.lead.bio')}
-              </p>
-              <a
-                href={lead.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden"
-              >
-                <LinkedinIcon className="h-4 w-4" /> LinkedIn
-              </a>
-            </div>
-          </div>
-        </Reveal>
+        <div className="mx-auto mt-16 grid max-w-[1144px] grid-cols-1 items-start gap-12 md:grid-cols-2 min-[1200px]:grid-cols-3">
+          <Reveal
+            as="article"
+            y={24}
+            duration={0.8}
+            ease={EASE}
+            className="md:col-span-2 md:grid md:grid-cols-[240px_minmax(0,1fr)] md:items-start md:gap-x-10 min-[1200px]:col-span-1 min-[1200px]:block"
+          >
+            <img
+              src="/team/tony-lee.avif"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="block aspect-square w-[240px] max-w-full rounded-xl object-cover md:col-start-1 md:row-span-3 md:row-start-1 md:w-full min-[1200px]:w-[240px]"
+            />
+            <h3 className="mt-6 font-display text-[24px] font-semibold leading-[1.2] tracking-[-0.01em] text-[#121212] md:col-start-2 md:mt-3 min-[1200px]:mt-6">
+              {t('lead.name')}
+            </h3>
+            <p className="type-body mt-1 font-medium text-[#121212] md:col-start-2">{t('lead.role')}</p>
+            <p className="type-body-sm mt-4 text-[#4B4B4B] md:col-start-2">{t('lead.bio')}</p>
+          </Reveal>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5 lg:gap-6">
-          {members.map((m, i) => renderMember(m, i))}
+          {COLUMNS.map((column, c) => (
+            <ul key={c}>
+              {column.map(([id, photo, step]) => (
+                <Reveal
+                  as="li"
+                  key={id}
+                  y={24}
+                  duration={0.8}
+                  ease={EASE}
+                  delay={step * 0.08}
+                  className="flex items-center gap-5 border-b border-[#e5e7eb] py-2"
+                >
+                  <img src={photo} alt="" loading="lazy" decoding="async" className="block h-20 w-20 shrink-0 rounded-lg object-cover" />
+                  <div className="min-w-0">
+                    <h4 className="type-body-bold text-[#121212]">{t(`members.${id}.name`)}</h4>
+                    <p className="type-body-sm text-[#707070]">{t(`members.${id}.role`)}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </ul>
+          ))}
         </div>
-
-        {/* 50+ collaborators */}
-        <Reveal
-          y={20}
-          delay={0.6}
-          className="mt-8 md:mt-12 rounded-xl md:rounded-2xl border border-[#e5e7eb] bg-[#f7f7f7] p-5 md:p-8 lg:p-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-10"
-        >
-          <span className="font-display text-[32px] font-semibold md:text-[48px] md:font-bold text-[#1A1A2E] leading-none tracking-[-0.03em] shrink-0">50+</span>
-          <div className="w-px h-10 bg-[#1A1A2E]/[0.08] hidden sm:block shrink-0" />
-          <p className="type-body text-[#707070]">{t('team.body')}</p>
-        </Reveal>
       </div>
     </section>
   );
