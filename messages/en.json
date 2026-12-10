@@ -7885,13 +7885,13 @@
     },
     "insurance-customer-story": {
       "meta": {
-        "title": "Customer story: an insurance group measured 300+ skills | Skillvue",
-        "description": "When the time came for major workforce decisions, Skillvue measured 300+ skills for a large insurance group, showing leaders the real skill gaps to close with relevant training."
+        "title": "Customer story: an insurer measured 300+ skills | Skillvue",
+        "description": "An insurer’s workforce plans rested on 300+ skills it couldn’t measure. Here’s how it turned them into evidence for core talent decisions at scale."
       },
       "hero": {
         "eyebrow": "Customer story · Insurance",
-        "title": "An insurance group’s workforce & training plans <s>depended on 300+ skills nobody measured</s>",
-        "sub": "When the time came for major workforce decisions, Skillvue measured 300+ skills to fit their time deadline, showing leaders the real skill gaps they needed to improve with relevant training.",
+        "title": "An insurer’s workforce plans rested on <s>300+ skills it couldn’t measure</s>",
+        "sub": "Here’s how it turned them into evidence for core talent decisions at scale.",
         "cta": "Download the customer story"
       },
       "facts": {
@@ -7918,7 +7918,7 @@
         },
         {
           "value": "100%",
-          "label": "<b>Training courses linked to skills</b> and assessment results"
+          "label": "<b>Courses linked to skills</b> and assessment results"
         }
       ],
       "problem": {
@@ -10042,7 +10042,7 @@
       "onePagers": {
         "insurance-customer-story": {
           "title": "How an insurance group measured 300+ skills",
-          "shortDesc": "When major workforce decisions came, Skillvue measured 300+ skills in time, showing leaders the real skill gaps to close with relevant training."
+          "shortDesc": "An insurer’s workforce plans rested on 300+ skills it couldn’t measure. Here’s how it turned them into evidence for talent decisions at scale."
         },
         "luxury-retail-customer-story": {
           "title": "How a global luxury brand scaled hiring with skills data",
