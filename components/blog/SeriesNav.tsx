@@ -89,7 +89,8 @@ export async function SeriesNav({ id, locale }: { id: string; locale: string }) 
         <div className="mt-6 grid grid-cols-2 gap-6 border-t border-[#e5e7eb] pt-6">
           <div>
             {prev && (
-              <a href={href(`blog/${prev}`, locale)} aria-label={t(`articles.${prev}.title`)} className={step}>
+              <a href={href(`blog/${prev}`, locale)} aria-describedby={`series-prev-${id}`} className={step}>
+                <span id={`series-prev-${id}`} hidden>{t(`articles.${prev}.title`)}</span>
                 <span className={caption}><ArrowLeft aria-hidden className="h-3.5 w-3.5" />{t('series.previous')}</span>
                 <span className={stepTitle}>{t(`series.short.${prev}`)}</span>
               </a>
@@ -97,7 +98,8 @@ export async function SeriesNav({ id, locale }: { id: string; locale: string }) 
           </div>
           <div className="text-right">
             {next && (
-              <a href={href(`blog/${next}`, locale)} aria-label={t(`articles.${next}.title`)} className={`${step} items-end`}>
+              <a href={href(`blog/${next}`, locale)} aria-describedby={`series-next-${id}`} className={`${step} items-end`}>
+                <span id={`series-next-${id}`} hidden>{t(`articles.${next}.title`)}</span>
                 <span className={caption}>{t('series.next')}<ArrowRight aria-hidden className="h-3.5 w-3.5" /></span>
                 <span className={stepTitle}>{t(`series.short.${next}`)}</span>
               </a>

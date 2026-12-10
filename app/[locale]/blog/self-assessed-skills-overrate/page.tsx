@@ -16,6 +16,13 @@ const ROUTE = 'blog/self-assessed-skills-overrate';
 
 type Props = { params: Promise<{ locale: string }> };
 
+// Built only once the article is released (components/blog/series.ts); until
+// then the URL is not a page at all, so the 404 carries no share card either.
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return isReleased(ROUTE) ? [{ locale: 'en' }] : [];
+}
+
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   if (!hasLocale(ROUTE, locale) || !isReleased(ROUTE)) return {};

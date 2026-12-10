@@ -10,7 +10,9 @@
 
 import type { NextRequest } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
+import { NextResponse } from 'next/server';
 import { routing } from './i18n/routing';
+import { isReleased } from './components/blog/series';
 
 // Language detection on the homepage only, which is what the site has always
 // done and what `nextConfig.i18n` did for free: Next's built-in detection
@@ -27,6 +29,13 @@ const detectLocale = createMiddleware(routing);
 const respectTheUrl = createMiddleware({ ...routing, localeDetection: false });
 
 export default function proxy(request: NextRequest) {
+  // A series article not released yet (components/blog/series.ts) answers as
+  // any unknown URL does: a bare 404, with no title or share card of its own.
+  const article = request.nextUrl.pathname.match(/^(?:\/it)?\/blog\/([a-z0-9-]+)(?:\/|$)/);
+  if (article && !isReleased(article[1])) {
+    return NextResponse.rewrite(new URL('/en/blog/not-released', request.url));
+  }
+
   const isHomepage = request.nextUrl.pathname === '/';
   return (isHomepage ? detectLocale : respectTheUrl)(request);
 }

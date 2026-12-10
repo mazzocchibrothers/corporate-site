@@ -2,17 +2,21 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
-// The figure around a blog diagram. It sets `dg-shown` once the diagram is in
-// view, and the CSS in styles/globals.css builds it step by step. The SVG
-// itself stays server-rendered: this is the only client part.
+// The figure around a blog diagram. The server renders it complete, so it shows
+// without JavaScript. Once this runs it sets `dg-armed` (the steps hide) and,
+// when the diagram is in view, `dg-shown`: the CSS in styles/globals.css then
+// builds it step by step. With reduced motion, or no IntersectionObserver, it
+// is never armed and stays as drawn. The SVG itself stays server-rendered.
 export function DiagramReveal({ alt, className, children }: { alt: string; className?: string; children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
+  const [armed, setArmed] = useState(false);
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined') { setShown(true); return; }
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setShown(true); return; }
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    setArmed(true);
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
@@ -26,7 +30,7 @@ export function DiagramReveal({ alt, className, children }: { alt: string; class
   }, []);
 
   return (
-    <figure ref={ref} role="img" aria-label={alt} className={shown ? `dg-shown ${className ?? ''}` : className}>
+    <figure ref={ref} role="img" aria-label={alt} className={[armed && 'dg-armed', shown && 'dg-shown', className].filter(Boolean).join(' ')}>
       {children}
     </figure>
   );

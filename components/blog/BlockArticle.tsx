@@ -166,7 +166,11 @@ export default async function BlockArticle({ id }: { id: string }) {
   const t = await getTranslations(`blog.${id}`);
   const blocks = t.raw('blocks') as Block[];
   // A FAQ is optional: the series overview has none.
-  const article = (await getTranslations('blog')).raw(id) as { faq?: { heading: string; items: FaqItem[] } };
+  const blog = await getTranslations('blog');
+  const article = blog.raw(id) as { faq?: { heading: string; items: FaqItem[] } };
+  // One date per article, the card's: the hero, the listing and the
+  // BlogPosting data all read blog.articles.<id>.date.
+  const date = blog(`articles.${id}.date`);
   const faq = article.faq ?? null;
 
   return (
@@ -181,8 +185,8 @@ export default async function BlockArticle({ id }: { id: string }) {
             </Button>
             <Reveal hero duration={0.7} className="max-w-3xl">
               <div className="flex items-center gap-3 mb-6">
-                <span className="type-caption inline-flex px-4 py-1.5 rounded-full font-semibold text-[#4B4DF7] border border-[#4B4DF7]/[0.2] bg-[#4B4DF7]/[0.08]">{t('tag')}</span>
-                <span className="type-body-sm text-white/35">{t('date')}</span>
+                <span className="inline-flex rounded-full border border-[#e5e7eb] bg-[#f1f5f9] px-3 py-0.5 type-caption text-[#4B4B4B]">{t('tag')}</span>
+                <span className="type-body-sm text-white/70">{date}</span>
               </div>
               <HeroCopy>
                 <h1 className="font-semibold text-white/95 mb-6 text-[48px] md:text-[58px]" style={{ lineHeight: 1.1, letterSpacing: '-0.02em' }}>
