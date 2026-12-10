@@ -7882,6 +7882,124 @@
         "body": "We’ll show you the Safety Behaviour Assessment calibrated to your operating context.",
         "cta": "Book a demo"
       }
+    },
+    "insurance-customer-story": {
+      "meta": {
+        "title": "Customer story: an insurance group measured 300+ skills | Skillvue",
+        "description": "When the time came for major workforce decisions, Skillvue measured 300+ skills for a large insurance group, showing leaders the real skill gaps to close with relevant training."
+      },
+      "hero": {
+        "eyebrow": "Customer story · Insurance",
+        "title": "An insurance group’s workforce & training plans <s>depended on 300+ skills nobody measured</s>",
+        "sub": "When the time came for major workforce decisions, Skillvue measured 300+ skills to fit their time deadline, showing leaders the real skill gaps they needed to improve with relevant training.",
+        "cta": "Download the customer story"
+      },
+      "facts": {
+        "caseStudyLabel": "Case study",
+        "caseStudy": "Large insurance group",
+        "industryLabel": "Industry",
+        "industry": "Insurance",
+        "scopeLabel": "In scope",
+        "scope": "10,000+ people",
+        "useCaseLabel": "Use case",
+        "useCases": [
+          "Workforce planning",
+          "Learning & Development"
+        ]
+      },
+      "stats": [
+        {
+          "value": "10,000+",
+          "label": "<b>Employees in scope</b> across the organization"
+        },
+        {
+          "value": "300+",
+          "label": "<b>Skills assessed</b> continuously, role by role"
+        },
+        {
+          "value": "100%",
+          "label": "<b>Training courses linked to skills</b> and assessment results"
+        }
+      ],
+      "problem": {
+        "eyebrow": "The problem",
+        "title": "Every role had a skills profile, and nobody could say what it meant",
+        "body": "Employees could see every skill their role required in the digital workplace, but nothing told them their current levels or which course would help."
+      },
+      "stake": {
+        "eyebrow": "What was at stake",
+        "title": "Workforce planning and training decisions were made without skills data",
+        "body": "With major workforce plans ahead, the group had 300+ skills on paper and no way to see who had them or what training would close the gaps."
+      },
+      "changed": {
+        "eyebrow": "What changed",
+        "title": "Measuring the framework they had, in tools employees already use",
+        "steps": [
+          "<b>Built on their own job architecture</b>, from role-specific and soft skills to digital and AI skills.",
+          "<b>Scored on their own proficiency bands</b>, with the framework validated by subject-matter experts.",
+          "<b>Continuous assessment in the digital workplace</b>, so the skill view stays up to date.",
+          "<b>An AI agent connecting skills and training</b> for each person."
+        ]
+      },
+      "fixes": {
+        "eyebrow": "Why not the usual fixes",
+        "title": "Because a skill map only drives decisions once you measure it",
+        "rows": [
+          {
+            "label": "Rebuilding the map",
+            "why": "Starts the work over"
+          },
+          {
+            "label": "Generic libraries",
+            "why": "Not company-specific"
+          },
+          {
+            "label": "Self-assessment",
+            "why": "Opinions, not levels"
+          },
+          {
+            "label": "One-off campaigns",
+            "why": "Never stay current"
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "eyebrow": "For workforce planning",
+          "title": "Plans built on who can do what today",
+          "body": "Leaders see where skill gaps sit, so plans rest on data, not perception."
+        },
+        {
+          "eyebrow": "For learning",
+          "title": "A next course for every measured gap",
+          "body": "With every course linked to skills, each person’s learning follows their actual skill gaps."
+        }
+      ],
+      "result": {
+        "eyebrow": "The result",
+        "body": "<b>A living skills picture</b>, kept current by continuous assessment."
+      },
+      "download": {
+        "eyebrow": "The full customer story",
+        "title": "Take the whole story with you, as a PDF",
+        "body": "The one-page version of this story, ready to keep or share with your team:",
+        "items": [
+          "The problem, and what was at stake",
+          "How Skillvue measured the framework they already had",
+          "Why the usual fixes would not have worked",
+          "The results for workforce planning and learning"
+        ],
+        "formTitle": "Download the PDF",
+        "formSub": "Fill in the form to get the customer story.",
+        "thanksTitle": "Thank you! Your PDF is ready.",
+        "thanksBody": "Download it below. We have also kept a copy of your request, in case you need it again.",
+        "thanksCta": "Download the PDF",
+        "privacy": "Your data is safe with us. No spam."
+      },
+      "closing": {
+        "title": "Have a skills framework? Measure it.",
+        "cta": "Book a demo"
+      }
     }
   },
   "privacy-policy-algo": {
@@ -10499,7 +10617,8 @@
       "customersTalentPioneers": "Community",
       "blog": "Blog",
       "solutions": "Solutions",
-      "resources": "Resources"
+      "resources": "Resources",
+      "lpInsuranceCustomerStory": "Customer story"
     },
     "roi": {
       "stats": {

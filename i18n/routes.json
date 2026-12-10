@@ -419,6 +419,13 @@
     "noindex": true
   },
   {
+    "id": "lp/insurance-customer-story",
+    "paths": {
+      "en": "/lp/insurance-customer-story"
+    },
+    "noindex": true
+  },
+  {
     "id": "lp/la-crisi-delle-competenze",
     "paths": {
       "it": "/lp/la-crisi-delle-competenze"
