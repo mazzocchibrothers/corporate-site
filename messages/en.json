@@ -3329,6 +3329,7 @@
     "series": {
       "part": "Part {n} of {total}",
       "inSeries": "The series in {total} articles",
+      "deeper": "Want to go deeper?",
       "heading": "Most skills data isn’t decision-grade",
       "overview": "Overview",
       "previous": "Previous",
