@@ -17,12 +17,17 @@ export async function SeriesNav({ id, locale }: { id: string; locale: string }) 
   const t = await getTranslations('blog');
 
   const articles = series.articles;
+  // Only the articles released so far are listed. While some are still to
+  // come, the overview invites the reader on ("Want to go deeper?") rather
+  // than announcing a series of six that cannot be read yet.
+  const released = articles.filter((a) => isReleased(a));
+  const complete = released.length === articles.length;
   const isHub = id === series.hub;
   const at = articles.indexOf(id as (typeof articles)[number]);
   // Back and forward run through the overview: overview, 1, 2, … 6.
   const sequence: string[] = [series.hub, ...articles];
   const pos = sequence.indexOf(id);
-  // An article not released yet is listed, but not linked or stepped to.
+  // An article not released yet is neither listed nor stepped to.
   const prev = sequence[pos - 1];
   const next = isReleased(sequence[pos + 1] ?? '') ? sequence[pos + 1] : undefined;
 
@@ -35,7 +40,9 @@ export async function SeriesNav({ id, locale }: { id: string; locale: string }) 
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="type-eyebrow text-[#4B4DF7] mb-1.5">
-            {isHub ? t('series.inSeries', { total: articles.length }) : t('series.part', { n: at + 1, total: articles.length })}
+            {isHub
+              ? complete ? t('series.inSeries', { total: articles.length }) : t('series.deeper')
+              : t('series.part', { n: at + 1, total: articles.length })}
           </p>
           <h2 id="series-heading" className="text-[20px] font-semibold text-[#121212] tracking-[-0.02em]">{t('series.heading')}</h2>
         </div>
@@ -58,17 +65,12 @@ export async function SeriesNav({ id, locale }: { id: string; locale: string }) 
       )}
 
       <ol>
-        {articles.map((other, i) => (
+        {released.map((other) => { const i = articles.indexOf(other); return (
           <li key={other}>
             {other === id ? (
               <div aria-current="page" className="flex gap-3 border-l-2 border-[#4B4DF7] py-2 pl-4">
                 <span className="type-body w-4 shrink-0 font-semibold tabular-nums text-[#4B4DF7]">{i + 1}</span>
                 <span className="type-body-bold text-[#121212]">{t(`articles.${other}.title`)}</span>
-              </div>
-            ) : !isReleased(other) ? (
-              <div className="flex gap-3 border-l-2 border-[#e5e7eb] py-2 pl-4">
-                <span className="type-body w-4 shrink-0 tabular-nums text-[#707070]">{i + 1}</span>
-                <span className="type-body text-[#707070]">{t(`articles.${other}.title`)}</span>
               </div>
             ) : (
               <a
@@ -82,7 +84,7 @@ export async function SeriesNav({ id, locale }: { id: string; locale: string }) 
               </a>
             )}
           </li>
-        ))}
+        ); })}
       </ol>
 
       {(prev || next) && (
