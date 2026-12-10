@@ -21,7 +21,7 @@ const entries = newestFirst([
 assert.ok(whitepapers.every(w => w.languageAvailability.includes('en') && w.languageAvailability.includes('it')),
   'a research paper missing a locale would make the Italian counts differ');
 
-assert.equal(entries.length, 15, 'fifteen insights');
+assert.equal(entries.length, 16, 'sixteen insights');
 
 // Every tag is a known id.
 for (const e of entries) {
@@ -33,14 +33,14 @@ for (const e of entries) {
 
 // The counts with no other filter active.
 const EXPECTED = {
-  type: { caseStudy: 1, onePager: 3, research: 11 },
+  type: { caseStudy: 2, onePager: 3, research: 11 },
   industry: {
-    cosmeticsBeauty: 2, fashionLuxury: 4, financialServices: 1, pharmaceuticals: 2,
+    cosmeticsBeauty: 2, fashionLuxury: 4, financialServices: 2, pharmaceuticals: 2,
     professionalServices: 1, retail: 2, telecommunications: 2, crossIndustry: 2,
   },
   usecase: {
-    hiring: 6, internalMobility: 3, learningDevelopment: 5, succession: 3,
-    retention: 1, workforcePlanning: 2, compliance: 5,
+    hiring: 6, internalMobility: 3, learningDevelopment: 6, succession: 3,
+    retention: 1, workforcePlanning: 3, compliance: 5,
   },
 };
 for (const d of DIMENSIONS) {
@@ -83,7 +83,7 @@ assert.deepEqual(
 );
 
 // The newest is first.
-assert.equal(entries[0].slug, 'luxury-retail-customer-story');
+assert.equal(entries[0].slug, 'insurance-customer-story');
 for (let i = 1; i < entries.length; i++) {
   assert.ok(entries[i - 1].publishDate >= entries[i].publishDate, 'newest first');
 }

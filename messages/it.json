@@ -10040,6 +10040,10 @@
       },
       "badge": "Insight",
       "onePagers": {
+        "insurance-customer-story": {
+          "title": "Come un gruppo assicurativo ha misurato le oltre 300 competenze da cui dipendevano i suoi piani",
+          "shortDesc": "Davanti a grandi decisioni sulla forza lavoro, Skillvue ha misurato oltre 300 competenze nei tempi previsti, mostrando ai leader i reali gap da colmare con la formazione giusta."
+        },
         "luxury-retail-customer-story": {
           "title": "Come un brand globale del lusso ha scalato le assunzioni con i dati sulle competenze",
           "shortDesc": "Dagli stagisti ai senior client advisor, ogni candidato viene ora valutato sulle competenze richieste dal proprio ruolo, storytelling incluso."
