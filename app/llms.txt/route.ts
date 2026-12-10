@@ -15,6 +15,7 @@ import { urlFor } from '@/i18n/urls';
 import { namespaceOf } from '@/i18n/messages';
 import { whitepapers } from '@/data/whitepapers';
 import en from '@/messages/en.json';
+import { isReleased } from '@/components/blog/series';
 
 export const dynamic = 'force-static';
 
@@ -59,6 +60,8 @@ function linesFor(route: Route): string[] {
   // the same three rules the sitemap applies.
   if (route.noindex || route.canonicalOf !== undefined) return [];
   if (route.paths.en === undefined) return [];
+  // A series article not released yet 404s; it is listed from its release on.
+  if (!isReleased(route.id)) return [];
 
   if (route.id === 'resources/insights/[slug]') {
     return whitepapers

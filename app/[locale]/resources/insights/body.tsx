@@ -38,7 +38,7 @@ type Entry = {
 
 const entriesFor = (lang: string): Entry[] => newestFirst([
   ...whitepapers
-    .filter(w => w.published && w.languageAvailability.includes(lang))
+    .filter(w => w.published && w.languageAvailability.includes(lang as 'en' | 'it'))
     .map(w => ({ ...w, copy: `items.${w.slug}` })),
   ...onepagers
     .filter(o => o.published)
