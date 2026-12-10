@@ -18,6 +18,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useLocale } from 'next-intl';
 import { useCallback } from 'react';
 import { routes } from './routes';
+import { whitepapers } from '@/data/whitepapers';
 import { internalPathIn, localizePathIn, routeAt, type Locale } from './urls';
 
 export function useSwitchLocale() {
@@ -58,6 +59,18 @@ export function useSwitchLocale() {
       if (route && route.paths[locale as Locale] === undefined) {
         router.push(locale === 'en' ? '/' : '/it');
         return;
+      }
+
+      // The one dynamic route is bilingual, but a research paper need not be:
+      // one that exists only in English has no Italian page. Its switch lands
+      // on the Insights index in the other language instead of a 404.
+      if (route?.id === 'resources/insights/[slug]') {
+        const slug = unprefixed.split('/').pop();
+        const paper = whitepapers.find((w) => w.slug === slug);
+        if (paper && !(paper.languageAvailability as string[]).includes(locale)) {
+          router.push(localizePathIn(routes, '/resources/insights', locale as Locale));
+          return;
+        }
       }
 
       const internal = internalPathIn(routes, pathname, current as Locale);

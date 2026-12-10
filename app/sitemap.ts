@@ -14,6 +14,7 @@ import { alternatesFor, localesOf, urlFor } from '@/i18n/urls';
 import { whitepapers } from '@/data/whitepapers';
 import { isoDate } from '@/i18n/dates';
 import en from '@/messages/en.json';
+import { isReleased } from '@/components/blog/series';
 
 // ponytail: one route has a dynamic segment, so it gets one expansion rather
 // than a generic mechanism. A second dynamic route is when that changes.
@@ -28,6 +29,11 @@ const DYNAMIC: Record<string, string[]> = {
 // teaches Google to ignore the field for the whole site, real dates included.
 const PUBLISH_DATE: Record<string, string> = Object.fromEntries(
   whitepapers.map((w) => [w.slug, w.publishDate]),
+);
+// An insight exists only in the languages it is published in; its other URL
+// 404s, so it is neither listed nor named as an alternate.
+const INSIGHT_LANGS: Record<string, string[]> = Object.fromEntries(
+  whitepapers.map((w) => [w.slug, w.languageAvailability]),
 );
 const BLOG_DATE: Record<string, string> = Object.fromEntries(
   Object.entries(en.blog.articles as Record<string, { date?: string }>).flatMap(([id, a]) => {
@@ -52,6 +58,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // would be the sitemap arguing with the page.
     if (route.noindex) continue;
 
+    // A series article not released yet 404s, so it is not submitted either.
+    if (!isReleased(route.id)) continue;
+
     const languages = alternatesFor(route);
 
     // A dynamic route's registry entry stands for N real URLs. Substituting the
@@ -64,14 +73,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const fill = (url: string) => (slug ? url.replace('[slug]', slug) : url);
       const lastModified = slug ? PUBLISH_DATE[slug] : BLOG_DATE[route.id];
 
+      const langs = slug ? INSIGHT_LANGS[slug] : undefined;
+      const served = (l: string) => !langs || langs.includes(l);
+      const cluster = Object.entries(languages).filter(([k]) => k === 'x-default' || served(k));
       for (const locale of localesOf(route)) {
+        if (!served(locale)) continue;
         entries.push({
           url: fill(urlFor(route, locale)!),
           ...(lastModified ? { lastModified } : {}),
           alternates: {
-            languages: Object.fromEntries(
-              Object.entries(languages).map(([k, v]) => [k, fill(v)]),
-            ),
+            languages: Object.fromEntries(cluster.map(([k, v]) => [k, fill(v)])),
           },
         });
       }
