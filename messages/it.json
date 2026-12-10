@@ -3329,6 +3329,7 @@
     "series": {
       "part": "Parte {n} di {total}",
       "inSeries": "La serie in {total} articoli",
+      "deeper": "Vuoi approfondire?",
       "heading": "La maggior parte dei dati sulle skill non regge una decisione",
       "overview": "Panoramica",
       "previous": "Precedente",
