@@ -7,8 +7,11 @@ import { whitepapers } from '@/data/whitepapers';
 
 export { size, contentType } from '@/i18n/og-card';
 
+// A card only in the languages the paper exists in: its other URL 404s, and so
+// does the card's.
+export const dynamicParams = false;
 export function generateStaticParams() {
-  return ['en', 'it'].flatMap((locale) => whitepapers.map((w) => ({ locale, slug: w.slug })));
+  return whitepapers.flatMap((w) => w.languageAvailability.map((locale) => ({ locale, slug: w.slug })));
 }
 
 export default async function Image({

@@ -19,7 +19,10 @@ import { useLocale } from 'next-intl';
 import { useCallback } from 'react';
 import { routes } from './routes';
 import { whitepapers } from '@/data/whitepapers';
-import { internalPathIn, localizePathIn, routeAt, type Locale } from './urls';
+import { switchTarget, type Locale } from './urls';
+
+// The languages each research paper exists in (the parent route is bilingual).
+const INSIGHT_LOCALES = Object.fromEntries(whitepapers.map((w) => [w.slug, w.languageAvailability]));
 
 export function useSwitchLocale() {
   const router = useRouter();
@@ -51,33 +54,11 @@ export function useSwitchLocale() {
       // routeAt matches against routes.json paths, which are stored without
       // the /it prefix pathFor adds for display — strip it before matching,
       // same as internalPathIn does.
-      const currentLocale = current as Locale;
-      const [prefixed] = pathname.split(/(?=[?#])/);
-      const unprefixed =
-        currentLocale === 'en' ? prefixed : prefixed.replace(/^\/it(?=\/|$)/, '') || '/';
-      const route = routeAt(routes, unprefixed, currentLocale);
-      if (route && route.paths[locale as Locale] === undefined) {
-        router.push(locale === 'en' ? '/' : '/it');
-        return;
-      }
-
-      // The one dynamic route is bilingual, but a research paper need not be:
-      // one that exists only in English has no Italian page. Its switch lands
-      // on the Insights index in the other language instead of a 404.
-      if (route?.id === 'resources/insights/[slug]') {
-        const slug = unprefixed.split('/').pop();
-        const paper = whitepapers.find((w) => w.slug === slug);
-        if (paper && !(paper.languageAvailability as string[]).includes(locale)) {
-          router.push(localizePathIn(routes, '/resources/insights', locale as Locale));
-          return;
-        }
-      }
-
-      const internal = internalPathIn(routes, pathname, current as Locale);
-      // Plain next/navigation, not i18n/navigation: the target is already
-      // localized, and localizing it a second time is exactly what this hook
-      // must not do.
-      router.push(localizePathIn(routes, internal, locale as Locale));
+      // Which page that is lives in switchTarget (i18n/urls.ts), where
+      // scripts/check-navigation.mjs tests it. Plain next/navigation, not
+      // i18n/navigation: the target is already localized, and localizing it a
+      // second time is exactly what this hook must not do.
+      router.push(switchTarget(routes, pathname, current as Locale, locale as Locale, INSIGHT_LOCALES));
     },
     [router, pathname, current],
   );

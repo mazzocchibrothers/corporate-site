@@ -20,7 +20,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 // Node 24 runs the TypeScript directly, so this asserts against the same
 // function the site navigates with.
-import { internalPathIn, localizePathIn, routeAt } from '../i18n/urls.ts';
+import { internalPathIn, localizePathIn, routeAt, switchTarget } from '../i18n/urls.ts';
+import { whitepapers } from '../data/whitepapers.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const routes = JSON.parse(readFileSync(join(ROOT, 'i18n/routes.json'), 'utf8'));
@@ -100,7 +101,9 @@ console.log(`[OK] navigation: localizePath over ${routes.length} routes`);
 // spelling, then localizePathIn forward into the target locale. The property
 // that matters is the round trip — a switch to Italian and back must land where
 // it started, on every route, or the switcher walks the visitor off the page.
-const switchTo = (path, from, to) => at(internalPathIn(routes, path, from), to);
+// switchTarget is the function the switcher itself calls (i18n/switch-locale.ts).
+const INSIGHT_LOCALES = Object.fromEntries(whitepapers.map((w) => [w.slug, w.languageAvailability]));
+const switchTo = (path, from, to) => switchTarget(routes, path, from, to, INSIGHT_LOCALES);
 
 assert.equal(switchTo('/customers/adr', 'en', 'it'), '/it/clienti/adr');
 assert.equal(switchTo('/it/clienti/adr', 'it', 'en'), '/customers/adr');
@@ -115,6 +118,14 @@ assert.equal(
 assert.equal(switchTo('/about', 'en', 'it'), '/it/chi-siamo');
 assert.equal(switchTo('/it/chi-siamo', 'it', 'en'), '/about');
 assert.equal(switchTo('/it/clienti/adr?utm_source=nl', 'it', 'en'), '/customers/adr?utm_source=nl');
+// A research paper in English only: its Italian switch is the Italian Insights
+// index, not the paper's Italian URL, which 404s. A bilingual one switches as usual.
+assert.equal(switchTo('/resources/insights/how-reliable-is-your-skills-data', 'en', 'it'), '/it/risorse/insights');
+assert.equal(switchTo('/resources/insights/beyond-skills', 'en', 'it'), '/it/risorse/insights/beyond-skills');
+for (const w of whitepapers) {
+  if (w.languageAvailability.includes('it')) continue;
+  assert.equal(switchTo(`/resources/insights/${w.slug}`, 'en', 'it'), '/it/risorse/insights', `${w.slug}: IT switch`);
+}
 
 for (const route of routes) {
   for (const locale of ['en', 'it']) {
