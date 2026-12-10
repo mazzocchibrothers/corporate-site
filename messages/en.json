@@ -11702,7 +11702,8 @@
       "newsletter": {
         "heading": "Get new insights in your inbox",
         "body": "Skillvue Insights brings our latest research and case studies to your inbox, once a month.",
-        "formLabel": "Skillvue Insights signup form"
+        "formLabel": "Skillvue Insights signup form",
+        "thanks": "Thanks, you're subscribed."
       },
       "detail": {
         "body": "Insight not found.",

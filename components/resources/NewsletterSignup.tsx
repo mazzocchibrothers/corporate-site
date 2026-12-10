@@ -48,7 +48,9 @@ const FORM_CSS = `
  * error messages are the form's own, edited in HubSpot, in each language. Once
  * it is sent, the form gives way to a one-line thank-you in the ROI form's
  * style; its words are the form's own inline message, read from HubSpot's
- * iframe, so they too are edited in HubSpot.
+ * iframe, so they too are edited in HubSpot. When that text cannot be read or
+ * is empty, the line says the site's own `thanks` from the catalogue instead,
+ * so a sent form never leaves an empty box.
  */
 export function NewsletterSignup() {
   const t = useTranslations('resources.insights.newsletter');
@@ -135,11 +137,11 @@ export function NewsletterSignup() {
             {/* -4px each side: the form's iframe keeps 4px of room for its focus
                 rings, and the fields then line up with the heading. Hidden, not
                 unmounted, once sent: HubSpot owns the nodes inside it. */}
-            <div id={TARGET} ref={ref} className={thanks ? 'hidden' : '-mx-1'} style={{ minHeight: '240px' }} />
-            {thanks && (
+            <div id={TARGET} ref={ref} className={thanks !== null ? 'hidden' : '-mx-1'} style={{ minHeight: '240px' }} />
+            {thanks !== null && (
               <p role="status" data-testid="insights-newsletter-thanks" className="flex items-center gap-3 border-t border-[#121212] pt-5 font-display text-[20px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#121212]">
                 <Check aria-hidden="true" className="h-5 w-5 text-[#16a34a]" />
-                {thanks}
+                {thanks || t('thanks')}
               </p>
             )}
           </div>
