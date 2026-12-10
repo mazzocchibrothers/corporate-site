@@ -200,3 +200,33 @@ export function internalPathIn(routes: RouteLike[], path: string, locale: Locale
 
   return pathname + suffix;
 }
+
+/**
+ * The language switcher's target: the page the visitor is on, in `to`.
+ *
+ * A route with no path in `to` has nothing to switch to, so the visitor goes
+ * to that locale's home. A research paper under the one dynamic route has a
+ * bilingual parent but may itself exist in one language only
+ * (`insightLocales`, from data/whitepapers.ts); then the visitor goes to the
+ * Insights index in `to`. Anything else round-trips through the registry:
+ * back to the internal path, forward into `to`.
+ */
+export function switchTarget(
+  routes: RouteLike[],
+  pathname: string,
+  from: Locale,
+  to: Locale,
+  insightLocales: Record<string, readonly string[]> = {},
+): string {
+  const [prefixed] = pathname.split(/(?=[?#])/);
+  const unprefixed = from === 'en' ? prefixed : prefixed.replace(/^\/it(?=\/|$)/, '') || '/';
+  const route = routeAt(routes, unprefixed, from);
+  if (route && route.paths[to] === undefined) return to === 'en' ? '/' : '/it';
+
+  const internal = internalPathIn(routes, pathname, from);
+  const slug = internal.split(/[?#]/)[0].match(/^\/resources\/insights\/([a-z0-9-]+)\/?$/)?.[1];
+  if (slug && insightLocales[slug] && !insightLocales[slug].includes(to)) {
+    return localizePathIn(routes, '/resources/insights', to);
+  }
+  return localizePathIn(routes, internal, to);
+}
