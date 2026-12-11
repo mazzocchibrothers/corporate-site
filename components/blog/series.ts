@@ -24,6 +24,7 @@ export const SKILLS_DATA_SERIES = {
 // one is adding its id here (and its date to blog.articles.<id>.date).
 const RELEASED: readonly string[] = [
   'types-of-skills-data',
+  'self-assessed-skills-overrate',
 ];
 
 /** False only for a series article that has not been released yet. */
