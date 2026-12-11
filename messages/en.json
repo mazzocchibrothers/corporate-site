@@ -11983,7 +11983,7 @@
       "title": "We define what we measure before anyone is asked a question.",
       "points": [
         "24 soft skills in five groups underpin the 5 lenses we measure",
-        "104 observable and measurable behaviors are associated to the 24 soft skills",
+        "104 observable and measurable behaviours are associated to the 24 soft skills",
         "This framework has been built on top of decades of research (e.g. the Great Eight competency model and O*NET).",
         "All 24 soft skills shown to be distinct from personality."
       ],
@@ -12340,7 +12340,7 @@
         "Each question and model answer is given a confidence score.",
         "This scales to every role and skill, even in the largest organisations."
       ],
-      "windowTitle": "Store Manager",
+      "windowTitle": "Store manager",
       "skillLabel": "Skill",
       "skill": "Cognitive Flexibility",
       "indicatorLabel": "Indicator",
@@ -12558,7 +12558,7 @@
         },
         {
           "q": "Is Skillvue compliant with the EU AI Act?",
-          "a": "Skillvue is classified as a high-risk AI system (Annex III, point 4). We've completed the conformity assessment by internal control (Annex VI) and our signed declarations are available. We track the AI Act timeline, including the Digital Omnibus, and update our documentation as it evolves."
+          "a": "Our system is classified as high-risk under Annex III of the EU AI Act in the area of employment. As a Provider, we have implemented the measures required for high-risk AI systems and continuously monitor developments in the European regulatory framework."
         },
         {
           "q": "Who makes the final decision?",
@@ -12914,7 +12914,7 @@
         },
         {
           "q": "Is Skillvue compliant with the EU AI Act?",
-          "a": "Skillvue is classified as a high-risk AI system (Annex III, point 4). We've completed the conformity assessment by internal control (Annex VI) and our signed declarations are available. We track the AI Act timeline, including the Digital Omnibus, and update our documentation as it evolves."
+          "a": "Our system is classified as high-risk under Annex III of the EU AI Act in the area of employment. As a Provider, we have implemented the measures required for high-risk AI systems and continuously monitor developments in the European regulatory framework."
         },
         {
           "q": "Where is our data stored?",

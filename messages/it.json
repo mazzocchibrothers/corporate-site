@@ -6,7 +6,7 @@
       "solutions": "Soluzioni",
       "customers": "Clienti",
       "resources": "Risorse",
-      "bookDemo": "Prenota una Demo",
+      "bookDemo": "Prenota una demo",
       "menu": "Menu",
       "links": {
         "product": "Prodotto",
@@ -41,17 +41,17 @@
         "product": "Prodotto",
         "science": "Scienza",
         "trust": "Trust",
-        "talentAcquisition": "Hiring",
+        "talentAcquisition": "Selezione",
         "performanceManagement": "Performance Management",
         "learningDevelopment": "Learning & Development",
-        "internalMobility": "Internal Mobility",
+        "internalMobility": "Mobilità Interna",
         "projectResourcing": "Project Resourcing",
         "customers": "Storie di Successo",
         "talentPioneers": "Talent Pioneers",
         "partners": "Partner",
         "blog": "Blog",
         "insights": "Insights",
-        "press": "Press",
+        "press": "Stampa",
         "about": "Chi siamo",
         "careers": "Lavora con noi"
       },
@@ -11867,7 +11867,7 @@
   "science": {
     "hero": {
       "title": "Personalizzato come farebbe un esperto. Scalabile come un software.",
-      "subtitle": "Ogni persona della tua azienda viene valutata in modo oggettivo, rispetto a ciò che richiede il suo ruolo. Il nostro framework si basa su decenni di ricerca ed è confrontato con esperti esterni; i nostri scienziati lo adattano ai tuoi ruoli e il nostro Skill-LLM lo porta in tutta l’organizzazione.",
+      "subtitle": "Il nostro framework si basa su decenni di ricerca ed è confrontato con esperti esterni. I nostri scienziati lo adattano alla tua azienda, e il nostro modello AI lo declina per ogni persona e ogni ruolo.",
       "visual": {
         "windowTitle": "Dalla scienza alle tue persone",
         "science": "La scienza",
@@ -11889,7 +11889,7 @@
     "measure": {
       "eyebrow": "Cosa misuriamo",
       "title": "Non solo competenze:<br></br>cinque lenti su ogni persona.",
-      "body": "Una conversazione con l’AI di circa 20 minuti misura ogni persona rispetto al livello che il suo ruolo richiede.",
+      "body": "Messe insieme, le cinque lenti restituiscono per ogni persona un solo profilo, non cinque punteggi separati.",
       "tabsLabel": "Cinque lenti",
       "figureLabel": "Cinque lenti che si sovrappongono: leadership, competenze di ruolo, potenziale, AI readiness e tratti, che convergono in un unico profilo per persona",
       "profile": [
@@ -11959,7 +11959,7 @@
         },
         "simoneTavolucci": {
           "name": "Dott. Simone Tavolucci, PhD",
-          "role": "Psicologo del lavoro"
+          "role": "People Scientist"
         },
         "wamiqRaza": {
           "name": "Wamiq Raza",
@@ -12340,7 +12340,7 @@
         "A ogni domanda e risposta modello viene assegnato un punteggio di confidenza.",
         "Il processo si estende a ogni ruolo e competenza, anche nelle organizzazioni più grandi."
       ],
-      "windowTitle": "Store Manager",
+      "windowTitle": "Store manager",
       "skillLabel": "Competenza",
       "skill": "Flessibilità cognitiva",
       "indicatorLabel": "Indicatore",
@@ -12389,7 +12389,7 @@
       "question": "Raccontami di una volta in cui un cliente era arrabbiato per qualcosa che non dipendeva da te. Cosa hai fatto?",
       "followNote": "Risposta troppo breve · domanda di approfondimento",
       "followUp": "Grazie. Cosa hai detto concretamente al cliente, e cosa è successo dopo?",
-      "behavioursLabel": "Comportamenti rilevati · Problem Solving",
+      "behavioursLabel": "Comportamenti rilevati · Problem solving",
       "behaviours": [
         {
           "name": "Valutare le informazioni",
@@ -12419,7 +12419,7 @@
         "Così qualsiasi punteggio può essere spiegato al dipendente, alle rappresentanze dei lavoratori o a un’autorità di vigilanza."
       ],
       "windowTitle": "Scheda di valutazione · esempio illustrativo",
-      "skill": "Problem Solving",
+      "skill": "Problem solving",
       "badge": "4/5 · Competente",
       "low": "1 · Insoddisfacente",
       "high": "5 · Eccellente",
@@ -12501,7 +12501,7 @@
         "legend": {
           "score": "Punteggio",
           "required": "Livello richiesto",
-          "gap": "Distanza"
+          "gap": "Gap"
         },
         "skill": "Leadership",
         "skillType": "Soft skill",
