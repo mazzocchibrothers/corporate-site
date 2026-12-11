@@ -9,7 +9,7 @@ import Navbar from '@/components/landing/Navbar';
 import { ArrowRight } from 'lucide-react';
 import { whitepapers } from '@/data/whitepapers';
 import { onepagers } from '@/data/onepagers';
-import { localizePath } from '@/i18n/routes';
+import { href, localizePath } from '@/i18n/routes';
 import Link from 'next/link';
 import { HeroCopy } from '@/components/ui/hero-copy';
 import ClosingBanner from '@/components/shared/ClosingBanner';
@@ -32,6 +32,8 @@ type Entry = {
   copy: string;
   /** A PDF to open in a new tab; absent for a research paper, which has a page. */
   file?: { en: string; it?: string };
+  /** Route id of a landing page the card opens instead of a PDF. */
+  page?: string;
 };
 
 const entriesFor = (lang: string): Entry[] => newestFirst([
@@ -40,7 +42,7 @@ const entriesFor = (lang: string): Entry[] => newestFirst([
     .map(w => ({ ...w, copy: `items.${w.slug}` })),
   ...onepagers
     .filter(o => o.published)
-    .map(o => ({ ...o, copy: `onePagers.${o.slug}`, file: { en: o.fileUrlEN, it: o.fileUrlIT } })),
+    .map(o => ({ ...o, copy: `onePagers.${o.slug}`, file: o.page || !o.fileUrlEN ? undefined : { en: o.fileUrlEN, it: o.fileUrlIT } })),
 ]);
 
 const LABEL_KEYS: Record<Dimension, { label: string; all: string; option: string }> = {
@@ -84,9 +86,13 @@ export default function InsightsPage() {
   );
 
   const renderCard = (e: Entry, i: number) => {
-    const link = e.file
-      ? { as: 'a' as const, href: lang === 'it' && e.file.it ? e.file.it : e.file.en, target: '_blank', rel: 'noopener noreferrer' }
-      : { as: Link, href: localizePath(`/resources/insights/${e.slug}`, lang), prefetch: false };
+    // A landing page opens in the same tab, in the visitor's language when it
+    // has one (href() falls back to English).
+    const link = e.page
+      ? { as: 'a' as const, href: href(e.page, lang) }
+      : e.file
+        ? { as: 'a' as const, href: lang === 'it' && e.file.it ? e.file.it : e.file.en, target: '_blank', rel: 'noopener noreferrer' }
+        : { as: Link, href: localizePath(`/resources/insights/${e.slug}`, lang), prefetch: false };
     return (
       <Reveal
         y={20}

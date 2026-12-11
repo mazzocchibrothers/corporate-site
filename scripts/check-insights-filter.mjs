@@ -24,8 +24,8 @@ assert.deepEqual(
 );
 assert.ok(whitepapers.every(w => w.languageAvailability.includes('en')), 'every research paper is in English');
 
-assert.equal(entries.length, 16, 'sixteen insights in English');
-assert.equal(entries.filter(e => !EN_ONLY.includes(e.slug)).length, 15, 'fifteen in Italian');
+assert.equal(entries.length, 17, 'seventeen insights in English');
+assert.equal(entries.filter(e => !EN_ONLY.includes(e.slug)).length, 16, 'sixteen in Italian');
 
 // Every tag is a known id.
 for (const e of entries) {
@@ -37,14 +37,14 @@ for (const e of entries) {
 
 // The counts with no other filter active, in English.
 const EXPECTED = {
-  type: { caseStudy: 1, onePager: 3, research: 12 },
+  type: { caseStudy: 2, onePager: 3, research: 12 },
   industry: {
-    cosmeticsBeauty: 2, fashionLuxury: 4, financialServices: 1, pharmaceuticals: 2,
+    cosmeticsBeauty: 2, fashionLuxury: 4, financialServices: 2, pharmaceuticals: 2,
     professionalServices: 1, retail: 2, telecommunications: 2, crossIndustry: 3,
   },
   usecase: {
-    hiring: 7, internalMobility: 3, learningDevelopment: 6, succession: 4,
-    retention: 1, workforcePlanning: 2, compliance: 5,
+    hiring: 7, internalMobility: 3, learningDevelopment: 7, succession: 4,
+    retention: 1, workforcePlanning: 3, compliance: 5,
   },
 };
 for (const d of DIMENSIONS) {
@@ -87,7 +87,7 @@ assert.deepEqual(
 );
 
 // The newest is first.
-assert.equal(entries[0].slug, 'how-reliable-is-your-skills-data');
+assert.equal(entries[0].slug, 'insurance-customer-story');
 for (let i = 1; i < entries.length; i++) {
   assert.ok(entries[i - 1].publishDate >= entries[i].publishDate, 'newest first');
 }
