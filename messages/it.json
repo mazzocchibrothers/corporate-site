@@ -11866,19 +11866,18 @@
   },
   "science": {
     "hero": {
-      "title": "Personalizzato come un assessment di esperti.<br></br>Scalabile come un software.",
+      "title": "Personalizzato come farebbe un esperto.<br></br>Scalabile come un software.",
       "subtitle": "Ogni persona della tua azienda viene valutata in modo oggettivo, rispetto a ciò che richiede il suo ruolo. Il nostro framework si basa su decenni di ricerca ed è confrontato con esperti esterni; i nostri scienziati lo adattano ai tuoi ruoli e il nostro Skill-LLM lo porta in tutta l’organizzazione.",
       "visual": {
         "windowTitle": "Dalla scienza alle tue persone",
         "science": "La scienza",
-        "note": "104 indicatori comportamentali, basati su decenni di ricerca.",
+        "note": "24 soft skill · 104 indicatori comportamentali · confrontato con esperti esterni",
         "roles": "I tuoi ruoli",
-        "model": "Modello di competenze",
-        "profile": "Profilo della persona · esempio illustrativo",
+        "model": "Competenze",
+        "profile": "Skill valutate · esempio illustrativo",
         "measured": "Livello misurato",
         "needed": "Livello richiesto",
         "gap": "Gap",
-        "footer": "24 soft skill · 104 indicatori comportamentali · confrontato con esperti esterni",
         "fit": "{count} di 5 competenze al livello richiesto",
         "roleNames": [
           "Store manager",

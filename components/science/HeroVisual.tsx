@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Window } from '@/components/assess/visuals/frame';
-import { CARD_BG, Check, GAP, SHADES, WindowFoot } from '@/components/science/parts';
+import { CARD_BG, Check, GAP, SHADES } from '@/components/science/parts';
 
 type Group = { label: string; skills: { name: string }[] };
 
@@ -134,7 +134,7 @@ export function HeroVisual() {
               </span>
             </div>
           </div>
-          <p className="type-body-sm px-3 text-[#4B4B4B]">{t('note')}</p>
+          <p className="type-body-sm px-3 text-[#707070]">{t('note')}</p>
         </div>
 
         {/* Your roles, and the chosen role's competency model */}
@@ -217,9 +217,6 @@ export function HeroVisual() {
           </div>
         </div>
       </div>
-      <WindowFoot>
-        <span className="type-caption font-medium text-[#121212]">{t('footer')}</span>
-      </WindowFoot>
     </Window>
     </div>
   );

@@ -11871,14 +11871,13 @@
       "visual": {
         "windowTitle": "From science to your people",
         "science": "The science",
-        "note": "104 behavioural indicators, built on decades of research.",
+        "note": "24 soft skills · 104 behavioural indicators · benchmarked against external experts",
         "roles": "Your roles",
-        "model": "Competency model",
-        "profile": "Person profile · illustrative example",
+        "model": "Skills profile",
+        "profile": "Assessed skills · illustrative example",
         "measured": "Measured level",
         "needed": "Proficiency needed",
         "gap": "Gap",
-        "footer": "24 soft skills · 104 behavioural indicators · benchmarked against external experts",
         "fit": "{count} of 5 skills at the required level",
         "roleNames": [
           "Store manager",
