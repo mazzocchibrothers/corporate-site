@@ -11817,6 +11817,12 @@
       "heading2": "Want to see how this applies to your company?",
       "body2": "Book a demo and we'll show you Skillvue working on your own roles and talent decisions.",
       "cta2": "Book a demo",
+      "newsletter": {
+        "heading": "Get new insights in your inbox",
+        "body": "Skillvue Insights brings our latest research and case studies to your inbox, once a month.",
+        "formLabel": "Skillvue Insights signup form",
+        "thanks": "Thanks, you're subscribed."
+      },
       "detail": {
         "body": "Insight not found.",
         "cta": "Back to Insights",
