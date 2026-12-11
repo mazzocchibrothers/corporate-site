@@ -11865,150 +11865,740 @@
     }
   },
   "science": {
-    "methodologyLifecycle": {
-      "steps": {
-        "defineConstructs": {
-          "title": "Define constructs",
-          "desc": "Identify what to measure, grounded in I-O psychology research and the client's competency model."
-        },
-        "designVerificationItems": {
-          "title": "Design verification items",
-          "desc": "AI generates deeply contextualized items; format, scale, and scoring model selected based on psychometric best practice."
-        },
-        "expertValidation": {
-          "title": "Expert validation",
-          "desc": "Human-in-the-loop validation by subject-matter experts and psychometricians. Calibration against proprietary benchmark data."
-        },
-        "pilotRefine": {
-          "title": "Pilot and refine",
-          "desc": "Items tested with real participants, analyzed for reliability, discrimination, and fairness. Bias evaluation across demographics."
-        },
-        "deployScale": {
-          "title": "Deploy at scale",
-          "desc": "Verifications delivered via web, WhatsApp, Teams, Slack — in 50+ languages with consistent measurement quality."
-        },
-        "scoreExplainability": {
-          "title": "Score with explainability",
-          "desc": "Every response scored with transparent evidence: answer, justification, and behavioral anchor. AI recommends; humans decide."
-        },
-        "monitorEvolve": {
-          "title": "Monitor and evolve",
-          "desc": "Continuous item analysis, reliability tracking, and construct stability monitoring as populations and roles change over time."
-        }
-      },
-      "principles": {
-        "betterEvidence": {
-          "title": "Better evidence",
-          "desc": "AI unlocks richer, more direct evidence of skill through realistic scenarios, interactive tasks, and multiple response modalities that reflect how work is actually done."
-        },
-        "rigorScale": {
-          "title": "Rigor at scale",
-          "desc": "We embed verification science into the product so rigor scales with the system. Clear constructs, evidence-centered design, and governed scoring prevent AI from introducing noise."
-        },
-        "continuousEvolution": {
-          "title": "Continuous evolution",
-          "desc": "Because skills and roles evolve quickly, measurement must evolve with them. Continuous monitoring and scientist-led iteration keep signals accurate and defensible."
-        }
-      },
-      "heading": "A <span>rigorous</span>, end-to-end verification lifecycle",
-      "text": "Step"
-    },
-    "responsibleAI": {
-      "pillars": {
-        "transparentScoring": {
-          "title": "Transparent scoring",
-          "desc": "Every score comes with an explanation: what was measured, how it was scored, and what evidence supports it."
-        },
-        "humanOversight": {
-          "title": "Human oversight",
-          "desc": "AI recommends; humans decide. HR teams can edit, override, and make the final call on every verification."
-        },
-        "continuousMonitoring": {
-          "title": "Continuous monitoring",
-          "desc": "Drift checks, stability reviews, and scoring audits detect changes before they affect results."
-        },
-        "regulatoryCompliance": {
-          "title": "Regulatory compliance",
-          "desc": "Built from the ground up for GDPR, EU AI Act, ISO 27001, and SOC 2. Auditable by design."
-        }
-      },
-      "faqs": {
-        "howDoesSkillvue": {
-          "q": "How does Skillvue ensure verification validity?",
-          "a": "Every verification is built on validated I-O psychology constructs, reviewed by subject-matter experts, piloted with real participants, and continuously monitored for reliability and fairness. We publish internal validity reports for every deployment."
-        },
-        "whatRoleDoes": {
-          "q": "What role does AI play in verification design and scoring?",
-          "a": "AI generates contextualized verification items, scores responses with transparent evidence, and surfaces patterns at scale. But every AI output is governed by psychometric constraints and subject to human review."
-        },
-        "howDoesSkillvue2": {
-          "q": "How does Skillvue handle bias in verifications?",
-          "a": "Bias evaluation is embedded at every stage: item design, pilot testing, scoring validation, and ongoing monitoring. We test for differential item functioning across demographics and adjust items that show systematic bias."
-        },
-        "whatLanguagesSupported": {
-          "q": "What languages are supported?",
-          "a": "Skillvue verifications are available in 50+ languages, with cultural adaptation built into the item design process to ensure measurement consistency across regions."
-        },
-        "howDoesSkillvue3": {
-          "q": "How does Skillvue comply with the EU AI Act?",
-          "a": "Skillvue is designed from the ground up for EU AI Act compliance: transparent scoring, human oversight, continuous monitoring, and full auditability. We maintain documentation and governance processes that meet high-risk AI system requirements."
-        },
-        "canVerificationsCustomized": {
-          "q": "Can verifications be customized to our competency framework?",
-          "a": "Yes. Every deployment starts with your competency model. We map your framework to validated constructs, generate contextualized items, and validate them against your population before going live."
-        }
-      },
-      "heading": "<span>Responsible AI</span> built for high-stakes talent decisions",
-      "heading2": "Frequently asked <span>questions</span>"
-    },
-    "cta": {
-      "heading": "Science-backed talent intelligence. <span>See it in action.</span>",
-      "text": "Ready to explore",
-      "heading2": "Book a Demo",
-      "body": "See how science translates into better talent decisions",
-      "cta": "Book a Demo"
-    },
     "hero": {
-      "heading": "<span>Science</span> you can stake<br></br>talent decisions on.",
-      "cta": "Book a Demo",
-      "body": "Measuring people is hard. To make talent decisions you can trust, accuracy and reliability aren't optional. Skillvue is built on I/O psychology and psychometrics, ensuring every data point holds up to scrutiny."
-    },
-    "team": {
-      "members": {
-        "seniorMachineLearning": {
-          "role": "Senior Machine Learning Engineer"
-        },
-        "peopleScientist": {
-          "role": "People Scientist"
-        },
-        "machineLearningEngineer": {
-          "role": "Machine Learning Engineer"
-        },
-        "peopleScientist2": {
-          "role": "People Scientist"
-        }
-      },
-      "heading": "The <span>team</span> behind the science",
-      "body": "External collaborators from academic, HR consulting and corporate world",
-      "lead": {
-        "role": "Head of AI & Science",
-        "bio": "Computational psychologist with double Ph.D. degrees and hands-on experience in Machine Learning and AI-based verification. His interdisciplinary background brings a unique perspective to the verification field, combining psychological knowledge with advanced AI and machine learning techniques. At Skillvue, he leads the AI & Science team, innovating, validating and implementing new competency verification models built on the latest technologies."
+      "title": "Personalised like an expert.<br></br>Scaled like software.",
+      "subtitle": "Skillvue assessment framework is built on decades of research and benchmarked against external experts. Our scientists tailor it to your company, and our AI model delivers it to every person, against their own role.",
+      "visual": {
+        "windowTitle": "From science to your people",
+        "science": "The science",
+        "count": "24",
+        "unit": "soft skills",
+        "note": "104 behavioural indicators, built on decades of research.",
+        "roles": "Your roles",
+        "model": "Competency model",
+        "profile": "Person profile · illustrative example",
+        "measured": "Measured level",
+        "needed": "Proficiency needed",
+        "gap": "Gap",
+        "footer": "24 soft skills · 104 behavioural indicators · benchmarked against external experts",
+        "fit": "{count} of 5 skills at the required level",
+        "roleNames": [
+          "Store manager",
+          "Account executive",
+          "Engineering lead"
+        ]
       }
     },
-    "scientificPillars": {
-      "pillars": {
-        "iOPsychology": {
-          "title": "I-O Psychology",
-          "subtitle": "Defining what to measure and why it matters",
-          "desc": "I/O psychology grounds our platform in decades of research on human performance at work, ensuring we map the right skills, select the right constructs, and use the right mix of verification types for each talent decision."
+    "measure": {
+      "eyebrow": "What we measure",
+      "title": "Not just skills:<br></br>five lenses on every person.",
+      "body": "Read together, the five lenses give each person one profile, not five separate scores.",
+      "tabsLabel": "Five lenses",
+      "figureLabel": "Five overlapping lenses: leadership, role skills, potential, AI readiness and traits, crossing into one profile per person",
+      "profile": [
+        "One",
+        "profile"
+      ],
+      "lenses": [
+        {
+          "name": "Leadership",
+          "headline": "How people lead others and the business",
+          "summary": "Vision · developing others · influence · decisiveness"
         },
-        "psychometrics": {
-          "title": "Psychometrics",
-          "subtitle": "Defining how to measure it right",
-          "desc": "Psychometrics governs the design of every verification we build: which format, which scale, which scoring model. The goal is simple: maximize accuracy, minimize noise, and make sure results mean what they claim to mean."
+        {
+          "name": "Role skills",
+          "headline": "What the role needs to get done",
+          "summary": "24 soft skills · hard skills by rubric · technical skills"
+        },
+        {
+          "name": "Potential",
+          "headline": "How far and how fast people can grow",
+          "summary": "Creativity · learning agility · motivation"
+        },
+        {
+          "name": "AI readiness",
+          "headline": "Who is ready to work with AI, and where",
+          "summary": "AI literacy · role-specific AI use · automate or augment"
+        },
+        {
+          "name": "Traits",
+          "headline": "The working style behind performance",
+          "summary": "Resilience · adaptability · working style"
         }
+      ]
+    },
+    "team": {
+      "eyebrow": "The team behind our science",
+      "title": "Our scientists work side by side with you to make the science fit.",
+      "lead": {
+        "name": "Tony Lee, Ph.D.",
+        "role": "Head of AI & Science",
+        "bio": "Computational psychologist with two PhDs and hands-on experience in machine learning and AI-based assessment. He brings psychology and AI together to measure what people can really do. At Skillvue, he leads the AI & Science team that builds and validates our competency models."
       },
-      "heading": "Two disciplines, <span>one standard of rigor</span>"
+      "members": {
+        "adrianoRusso": {
+          "name": "Adriano Russo",
+          "role": "People Scientist"
+        },
+        "graziaPiaPalmiotti": {
+          "name": "Grazia Pia Palmiotti, Ph.D.",
+          "role": "People Scientist"
+        },
+        "ismailTatlici": {
+          "name": "Ismail Tatlici",
+          "role": "AI Engineer"
+        },
+        "jatinBabbar": {
+          "name": "Jatin Babbar",
+          "role": "Lead AI Engineer"
+        },
+        "lucaSbrollini": {
+          "name": "Luca Sbrollini",
+          "role": "Lead People Scientist"
+        },
+        "serenaDolfi": {
+          "name": "Serena Dolfi, Ph.D.",
+          "role": "People Scientist"
+        },
+        "simoneTavolucci": {
+          "name": "Simone Tavolucci, Ph.D.",
+          "role": "Organisational Psychologist"
+        },
+        "wamiqRaza": {
+          "name": "Wamiq Raza",
+          "role": "AI Engineer"
+        }
+      }
+    },
+    "methodology": {
+      "navLabel": "Methodology",
+      "steps": {
+        "define": "Research",
+        "train": "Train",
+        "contextualise": "Personalise",
+        "generate": "Generate",
+        "score": "Score",
+        "explain": "Explain"
+      }
+    },
+    "define": {
+      "eyebrow": "The Skillvue soft skills framework",
+      "title": "We define what we measure before anyone is asked a question.",
+      "points": [
+        "24 soft skills in five groups underpin the 5 lenses we measure",
+        "104 observable and measurable behaviors are associated to the 24 soft skills",
+        "This framework has been built on top of decades of research (e.g. the Great Eight competency model and O*NET).",
+        "All 24 soft skills shown to be distinct from personality."
+      ],
+      "quote": "“You can't see problem solving, but you can see someone analyse data and link it to the problem.”",
+      "explorer": {
+        "windowTitle": "The Skillvue soft skills framework",
+        "groups": "Groups",
+        "skills": "Soft skills",
+        "definition": "Definition",
+        "behaviours": "Observable behaviours",
+        "footer": "24 soft skills in five groups · 104 behavioural indicators",
+        "groupsAria": "Soft skill groups"
+      }
+    },
+    "framework": {
+      "groups": [
+        {
+          "label": "Task Delivery",
+          "skills": [
+            {
+              "name": "Achieving Goals",
+              "def": "Setting, pursuing, and attaining personal/work objectives through focused effort, learning, and persistence.",
+              "beh": [
+                "Working with Enthusiasm",
+                "Pursuing Self-Development",
+                "Demonstrating Ambition"
+              ]
+            },
+            {
+              "name": "Delivering Results",
+              "def": "Ensuring outputs meet required standards and are delivered on time through systematic work and quality control.",
+              "beh": [
+                "Focusing on Customers",
+                "Setting Quality Standards",
+                "Working Systematically",
+                "Maintaining Quality Processes",
+                "Maintaining Productivity"
+              ]
+            },
+            {
+              "name": "Thinking Strategically",
+              "def": "Developing high-level plans and conceptual frameworks that align resources, capabilities, and environmental analysis to achieve long-term objectives.",
+              "beh": [
+                "Anticipating Development",
+                "Aligning Strategies",
+                "Setting Visions",
+                "Validating Strategies"
+              ]
+            },
+            {
+              "name": "Upholding Compliance",
+              "def": "Complying reliably with directions, standard operating procedures, schedules, and legal/safety requirements.",
+              "beh": [
+                "Following Directions",
+                "Following Procedures",
+                "Maintaining Attendance",
+                "Demonstrating Commitment",
+                "Showing Safety Awareness",
+                "Complying with Legal Obligations"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Relational & Communicative",
+          "skills": [
+            {
+              "name": "Building Relations",
+              "def": "Establishing and maintaining positive interpersonal connections across contexts to create mutual support, access resources, and facilitate collaboration.",
+              "beh": [
+                "Building Relationship",
+                "Developing Network",
+                "Relating Across Levels"
+              ]
+            },
+            {
+              "name": "Influencing Opinion",
+              "def": "Shaping others’ attitudes, beliefs, or behaviours through strategic communication, framing, emotional appeal.",
+              "beh": [
+                "Making an Impact",
+                "Framing Conversations",
+                "Appealing to Emotions"
+              ]
+            },
+            {
+              "name": "Organising & Planning",
+              "def": "Establishing objectives, developing schedules, prioritising tasks, and arranging resources to achieve goals efficiently.",
+              "beh": [
+                "Setting Objectives",
+                "Developing Plans",
+                "Managing Projects",
+                "Managing Time",
+                "Managing Resources",
+                "Monitoring Progress"
+              ]
+            },
+            {
+              "name": "Presenting",
+              "def": "Conveying information clearly and compellingly to individuals or groups; adapting style and medium to audience needs.",
+              "beh": [
+                "Speaking Fluently",
+                "Explaining Concepts",
+                "Articulating Key Points",
+                "Speaking Publicly",
+                "Projecting Credibility",
+                "Responding to Audience"
+              ]
+            },
+            {
+              "name": "Reporting",
+              "def": "Producing written materials that accurately convey information, arguments, and narratives tailored to audience needs and purpose.",
+              "beh": [
+                "Writing Accurately",
+                "Writing Clearly",
+                "Writing Expressively",
+                "Targeting Communication"
+              ]
+            },
+            {
+              "name": "Taking Action",
+              "def": "Translating decisions into rapid, responsible action.",
+              "beh": [
+                "Executing Plans",
+                "Acting with Confidence",
+                "Acting on Own Initiative"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Developmental & Adaptive",
+          "skills": [
+            {
+              "name": "Leading",
+              "def": "Direct, coordinate, and decide to achieve organisational goals.",
+              "beh": [
+                "Coordinating Action",
+                "Delegating",
+                "Making Decisions",
+                "Taking Responsibility",
+                "Showing Cross-Functional Awareness"
+              ]
+            },
+            {
+              "name": "Negotiating",
+              "def": "Reaching mutually acceptable agreements through trade-offs, bargaining, and problem-solving.",
+              "beh": [
+                "Promoting Ideas",
+                "Gaining Agreement",
+                "Managing Politics"
+              ]
+            },
+            {
+              "name": "Problem Solving",
+              "def": "Critically examining information to test assumptions, evaluate options, generate solutions, and make reasoned judgements.",
+              "beh": [
+                "Evaluating Information",
+                "Testing Assumptions",
+                "Producing Solutions",
+                "Making Judgements",
+                "Demonstrating Systems Thinking"
+              ]
+            },
+            {
+              "name": "Learning Plasticity",
+              "def": "The ability to acquire, organise, and apply new knowledge or skills to improve performance and inform decisions.",
+              "beh": [
+                "Learning Quickly",
+                "Accepting New Ideas",
+                "Thinking Quickly",
+                "Supporting Organisational Learning",
+                "Managing Knowledge"
+              ]
+            },
+            {
+              "name": "Focusing on Others",
+              "def": "Understand and consider the position of colleagues or stakeholders in a constructive and altruist manner.",
+              "beh": [
+                "Understanding Others",
+                "Listening to Others",
+                "Consulting Others",
+                "Supporting Others",
+                "Caring for Others"
+              ]
+            },
+            {
+              "name": "Resilience",
+              "def": "Managing stressors, maintaining emotional control, and recovering from obstacles while preserving productivity and relationships.",
+              "beh": [
+                "Coping with Pressure",
+                "Balancing Work-Life",
+                "Maintaining Positivity"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Reflective & Ethical",
+          "skills": [
+            {
+              "name": "Emotional Intelligence",
+              "def": "Expressing and controlling emotions according to the circumstances to reflect professionalism.",
+              "beh": [
+                "Showing Consideration",
+                "Showing Empathy",
+                "Stabilising Emotion",
+                "Tolerating Criticism",
+                "Managing Conflict"
+              ]
+            },
+            {
+              "name": "Teamwork",
+              "def": "Collaborate effectively with colleagues, stakeholders, and team members by adapting behaviour and fostering a positive team climate.",
+              "beh": [
+                "Communicating Proactively",
+                "Adapting to Team",
+                "Enhancing Team Spirit",
+                "Recognising Contributions",
+                "Developing Self-knowledge"
+              ]
+            },
+            {
+              "name": "Mentoring",
+              "def": "Oversee, develop and motivate others to achieve organisational goals.",
+              "beh": [
+                "Supervising Behaviour",
+                "Coaching",
+                "Empowering Staff",
+                "Motivating Staff",
+                "Developing Staff",
+                "Identifying Talent"
+              ]
+            },
+            {
+              "name": "Cognitive Flexibility",
+              "def": "Adjusting thoughts, behaviours, and interpersonal approaches to align with new conditions, ideas, or cultural contexts.",
+              "beh": [
+                "Adapting Situations",
+                "Gathering Information",
+                "Adapting Interpersonal Style",
+                "Showing Cultural Awareness",
+                "Managing Ambiguity"
+              ]
+            },
+            {
+              "name": "Demonstrating Expertise",
+              "def": "Using and developing domain-specific knowledge, physical skills, or technological tools to perform tasks efficiently.",
+              "beh": [
+                "Applying Technical Expertise",
+                "Developing Technical Expertise",
+                "Using Technology"
+              ]
+            },
+            {
+              "name": "Demonstrating Acumen",
+              "def": "Identifying and exploiting commercial opportunities, maintaining market awareness, and managing financial and organisational levers to create value.",
+              "beh": [
+                "Monitoring Markets",
+                "Identifying Opportunities",
+                "Anticipating Trends",
+                "Controlling Costs"
+              ]
+            },
+            {
+              "name": "Valuing Ethics",
+              "def": "Acting consistently with ethical standards, organisational values, and social responsibility, and promoting diversity and sustainability.",
+              "beh": [
+                "Upholding Ethical Values",
+                "Acting with Integrity",
+                "Valuing Diversity",
+                "Maintaining Social Responsibility"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Innovative",
+          "skills": [
+            {
+              "name": "Creating",
+              "def": "Forming novel and valuable ideas or works using one's imagination in order to generate new solutions to problems.",
+              "beh": [
+                "Developing Novel Solutions",
+                "Introducing Change",
+                "Thinking Unconventionally"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "train": {
+      "eyebrow": "Proprietary model",
+      "title": "Not a generic chatbot. Skill-LLM is our model, trained for one job: assessment.",
+      "points": [
+        "Built on a base large language model and fine-tuned on Skillvue's own curated dataset of expert-rated answers.",
+        "<b>How it is checked:</b> after fine-tuning, a threat analysis for bias, fairness and resistance to manipulation attempts; and its scores closely track external experts.",
+        "<b>Data use:</b> trained only on Skillvue's own curated data, never on client data."
+      ],
+      "windowTitle": "Skill-LLM",
+      "pipeline": [
+        "Curated expert-rated data",
+        "Fine-tuning on a base model",
+        "Threat analysis and check against external experts",
+        "Deployed",
+        "Monitored"
+      ],
+      "does": {
+        "title": "What AI does",
+        "items": [
+          "Runs the conversation",
+          "Applies the rules"
+        ]
+      },
+      "never": {
+        "title": "What it never does",
+        "items": [
+          "Invent what is scored",
+          "Make the decision"
+        ]
+      }
+    },
+    "contextualise": {
+      "eyebrow": "How we personalise",
+      "title": "Your words, our measure.",
+      "points": [
+        "Each client's competency model is mapped onto the framework, so assessments use the company's own language.",
+        "Questions are about the person's real role and experience, not generic scenarios.",
+        "The measure underneath stays the same, so scores compare across roles and regions.",
+        "<b>Technical skills:</b> role-specific questions, cases and scoring guides built from the company's own documents."
+      ],
+      "windowTitle": "Your competency model, mapped onto ours",
+      "clientLabel": "Client competency model",
+      "frameworkLabel": "Skillvue framework",
+      "client": [
+        "Customer first",
+        "People leadership",
+        "Gets results"
+      ],
+      "skills": [
+        "Leading",
+        "Focusing on Others",
+        "Delivering Results"
+      ],
+      "footer": "24 soft skills · 104 behavioural indicators",
+      "chosen": "Mapping chosen by HR"
+    },
+    "generate": {
+      "eyebrow": "How we generate",
+      "title": "Questions perfectly personalised for the role, with the model answer built in.",
+      "points": [
+        "Questions are generated for each of a client's roles, so they reflect the person's real work.",
+        "Each question comes with a model answer and a 1–5 rubric that describes each proficiency level.",
+        "Each question and model answer is given a confidence score.",
+        "This scales to every role and skill, even in the largest organisations."
+      ],
+      "windowTitle": "Store Manager",
+      "skillLabel": "Skill",
+      "skill": "Cognitive Flexibility",
+      "indicatorLabel": "Indicator",
+      "indicator": "Managing Ambiguity",
+      "questionLabel": "Question",
+      "question": "Your store is launching a new product line, but the supplier hasn't confirmed delivery dates. How would you plan the first two weeks?",
+      "answerLabel": "Model answer",
+      "answer": "I'd plan around the stock we know we have and list what is still unknown. I'd set a working date, share the risk with my area manager and prepare a fallback display. Once the dates are confirmed, I'd adjust staffing and tell the team what changed and why.",
+      "levelsLabel": "Proficiency levels",
+      "levels": [
+        {
+          "name": "Unsatisfactory",
+          "desc": "Requires exact instructions and delays action when information is incomplete, preferring certainty before proceeding."
+        },
+        {
+          "name": "Limited",
+          "desc": "Begins with limited information but frequently pauses for confirmation, struggling when priorities shift."
+        },
+        {
+          "name": "Acceptable",
+          "desc": "Makes sensible assumptions to move forward and documents them, adjusts plans as clarity emerges."
+        },
+        {
+          "name": "Proficient",
+          "desc": "Defines practical next steps from incomplete data, communicates risks clearly, and adapts fluidly as situations evolve."
+        },
+        {
+          "name": "Excellent",
+          "desc": "Leads through uncertainty by framing problems, setting hypotheses, piloting options, and guiding others confidently despite unclear outcomes."
+        }
+      ],
+      "confidenceLabel": "Confidence score",
+      "confidence": "4/5"
+    },
+    "score": {
+      "eyebrow": "How we score",
+      "title": "From answer to score, step by step.",
+      "points": [
+        "Answers are scored against fixed, anchored rules for each behaviour, never keywords, length or speaking style.",
+        "Only the content of what people say is scored, never voice, face or accent.",
+        "Answers that only repeat the soft skill's name or definition get the lowest score.",
+        "An answer polished by AI won't earn a high score on its own. Personalised, skill-related behaviours, judged against validated rules, are what count.",
+        "Each company sets the level a role needs; the score shows the gap to it."
+      ],
+      "windowTitle": "Worked example",
+      "question": "Tell me about a time a customer was angry about something that wasn't your fault. What did you do?",
+      "followNote": "Answer too short · following up",
+      "followUp": "Thanks. What did you actually say to the customer, and what happened next?",
+      "behavioursLabel": "Behaviours spotted · Problem Solving",
+      "behaviours": [
+        {
+          "name": "Evaluating Information",
+          "desc": "Breaking down data and sources, assessing validity and relevance, and synthesising findings."
+        },
+        {
+          "name": "Producing Solutions",
+          "desc": "Generating practical, evidence-based options and implementation steps to resolve problems."
+        },
+        {
+          "name": "Making Judgements",
+          "desc": "Weighing evidence, trade-offs, and uncertainties to arrive at defensible conclusions."
+        }
+      ],
+      "scoreLabel": "Score",
+      "level": "Proficient",
+      "value": "4/5",
+      "low": "1 · Unsatisfactory",
+      "high": "5 · Excellent"
+    },
+    "explain": {
+      "eyebrow": "Fully explainable",
+      "title": "Every score shows its working.",
+      "points": [
+        "Each score comes with its written reasoning and the exact part of the answer it rests on.",
+        "Managers make the decisions; AI-evaluated scores inform them.",
+        "So any score can be explained to the employee, the works council or a regulator."
+      ],
+      "windowTitle": "Score card · illustrative example",
+      "skill": "Problem Solving",
+      "badge": "4/5 · Proficient",
+      "low": "1 · Unsatisfactory",
+      "high": "5 · Excellent",
+      "rationale": "Rationale",
+      "reasons": [
+        "<b>Evaluating Information:</b> checked the order and the courier tracking before replying, and found the cause of the delay.",
+        "<b>Producing Solutions:</b> offered a concrete fix, a new delivery slot with tracking, and followed up the next day."
+      ],
+      "verdict": "Proficient, not Excellent: the answer solves this case but does not say how to stop it happening again.",
+      "evidenceLabel": "Evidence from the answer",
+      "evidence": [
+        "The order was three days late and the customer was shouting at the till.",
+        "I asked for the order number and checked the tracking: the courier had missed the delivery slot.",
+        "I explained what had happened without blaming anyone,",
+        "then booked a new delivery for the next morning and gave him the tracking link.",
+        "I called him the next day to check it had arrived."
+      ]
+    },
+    "proofs": {
+      "eyebrow": "Our proofs",
+      "title": "Proven three times: in the research, in our benchmark against external experts, and on our clients' scores",
+      "p1": {
+        "label": "Proof 1",
+        "title": "Built on decades of research",
+        "lead": "We didn't invent the soft skills; we started from the most tested competency research there is.",
+        "windowTitle": "Research foundations",
+        "refs": [
+          "Great Eight competency model",
+          "O*NET"
+        ],
+        "framework": "Skillvue framework",
+        "skills": "24 soft skills"
+      },
+      "p2": {
+        "label": "Proof 2",
+        "title": "Benchmarked against external experts",
+        "lead": "We tested the framework and the scoring on real people against external experts, and the results are statistically significant.",
+        "points": [
+          "24 empirically confirmed soft skills; distinct from Big Five personality traits (discriminant validity).",
+          "AI scores closely track external experts: mean convergent correlation 0.81, with agreement (ICC) of 0.74–0.83 in four of five domains.",
+          "The experts are external, not Skillvue staff: specialists in HR or psychology.",
+          "Rubric-gaming tests: answers that only repeat the scoring guide score lowest.",
+          "Fairness results by gender, age and country.",
+          "Threat analysis on our Skill-LLM after fine-tuning: bias, fairness and resistance to manipulation attempts."
+        ],
+        "meta": "1,106 people · External experts",
+        "windowTitle": "Our validation benchmark",
+        "resultsLabel": "Framework results",
+        "results": "24 of 24",
+        "resultsNote": "empirically confirmed",
+        "aiLabel": "AI vs external experts",
+        "correlation": "0.81",
+        "correlationLabel": "mean convergent correlation",
+        "agreement": "0.74–0.83",
+        "agreementLabel": "agreement (ICC) in four of five domains",
+        "fairness": "Fairness",
+        "rows": [
+          "Gender",
+          "Age",
+          "Country"
+        ],
+        "passed": "Passed",
+        "footPeople": "1,106 people",
+        "footAssessors": "External experts in HR or psychology"
+      },
+      "p3": {
+        "label": "Proof 3",
+        "title": "Proven again on our clients' scores",
+        "lead": "A Skillvue study on real-world client data has proven that the framework holds its validity on real candidates and employees too.",
+        "body": "Each soft skill's behaviours group together as designed, and all 24 soft skills with enough data passed validity checks.",
+        "scale": "One scale for soft skills across roles, not tied to one industry.",
+        "meta": "Large-scale client data",
+        "windowTitle": "Tavolucci study",
+        "checks": "Validity checks",
+        "checksValue": "24 of 24",
+        "checksNote": "soft skills tested meet validity standards",
+        "example": "Example result",
+        "range": "Scale 1 to 5",
+        "legend": {
+          "score": "Score",
+          "required": "Required level",
+          "gap": "Gap"
+        },
+        "skill": "Leading",
+        "skillType": "Soft skill",
+        "required": "Required 4",
+        "value": "3/5",
+        "footMeta": "Large-scale client data"
+      }
+    },
+    "faq": {
+      "title": "FAQ",
+      "items": [
+        {
+          "q": "Is it matching keywords?",
+          "a": "No. Answers that only repeat the soft skill's name or definition get the lowest score; real examples of behaviour score high.",
+          "more": "How we score"
+        },
+        {
+          "q": "Does a long or fluent answer win?",
+          "a": "No. Scoring looks for the behaviours shown, not style or length. Very short or empty answers are flagged rather than scored.",
+          "more": "How we score"
+        },
+        {
+          "q": "What about accents and transcription errors?",
+          "a": "Only the text of what people say is scored, never voice, face or accent.",
+          "more": "How we score"
+        },
+        {
+          "q": "Compared with whom?",
+          "a": "For soft skills the scale is the same across roles and regions. Each company sets the level a role needs, and scores show the gap to it.",
+          "more": "Our proofs"
+        },
+        {
+          "q": "Are you measuring the soft skill or the ability to talk about it?",
+          "a": "The soft skill. We measure soft skills as defined in competency models, which are closely related to work performance. Questions ask for real examples from the person's work, and only the behaviours shown are scored."
+        },
+        {
+          "q": "Will the same answer get the same score?",
+          "a": "Yes. Skill-LLM, our in-house model, rates answers against fixed psychometric criteria it was fine-tuned on. Our pre- and post-validation shows the rating stays stable when the answer is the same."
+        },
+        {
+          "q": "Can people use ChatGPT to answer?",
+          "a": "Questions are about the person's own role, with time limits and integrity checks. We discourage and track cheating; we don't claim it's impossible.",
+          "more": "How we personalise"
+        },
+        {
+          "q": "Does it predict job performance?",
+          "a": "Yes. In several case studies with our clients, scores from our AI were significantly correlated with some of their KPIs. For example, scores on our persuasion skill predicted staff's sales volume.",
+          "more": "Our proofs"
+        },
+        {
+          "q": "What about technical skills?",
+          "a": "Role-specific questions, cases and scoring guides built from the company's own documents; a validation study is still to come.",
+          "more": "How we personalise"
+        },
+        {
+          "q": "Is Skillvue compliant with the EU AI Act?",
+          "a": "Skillvue is classified as a high-risk AI system (Annex III, point 4). We've completed the conformity assessment by internal control (Annex VI) and our signed declarations are available. We track the AI Act timeline, including the Digital Omnibus, and update our documentation as it evolves."
+        },
+        {
+          "q": "Who makes the final decision?",
+          "a": "Always a person. Scores inform the manager's decision; they never replace it.",
+          "more": "Fully explainable"
+        },
+        {
+          "q": "Is this just ChatGPT?",
+          "a": "No. Scoring runs on Skill-LLM, our own model built on a base large language model and fine-tuned on expert-rated data. After training it went through a threat analysis for bias, fairness and resistance to manipulation attempts.",
+          "more": "Our own proprietary LLM"
+        },
+        {
+          "q": "Is our company's data used to train your AI?",
+          "a": "No. Skill-LLM is trained only on Skillvue's own curated, expert-rated data, never on client data.",
+          "more": "Our own proprietary LLM"
+        },
+        {
+          "q": "Who were the human experts in your benchmark?",
+          "a": "External domain experts in HR or psychology, not Skillvue staff. AI scores closely track their ratings (mean convergent correlation 0.81).",
+          "more": "Our proofs"
+        }
+      ]
+    },
+    "closing": {
+      "title": "Science-backed talent intelligence. See it in action.",
+      "body": "See how science translates into better talent decisions"
+    },
+    "aria": {
+      "pipeline": "How Skill-LLM is trained and checked: curated expert-rated data, fine-tuning on a base model, threat analysis and check against external experts, deployed, monitored, and back to the start",
+      "mapping": "A client competency, in the client's wording, mapped onto Skillvue soft skills and behaviours",
+      "generate": "Example of a generated question for a store manager at a client, with its model answer, the 1 to 5 rubric for the Managing Ambiguity indicator of Cognitive Flexibility, and a confidence score of 4 out of 5",
+      "example": "Worked example: question, answer, behaviours spotted, score",
+      "scoreCard": "Score card with written reasoning, linked to the highlighted part of the answer it rests on",
+      "foundations": "From the research foundations to the Skillvue framework: Great Eight competency model and O*NET lead to the Skillvue framework of 24 soft skills",
+      "confirmed": "24 of 24 soft skills empirically confirmed",
+      "passing": "24 of 24 soft skills tested meet validity standards",
+      "scale": "Example result: Leading, score 3 of 5, required level 4, a gap of one level"
     },
     "meta": {
       "title": "The Science Behind Skillvue | Psychometrics & AI",
@@ -12361,31 +12951,6 @@
     }
   },
   "shared": {
-    "productCrossLinks": {
-      "solutions": {
-        "talentAcquisition": {
-          "name": "Talent Acquisition",
-          "desc": "Predict who will perform"
-        },
-        "performanceManagement": {
-          "name": "Performance Management",
-          "desc": "Objective reviews"
-        },
-        "learningDevelopment": {
-          "name": "Learning & Development",
-          "desc": "Close real skill gaps"
-        },
-        "internalMobility": {
-          "name": "Internal Mobility",
-          "desc": "Unlock hidden talent"
-        },
-        "projectResourcing": {
-          "name": "Project Resourcing",
-          "desc": "Staff by capability"
-        }
-      },
-      "heading": "Explore by use case"
-    },
     "solutionCrossLinks": {
       "cta": "<span>Platform</span><span2>See how the full product works</span2>",
       "cta2": "<span>Science</span><span2>Why you can trust the data</span2>",

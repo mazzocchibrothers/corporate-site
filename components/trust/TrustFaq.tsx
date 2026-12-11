@@ -15,7 +15,7 @@
 // With reduced motion the answer opens and closes at once.
 
 import { useRef, type MouseEvent, type ReactNode } from 'react';
-import { Plus } from 'lucide-react';
+import { ArrowRight, Plus } from 'lucide-react';
 import { Reveal } from '@/components/ui/reveal';
 
 const OPEN_EASE = 'cubic-bezier(0.215, 0.61, 0.355, 1)';
@@ -24,7 +24,11 @@ const COLLAPSED = { height: '0px', opacity: 0, paddingBottom: '0px' };
 
 type Frame = { height: string; opacity: number; paddingBottom: string };
 
-export function TrustFaq({ items, children }: { items: { q: string; a: string }[]; children?: ReactNode }) {
+// An item may carry a `link` to the part of the page that answers it at length
+// (/science does): it sits under the answer, inside the paragraph that animates.
+type Item = { q: string; a: string; link?: { href: string; label: string } };
+
+export function TrustFaq({ items, children }: { items: Item[]; children?: ReactNode }) {
   const running = useRef(new Map<HTMLElement, { anim: Animation; opening: boolean }>());
 
   const toggle = (event: MouseEvent<HTMLElement>) => {
@@ -92,7 +96,21 @@ export function TrustFaq({ items, children }: { items: { q: string; a: string }[
               <Plus className="h-5 w-5" strokeWidth={1.5} />
             </span>
           </summary>
-          <p className="pb-[22px] type-body text-[#4B4B4B] max-w-[620px] overflow-hidden">{item.a}</p>
+          <p className="pb-[22px] type-body text-[#4B4B4B] max-w-[620px] overflow-hidden">
+            {item.a}
+            {item.link && (
+              <a
+                href={item.link.href}
+                className="group/cta type-button mt-3 flex w-fit items-center gap-2 text-[#4B4DF7] no-underline hover:text-[#3133E7] focus-visible:text-[#3133E7]"
+              >
+                {item.link.label}
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5 group-focus-visible/cta:translate-x-0.5"
+                />
+              </a>
+            )}
+          </p>
         </Reveal>
       ))}
       {children}

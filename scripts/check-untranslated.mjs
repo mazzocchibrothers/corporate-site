@@ -70,6 +70,7 @@ const DELIBERATE = [
   ['lp.europ-assistance.quote.role', 'job title'],
   ['home.customerStories.stories.', 'job titles in the homepage story cards'],
   ['science.team.', 'job titles on the science team'],
+  ['science.framework.', 'the Skillvue soft skills framework is published in English; the Italian design shows it so'],
   // The registered company address.
   ['common.footer.legalAddress', 'a registered address, not copy'],
   // Use cases and industries as the Italian pages themselves name them.
