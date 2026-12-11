@@ -11766,125 +11766,36 @@
       "title": "Not just skills:<br></br>five lenses on every person.",
       "body": "Read together, the five lenses give each person one profile, not five separate scores.",
       "tabsLabel": "Five lenses",
-      "measureLabel": "What we measure",
-      "persLabel": "How it's personalised",
-      "usesLabel": "What clients use it for",
+      "figureLabel": "Five overlapping lenses: leadership, role skills, potential, AI readiness and traits, crossing into one profile per person",
+      "profile": [
+        "One",
+        "profile"
+      ],
       "lenses": [
         {
           "name": "Leadership",
           "headline": "How people lead others and the business",
-          "factors": [
-            {
-              "t": "Vision",
-              "d": "Setting a long-term direction that inspires commitment."
-            },
-            {
-              "t": "Developing others",
-              "d": "Helping people grow through feedback and coaching."
-            },
-            {
-              "t": "Influence",
-              "d": "Winning support for ideas and decisions."
-            },
-            {
-              "t": "Decisiveness",
-              "d": "Making timely decisions, even with incomplete information."
-            }
-          ],
-          "pers": "We translate your company values or leadership model into behaviours, with expected levels for each seniority band.",
-          "uses": []
+          "summary": "Vision · developing others · influence · decisiveness"
         },
         {
           "name": "Role skills",
           "headline": "What the role needs to get done",
-          "factors": [
-            {
-              "t": "Soft skills",
-              "d": "The 24 soft skills of the Skillvue framework."
-            },
-            {
-              "t": "Hard skills",
-              "d": "Assessed against a rubric."
-            },
-            {
-              "t": "Technical skills",
-              "d": "Role-specific questions, cases and scoring guides built from the company's own documents."
-            }
-          ],
-          "pers": "We build your skill map, set the expected level for each skill and assess each person against their role profile.",
-          "uses": [
-            "Skill gap analysis by person, role and company",
-            "Succession and internal mobility on verified skill profiles",
-            "Skills read alongside business KPIs"
-          ]
+          "summary": "24 soft skills · hard skills by rubric · technical skills"
         },
         {
           "name": "Potential",
           "headline": "How far and how fast people can grow",
-          "factors": [
-            {
-              "t": "Creativity",
-              "d": "New ideas that solve problems."
-            },
-            {
-              "t": "Learning agility",
-              "d": "Learning fast in new situations."
-            },
-            {
-              "t": "Motivation",
-              "d": "The drive to grow and take on more."
-            }
-          ],
-          "pers": "We use our definition by default. If you have your own definition of potential or a leadership model, we integrate it and measure against it.",
-          "uses": [
-            "Succession bench",
-            "Talent pool, before a role opens",
-            "Early-talent hiring, on potential rather than pedigree"
-          ]
+          "summary": "Creativity · learning agility · motivation"
         },
         {
           "name": "AI readiness",
           "headline": "Who is ready to work with AI, and where",
-          "factors": [
-            {
-              "t": "AI literacy",
-              "d": "Assessed for every person."
-            },
-            {
-              "t": "Role-specific AI use",
-              "d": "How AI is used in each person's role."
-            },
-            {
-              "t": "AI impact by role",
-              "d": "Task by task: what AI can automate, augment or leave to people."
-            }
-          ],
-          "pers": "We connect it to your skill architecture: AI impact by role, readiness by person.",
-          "uses": [
-            "Readiness tracked over time",
-            "Gaps by role and location",
-            "Reskill, hire or redeploy decisions"
-          ]
+          "summary": "AI literacy · role-specific AI use · automate or augment"
         },
         {
           "name": "Traits",
           "headline": "The working style behind performance",
-          "factors": [
-            {
-              "t": "Resilience",
-              "d": "Staying effective under pressure and recovering from setbacks."
-            },
-            {
-              "t": "Adaptability",
-              "d": "Adjusting how you think and work when conditions change."
-            },
-            {
-              "t": "Working style",
-              "d": "How a person prefers to organise and approach their work."
-            }
-          ],
-          "pers": "Ready as is: no input needed from your company.",
-          "uses": []
+          "summary": "Resilience · adaptability · working style"
         }
       ]
     },

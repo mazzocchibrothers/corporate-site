@@ -1,31 +1,40 @@
 'use client';
 
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useId, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Reveal } from '@/components/ui/reveal';
 import { EASE } from '@/components/science/reveal-ease';
-import { CARD_BG, CONTAINER, Check, H2, SECTION } from '@/components/science/parts';
+import { CARD_BG, CONTAINER, H2, SECTION } from '@/components/science/parts';
 
-type Lens = { name: string; headline: string; factors: { t: string; d: string }[]; pers: string; uses: string[] };
+type Lens = { name: string; headline: string; summary: string };
 
-const STEP: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+/**
+ * The five lenses on the figure, in the list's order, from the design: each
+ * lens circle's centre, its node on the outer ring, its dot inside the circle
+ * and its label under the dot (a 540 × 560 viewBox, centred on 270, 288).
+ */
+const LENSES: { c: [number, number]; node: [number, number]; dot: [number, number] }[] = [
+  { c: [270, 196], node: [270, 30], dot: [270, 120] },
+  { c: [357.5, 259.6], node: [515.4, 208.3], dot: [410.8, 222.3] },
+  { c: [324.1, 362.4], node: [421.6, 496.7], dot: [357, 387.7] },
+  { c: [215.9, 362.4], node: [118.4, 496.7], dot: [183, 387.7] },
+  { c: [182.5, 259.6], node: [24.6, 208.3], dot: [129.2, 222.3] },
+];
 
-// What we measure: five lenses, one tab each. The panels share one grid cell,
-// so the card keeps the height of the tallest and does not jump between tabs.
+const FADE = 'transition-[opacity,fill,stroke] duration-300 motion-reduce:transition-none';
+
+/**
+ * What we measure: the five lenses as a list, beside a figure of five
+ * overlapping circles that cross into one profile. Pointing at, focusing or
+ * choosing a lens lights its circle. The figure is one image to a screen
+ * reader, named by its own label; the list carries the words.
+ */
 export default function ScienceMeasure() {
   const t = useTranslations('science.measure');
   const lenses = t.raw('lenses') as Lens[];
+  const profile = t.raw('profile') as string[];
   const [on, setOn] = useState(0);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
-    const n = lenses.length;
-    const next = e.key in STEP ? (on + STEP[e.key] + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : null;
-    if (next === null) return;
-    e.preventDefault();
-    setOn(next);
-    tabs.current[next]?.focus();
-  };
+  const core = `${useId()}-core`;
 
   return (
     <section id="measure" className={SECTION}>
@@ -36,85 +45,85 @@ export default function ScienceMeasure() {
           <p className="type-body text-[#4B4B4B]">{t('body')}</p>
         </Reveal>
 
-        <div className="mx-auto mt-14 grid max-w-[880px] gap-4">
-          <ul role="tablist" aria-label={t('tabsLabel')} className="flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="mx-auto mt-16 grid max-w-[1144px] grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-x-16 gap-y-12">
+          <ul aria-label={t('tabsLabel')} className="flex flex-col gap-0.5">
             {lenses.map((lens, k) => {
               const selected = k === on;
               return (
-                <li key={lens.name} role="presentation" className="flex flex-[1_1_auto]">
+                <li key={lens.name} className="flex">
                   <button
-                    ref={(el) => { tabs.current[k] = el; }}
                     type="button"
-                    role="tab"
-                    id={`lens-tab-${k}`}
-                    aria-selected={selected}
-                    aria-controls={`lens-panel-${k}`}
-                    tabIndex={selected ? 0 : -1}
+                    aria-pressed={selected}
                     onClick={() => setOn(k)}
-                    onKeyDown={onKey}
-                    className={`flex min-w-0 flex-1 justify-center whitespace-nowrap rounded-full border-0 px-[18px] py-2.5 text-center transition-colors duration-[250ms] ${
-                      selected ? 'bg-[#121212] text-white' : 'bg-transparent text-[#121212] hover:bg-[#F7F7F7] focus-visible:bg-[#F7F7F7]'
+                    onFocus={() => setOn(k)}
+                    onMouseEnter={() => setOn(k)}
+                    className={`flex min-w-0 flex-1 flex-col gap-0.5 rounded-xl border-0 px-4 py-3 text-left transition-colors duration-[250ms] motion-reduce:transition-none ${
+                      selected ? CARD_BG : 'bg-transparent'
                     }`}
                   >
-                    <span className="font-display block text-[16px] font-semibold leading-[1.25] tracking-[-0.01em]">{lens.name}</span>
+                    <span className="font-display block text-[20px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#121212]">{lens.name}</span>
+                    <span className="type-body-sm block text-[#121212]">{lens.headline}</span>
+                    <span className="type-caption block text-[#707070]">{lens.summary}</span>
                   </button>
                 </li>
               );
             })}
           </ul>
 
-          <div className="grid">
-            {lenses.map((lens, k) => {
-              const selected = k === on;
-              return (
-                <div
-                  key={lens.name}
-                  role="tabpanel"
-                  id={`lens-panel-${k}`}
-                  aria-labelledby={`lens-tab-${k}`}
-                  aria-hidden={!selected}
-                  tabIndex={selected ? 0 : -1}
-                  className={`${CARD_BG} col-start-1 row-start-1 grid min-w-0 content-start gap-x-8 gap-y-6 rounded-2xl border border-[#e5e7eb] p-[clamp(20px,4vw,32px)] transition-[opacity,visibility] duration-200 motion-reduce:transition-none md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)] ${
-                    selected ? 'visible opacity-100' : 'invisible opacity-0'
-                  }`}
-                >
-                  <div>
-                    <h3 className="font-display text-[20px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#121212]">{lens.headline}</h3>
-                  </div>
-                  <div className="flex min-w-0 flex-col gap-2">
-                    <span className="type-caption block text-[#707070]">{t('measureLabel')}</span>
-                    <ul className="flex flex-col gap-1.5">
-                      {lens.factors.map((f) => (
-                        <li key={f.t} className="flex flex-col">
-                          <span className="type-body-sm font-medium text-[#121212]">{f.t}</span>
-                          <span className="type-caption text-[#4B4B4B]">{f.d}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="flex min-w-0 flex-col gap-5">
-                    <div className="flex flex-col gap-1.5">
-                      <span className="type-caption block text-[#707070]">{t('persLabel')}</span>
-                      <p className="type-body-sm text-[#4B4B4B]">{lens.pers}</p>
-                    </div>
-                    {lens.uses.length > 0 && (
-                      <div className="flex flex-col gap-2">
-                        <span className="type-caption block text-[#707070]">{t('usesLabel')}</span>
-                        <ul className="flex flex-col gap-1.5">
-                          {lens.uses.map((u) => (
-                            <li key={u} className="type-body-sm flex items-start gap-[10px] text-[#121212]">
-                              <Check size={14} stroke={2} className="mt-1" />
-                              <span>{u}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <figure className="m-0">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 540 560"
+              role="img"
+              aria-label={t('figureLabel')}
+              className="mx-auto block h-auto w-full max-w-[540px]"
+            >
+              <defs>
+                <radialGradient id={core}>
+                  <stop offset="0%" stopColor="#4B4DF7" stopOpacity="0.32" />
+                  <stop offset="45%" stopColor="#4B4DF7" stopOpacity="0.12" />
+                  <stop offset="100%" stopColor="#4B4DF7" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="270" cy="288" r="258" fill="none" stroke="#e5e7eb" strokeWidth="1.2" />
+              <circle cx="270" cy="288" r="240" fill="none" stroke="#121212" strokeOpacity="0.17" strokeWidth="1.4" strokeDasharray="0.5 8" strokeLinecap="round" />
+              {LENSES.map(({ c }, k) => (
+                <circle key={`ring-${k}`} cx={c[0]} cy={c[1]} r="118" fill="none" stroke="#121212" strokeOpacity="0.17" strokeWidth="1.3" />
+              ))}
+              <circle cx="270" cy="288" r="96" fill={`url(#${core})`} />
+              {LENSES.map(({ c }, k) => (
+                <circle
+                  key={`lit-${k}`}
+                  cx={c[0]} cy={c[1]} r="118"
+                  fill="#4B4DF7" fillOpacity="0.06" stroke="#4B4DF7" strokeWidth="1.6"
+                  className={FADE}
+                  style={{ opacity: k === on ? 1 : 0 }}
+                />
+              ))}
+              <circle cx="270" cy="288" r="54" fill="#4B4DF7" fillOpacity="0.08" />
+              <circle cx="270" cy="288" r="44" fill="#ffffff" stroke="#4B4DF7" strokeOpacity="0.3" strokeWidth="1" />
+              <text x="270" y="284" textAnchor="middle" fontSize="15" fontWeight="600" fill="#4B4DF7">{profile[0]}</text>
+              <text x="270" y="303" textAnchor="middle" fontSize="15" fontWeight="600" fill="#4B4DF7">{profile[1]}</text>
+              {LENSES.map(({ node, dot }, k) => {
+                const lit = k === on;
+                return (
+                  <g key={`label-${k}`}>
+                    <circle cx={node[0]} cy={node[1]} r="7" fill="#ffffff" strokeWidth="1.6" className={FADE} style={{ stroke: lit ? '#4B4DF7' : 'rgba(18,18,18,0.25)' }} />
+                    <circle cx={dot[0]} cy={dot[1]} r="5" className={FADE} style={{ fill: lit ? '#4B4DF7' : 'rgba(18,18,18,0.28)' }} />
+                    <text
+                      x={dot[0]} y={dot[1] + 28}
+                      textAnchor="middle" fontSize="22" fontWeight="600"
+                      stroke="#ffffff" strokeWidth="6" strokeLinejoin="round" paintOrder="stroke"
+                      className={FADE}
+                      style={{ fill: lit ? '#4B4DF7' : '#707070' }}
+                    >
+                      {lenses[k]?.name}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </figure>
         </div>
       </div>
     </section>

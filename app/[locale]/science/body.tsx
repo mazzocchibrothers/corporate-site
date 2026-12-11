@@ -16,10 +16,6 @@ import ScienceFaq from '@/components/science/ScienceFaq';
 import { ClosingPanel } from '@/components/shared/ClosingPanel';
 import { href } from '@/i18n/routes';
 
-// "What we measure" (the five lenses) is hidden for now, in both locales.
-// Its component and copy stay in place: set this to true to bring it back.
-const SHOW_MEASURE = false;
-
 export default async function SciencePage() {
   const locale = await getLocale();
   const t = await getTranslations('science.closing');
@@ -30,7 +26,7 @@ export default async function SciencePage() {
       <Navbar />
       <main>
         <ScienceHero />
-        {SHOW_MEASURE && <ScienceMeasure />}
+        <ScienceMeasure />
         <ScienceTeam />
         {/* The six steps, with the pill that says which one you are reading. */}
         <div className="relative">

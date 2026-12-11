@@ -11766,125 +11766,36 @@
       "title": "Non solo competenze:<br></br>cinque lenti su ogni persona.",
       "body": "Una conversazione con l’AI di circa 20 minuti misura ogni persona rispetto al livello che il suo ruolo richiede.",
       "tabsLabel": "Cinque lenti",
-      "measureLabel": "Cosa misuriamo",
-      "persLabel": "Come si personalizza",
-      "usesLabel": "Per cosa lo usano i clienti",
+      "figureLabel": "Cinque lenti che si sovrappongono: leadership, competenze di ruolo, potenziale, AI readiness e tratti, che convergono in un unico profilo per persona",
+      "profile": [
+        "Un",
+        "profilo"
+      ],
       "lenses": [
         {
           "name": "Leadership",
           "headline": "Come le persone guidano gli altri e il business",
-          "factors": [
-            {
-              "t": "Visione",
-              "d": "Definire una direzione di lungo periodo che crea impegno."
-            },
-            {
-              "t": "Sviluppo degli altri",
-              "d": "Far crescere le persone con feedback e coaching."
-            },
-            {
-              "t": "Influenza",
-              "d": "Ottenere consenso su idee e decisioni."
-            },
-            {
-              "t": "Capacità decisionale",
-              "d": "Prendere decisioni tempestive, anche con informazioni incomplete."
-            }
-          ],
-          "pers": "Traduciamo i valori aziendali o il modello di leadership in comportamenti, con livelli attesi per ogni fascia di seniority.",
-          "uses": []
+          "summary": "Visione · sviluppo degli altri · influenza · capacità decisionale"
         },
         {
           "name": "Competenze di ruolo",
           "headline": "Ciò che serve al ruolo per ottenere risultati",
-          "factors": [
-            {
-              "t": "Soft skill",
-              "d": "Le 24 soft skill del framework Skillvue."
-            },
-            {
-              "t": "Hard skill",
-              "d": "Valutate tramite rubrica."
-            },
-            {
-              "t": "Competenze tecniche",
-              "d": "Domande, casi e guide di valutazione specifici per ruolo, costruiti a partire dai documenti dell’azienda."
-            }
-          ],
-          "pers": "Costruiamo la tua mappa delle competenze, definiamo il livello atteso per ogni competenza e valutiamo ogni persona rispetto al profilo del suo ruolo.",
-          "uses": [
-            "Skill gap analysis per persona, ruolo e azienda",
-            "Successione e mobilità interna su profili di competenze verificati",
-            "Competenze lette insieme ai KPI di business"
-          ]
+          "summary": "24 soft skill · hard skill tramite rubrica · competenze tecniche"
         },
         {
           "name": "Potenziale",
           "headline": "Quanto e quanto velocemente le persone possono crescere",
-          "factors": [
-            {
-              "t": "Creatività",
-              "d": "Nuove idee che risolvono problemi."
-            },
-            {
-              "t": "Learning agility",
-              "d": "Imparare in fretta in situazioni nuove."
-            },
-            {
-              "t": "Motivazione",
-              "d": "La spinta a crescere e ad assumersi di più."
-            }
-          ],
-          "pers": "Di base usiamo la nostra definizione. Se hai già una tua definizione di potenziale o un modello di leadership, la integriamo e misuriamo rispetto a quella.",
-          "uses": [
-            "Piani di successione",
-            "Talent pool, prima che si apra una posizione",
-            "Assunzione di giovani talenti, sul potenziale più che sul curriculum"
-          ]
+          "summary": "Creatività · learning agility · motivazione"
         },
         {
           "name": "AI readiness",
           "headline": "Chi è pronto a lavorare con l’AI, e dove",
-          "factors": [
-            {
-              "t": "AI literacy",
-              "d": "Valutata per ogni persona."
-            },
-            {
-              "t": "Uso dell’AI specifico per ruolo",
-              "d": "Come viene usata l’AI nel ruolo di ogni persona."
-            },
-            {
-              "t": "Impatto dell’AI per ruolo",
-              "d": "Attività per attività: cosa l’AI può automatizzare, potenziare o lasciare alle persone."
-            }
-          ],
-          "pers": "La colleghiamo alla tua architettura delle competenze: impatto dell’AI per ruolo, readiness per persona.",
-          "uses": [
-            "Readiness monitorata nel tempo",
-            "Gap per ruolo e sede",
-            "Decisioni su riqualificare, assumere o ricollocare"
-          ]
+          "summary": "AI literacy · uso dell’AI specifico per ruolo · automatizzare o potenziare"
         },
         {
           "name": "Tratti",
           "headline": "Lo stile di lavoro dietro la performance",
-          "factors": [
-            {
-              "t": "Resilienza",
-              "d": "Restare efficaci sotto pressione e riprendersi dagli ostacoli."
-            },
-            {
-              "t": "Adattabilità",
-              "d": "Adattare il modo di pensare e lavorare quando le condizioni cambiano."
-            },
-            {
-              "t": "Stile di lavoro",
-              "d": "Il modo in cui una persona preferisce organizzare e affrontare il lavoro."
-            }
-          ],
-          "pers": "Pronti all’uso: non serve alcun input dalla tua azienda.",
-          "uses": []
+          "summary": "Resilienza · adattabilità · stile di lavoro"
         }
       ]
     },
