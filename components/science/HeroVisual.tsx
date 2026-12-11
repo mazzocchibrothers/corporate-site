@@ -162,7 +162,7 @@ export function HeroVisual() {
             );
           })}
           <div className="mt-3 border-t border-black/[0.06] p-3">
-            <span className="type-caption block font-medium text-[#121212]">{t('model')}</span>
+            <span className="type-caption block text-[#707070]">{t('model')}</span>
             <ul key={role} className="mt-2 flex flex-col">
               {model.map(([k], i) => (
                 <li key={k} className="science-swap type-body-sm flex items-center gap-[10px] py-1.5 text-[#121212]" style={{ animationDelay: `${i * 60}ms` }}>
