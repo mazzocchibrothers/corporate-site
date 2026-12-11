@@ -18,6 +18,10 @@ const ROLES: [skill: number, measured: number, needed: number][][] = [
   [[12, 5, 4], [2, 3, 4], [18, 2, 3], [19, 4, 4], [20, 5, 4]],
 ];
 
+/** On a role change, the gap between one dot lighting and the next, and how long each spoke waits after its dot. */
+const DOT_STAGGER = 160;
+const SPOKE_LAG = 80;
+
 /** Where the "needed" tick sits on a bar of five 4px-spaced segments. */
 const tick = (needed: number) =>
   needed >= 5 ? 'calc(100% - 2px)' : `calc((100% - 16px) * ${needed / 5} + ${4 * needed - 3}px)`;
@@ -27,8 +31,9 @@ const ITEM =
   'transition-[background-color,transform] duration-300 hover:bg-[#F7F7F7] focus-visible:bg-[#F7F7F7] active:scale-[0.98]';
 
 /**
- * "From science to your people": the 24 soft skills on a ring, three example
- * roles, each role's competency model lit on the ring, and an illustrative
+ * "From science to your people": the 24 soft skills as dots on a ring, three example
+ * roles, each role's competency model lit on the ring and joined by spokes to
+ * the person at its centre, and an illustrative
  * person measured against it. The roles take turns every 4.5s until one is
  * chosen or the visual takes focus; they pause under the pointer, and with
  * reduced motion they stay put. The person panel is announced only once the
@@ -72,33 +77,61 @@ export function HeroVisual() {
           <span className="type-caption block px-3 pb-2 pt-1 text-[#707070]">{t('science')}</span>
           <div className="relative mx-auto aspect-square w-full max-w-[232px]">
             <span aria-hidden="true" className="absolute inset-[8%] rounded-full border border-[#e5e7eb]" />
-            <span
-              aria-hidden="true"
-              className="absolute inset-[24%] rounded-full"
-              style={{ background: 'radial-gradient(circle, rgba(75,77,247,0.12), rgba(75,77,247,0) 70%)' }}
-            />
             <div aria-hidden="true" className="absolute inset-0">
               {skills.map((name, k) => {
-                const a = (k / skills.length) * Math.PI * 2 - Math.PI / 2;
-                const on = lit.includes(k);
+                const a = (k / skills.length) * 360 - 90;
+                const order = lit.indexOf(k);
+                const on = order !== -1;
                 return (
                   <i
                     key={name}
-                    className={`absolute h-3 w-3 rounded-full transition-[transform,background-color,box-shadow] duration-[600ms] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none ${
-                      on ? 'bg-[#4B4DF7] shadow-[0_0_0_4px_rgba(75,77,247,0.14)]' : 'bg-[#121212]/[0.17] shadow-[0_0_0_0_rgba(75,77,247,0)]'
-                    }`}
+                    className="absolute left-1/2 top-1/2 h-px w-[42%] origin-left bg-[rgba(75,77,247,0.4)] transition-[transform,opacity] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none"
                     style={{
-                      left: `${(50 + 42 * Math.cos(a)).toFixed(2)}%`,
-                      top: `${(50 + 42 * Math.sin(a)).toFixed(2)}%`,
-                      transform: `translate(-50%, -50%) scale(${on ? 1 : 0.58})`,
+                      transform: `rotate(${a.toFixed(2)}deg) scaleX(${on ? 1 : 0})`,
+                      opacity: on ? 1 : 0,
+                      transitionDuration: on ? '450ms' : '300ms',
+                      // Each spoke follows its own dot straight away, not the whole set.
+                      transitionDelay: on ? `${DOT_STAGGER * order + SPOKE_LAG}ms` : '0ms',
                     }}
                   />
                 );
               })}
             </div>
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="font-display text-[48px] font-semibold leading-none tracking-[-0.02em] text-[#121212]">{t('count')}</span>
-              <span className="type-caption mt-1.5 text-[#707070]">{t('unit')}</span>
+            <div aria-hidden="true" className="absolute inset-0">
+              {skills.map((name, k) => {
+                const a = (k / skills.length) * Math.PI * 2 - Math.PI / 2;
+                const order = lit.indexOf(k);
+                const on = order !== -1;
+                return (
+                  <i
+                    key={name}
+                    className={`absolute h-3 w-3 rounded-full transition-[transform,background-color,box-shadow] duration-[500ms] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none ${
+                      on ? 'bg-[#4B4DF7] shadow-[0_0_0_3px_rgba(75,77,247,0.14)]' : 'bg-[#121212]/[0.17] shadow-[0_0_0_0_rgba(75,77,247,0)]'
+                    }`}
+                    style={{
+                      left: `${(50 + 42 * Math.cos(a)).toFixed(2)}%`,
+                      top: `${(50 + 42 * Math.sin(a)).toFixed(2)}%`,
+                      transform: `translate(-50%, -50%) scale(${on ? 0.75 : 0.58})`,
+                      // The role's dots light one after another, in the model's order, and dim at once.
+                      transitionDelay: on ? `${DOT_STAGGER * order}ms` : '0ms',
+                    }}
+                  />
+                );
+              })}
+            </div>
+            <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
+              <span className="flex h-10 w-10 rounded-full shadow-[0_0_0_6px_rgba(75,77,247,0.07),0_0_28px_6px_rgba(75,77,247,0.16)]">
+                <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+                  <defs>
+                    <clipPath id="science-hero-avatar">
+                      <circle cx="20" cy="20" r="17.17" />
+                    </clipPath>
+                  </defs>
+                  <circle cx="20" cy="20" r="20" fill="#4B4DF7" />
+                  <circle cx="20" cy="16.13" r="6.6" fill="#ffffff" />
+                  <circle cx="20" cy="41.05" r="14.66" fill="#ffffff" clipPath="url(#science-hero-avatar)" />
+                </svg>
+              </span>
             </div>
           </div>
           <p className="type-body-sm px-3 text-[#4B4B4B]">{t('note')}</p>
