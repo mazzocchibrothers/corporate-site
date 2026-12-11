@@ -12344,7 +12344,7 @@
       "skillLabel": "Competenza",
       "skill": "Flessibilità cognitiva",
       "indicatorLabel": "Indicatore",
-      "indicator": "Gestione ambiguità",
+      "indicator": "Gestione Ambiguità",
       "questionLabel": "Domanda",
       "question": "Il tuo negozio sta lanciando una nuova linea di prodotti, ma il fornitore non ha ancora confermato le date di consegna. Come pianificheresti le prime due settimane?",
       "answerLabel": "Risposta modello",
@@ -12589,7 +12589,7 @@
     "aria": {
       "pipeline": "Come viene addestrato e verificato Skill-LLM: dati curati valutati da esperti, fine-tuning su un modello di base, analisi delle minacce e verifica con esperti esterni, rilascio, monitoraggio e ritorno all’inizio",
       "mapping": "Una competenza del cliente, con le sue parole, mappata su soft skill e comportamenti Skillvue",
-      "generate": "Esempio di domanda generata per uno store manager di un cliente, con la risposta modello, la rubrica da 1 a 5 per l’indicatore Gestione ambiguità di Flessibilità cognitiva e un punteggio di confidenza di 4 su 5",
+      "generate": "Esempio di domanda generata per uno store manager di un cliente, con la risposta modello, la rubrica da 1 a 5 per l’indicatore Gestione Ambiguità di Flessibilità cognitiva e un punteggio di confidenza di 4 su 5",
       "example": "Esempio pratico: domanda, risposta, comportamenti rilevati, punteggio",
       "scoreCard": "Scheda di valutazione con ragionamento scritto, collegato alla parte evidenziata della risposta su cui si basa",
       "foundations": "Dalle fondamenta della ricerca al framework Skillvue: il modello di competenze Great Eight e O*NET portano al framework Skillvue di 24 soft skill",
