@@ -97,7 +97,7 @@ export default async function ScienceExplain() {
                   <span className="type-caption" style={{ display: "block", color: "#121212", fontWeight: 500 }}>
                     {t('explain.evidenceLabel')}
                   </span>
-                  <p className="type-body-sm" style={{ marginTop: "10px", color: "#4B4B4B", lineHeight: 1.7 }}>
+                  <p className="type-body-sm" style={{ marginTop: "10px", color: "#4B4B4B" }}>
                     {t('explain.evidence.0')}{' '}
                     <Marker n={1} />
                     <Highlight>{t('explain.evidence.1')}</Highlight>{' '}

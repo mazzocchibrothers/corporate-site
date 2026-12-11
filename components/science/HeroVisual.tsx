@@ -30,7 +30,9 @@ const ITEM =
  * "From science to your people": the 24 soft skills on a ring, three example
  * roles, each role's competency model lit on the ring, and an illustrative
  * person measured against it. The roles take turns every 4.5s until one is
- * chosen; with reduced motion they stay put.
+ * chosen or the visual takes focus; they pause under the pointer, and with
+ * reduced motion they stay put. The person panel is announced only once the
+ * visitor drives it, so the rotation never talks over a screen reader.
  */
 export function HeroVisual() {
   const t = useTranslations('science.hero.visual');
@@ -40,18 +42,29 @@ export function HeroVisual() {
 
   const [role, setRole] = useState(0);
   const [auto, setAuto] = useState(true);
+  const [hovered, setHovered] = useState(false);
+  const [still, setStill] = useState(false);
 
   useEffect(() => {
-    if (!auto || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setStill(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
+    if (!auto || hovered || still) return;
     const id = window.setInterval(() => setRole((r) => (r + 1) % ROLES.length), 4500);
     return () => window.clearInterval(id);
-  }, [auto]);
+  }, [auto, hovered, still]);
 
   const model = ROLES[role];
   const lit = model.map(([k]) => k);
   const fit = model.filter(([, measured, needed]) => measured >= needed).length;
 
   return (
+    <div onFocus={() => setAuto(false)} onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)}>
     <Window title={t('windowTitle')} fade={90}>
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,3fr)_minmax(0,4fr)]">
         {/* The science */}
@@ -71,7 +84,7 @@ export function HeroVisual() {
                 return (
                   <i
                     key={name}
-                    className={`absolute h-3 w-3 rounded-full transition-[transform,background-color,box-shadow] duration-[600ms] ease-[cubic-bezier(.2,.8,.2,1)] ${
+                    className={`absolute h-3 w-3 rounded-full transition-[transform,background-color,box-shadow] duration-[600ms] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none ${
                       on ? 'bg-[#4B4DF7] shadow-[0_0_0_4px_rgba(75,77,247,0.14)]' : 'bg-[#121212]/[0.17] shadow-[0_0_0_0_rgba(75,77,247,0)]'
                     }`}
                     style={{
@@ -108,7 +121,7 @@ export function HeroVisual() {
                 <svg
                   width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121212" strokeWidth="1.75"
                   strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
-                  className="ml-auto shrink-0 transition-opacity duration-300" style={{ opacity: on ? 1 : 0 }}
+                  className="ml-auto shrink-0 transition-opacity duration-300 motion-reduce:transition-none" style={{ opacity: on ? 1 : 0 }}
                 >
                   <path d="m9 18 6-6-6-6" />
                 </svg>
@@ -129,7 +142,7 @@ export function HeroVisual() {
         </div>
 
         {/* The person, measured against the role */}
-        <div aria-live="polite" className="flex min-w-0 flex-col gap-5 border-t border-black/[0.06] p-6 lg:border-l lg:border-t-0">
+        <div aria-live={auto ? undefined : 'polite'} className="flex min-w-0 flex-col gap-5 border-t border-black/[0.06] p-6 lg:border-l lg:border-t-0">
           <div key={role} className="science-swap">
             <p className="font-display text-[24px] font-semibold leading-[1.2] tracking-[-0.01em] text-[#121212]">{roleNames[role]}</p>
             <span className="type-caption mt-1 block text-[#707070]">{t('profile')}</span>
@@ -145,7 +158,7 @@ export function HeroVisual() {
                   {[1, 2, 3, 4, 5].map((n) => (
                     <i
                       key={n}
-                      className="h-1.5 flex-1 rounded-[2px] transition-[background-color] duration-500 ease-out"
+                      className="h-1.5 flex-1 rounded-[2px] transition-[background-color] duration-500 ease-out motion-reduce:transition-none"
                       style={{
                         background: n <= measured ? SHADES[n - 1] : n <= needed ? GAP : '#ebebeb',
                         transitionDelay: `${n * 70}ms`,
@@ -154,7 +167,7 @@ export function HeroVisual() {
                   ))}
                   <i
                     aria-hidden="true"
-                    className="absolute bottom-0 top-0 w-[2px] rounded-[1px] bg-[#121212] transition-[left] duration-[600ms] ease-[cubic-bezier(.2,.8,.2,1)]"
+                    className="absolute bottom-0 top-0 w-[2px] rounded-[1px] bg-[#121212] transition-[left] duration-[600ms] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none"
                     style={{ left: tick(needed) }}
                   />
                 </span>
@@ -175,5 +188,6 @@ export function HeroVisual() {
         <span className="type-caption font-medium text-[#121212]">{t('footer')}</span>
       </WindowFoot>
     </Window>
+    </div>
   );
 }

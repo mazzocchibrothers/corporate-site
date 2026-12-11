@@ -51,7 +51,7 @@ export default async function ScienceGenerate() {
                     <ul className="flex flex-col gap-2">
                       {levels.map((level, i) => (
                         <li key={level.name} className="flex items-start gap-[10px]">
-                          <span className={`${CARD_BG} type-caption h-5 w-5 shrink-0 rounded-full text-center font-medium leading-5 text-[#121212]`}>
+                          <span className={`${CARD_BG} type-caption h-5 w-5 shrink-0 rounded-full flex items-center justify-center font-medium text-[#121212]`}>
                             {i + 1}
                           </span>
                           <p className="type-caption min-w-0 text-[#4B4B4B]">
