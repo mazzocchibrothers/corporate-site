@@ -11,17 +11,21 @@ import {
   DIMENSIONS, NO_SELECTION, OPTIONS, filterInsights, fromQuery, newestFirst, optionCounts, shownOptions, toQuery,
 } from '../components/resources/insights-filter.ts';
 
+// The English list: every insight. The Italian one leaves out the research
+// papers that exist only in English (one-pagers are listed in both).
 const entries = newestFirst([
   ...whitepapers.filter(w => w.published),
   ...onepagers.filter(o => o.published),
 ]);
+const EN_ONLY = ['how-reliable-is-your-skills-data'];
+assert.deepEqual(
+  whitepapers.filter(w => !w.languageAvailability.includes('it')).map(w => w.slug), EN_ONLY,
+  'the English-only research papers are the ones the Italian counts leave out',
+);
+assert.ok(whitepapers.every(w => w.languageAvailability.includes('en')), 'every research paper is in English');
 
-// Every research paper is in both languages, and every one-pager is listed in
-// both, so the two locales show the same list.
-assert.ok(whitepapers.every(w => w.languageAvailability.includes('en') && w.languageAvailability.includes('it')),
-  'a research paper missing a locale would make the Italian counts differ');
-
-assert.equal(entries.length, 16, 'sixteen insights');
+assert.equal(entries.length, 17, 'seventeen insights in English');
+assert.equal(entries.filter(e => !EN_ONLY.includes(e.slug)).length, 16, 'sixteen in Italian');
 
 // Every tag is a known id.
 for (const e of entries) {
@@ -31,15 +35,15 @@ for (const e of entries) {
   assert.ok(e.industries.length > 0 && e.useCases.length > 0, `${e.slug}: untagged`);
 }
 
-// The counts with no other filter active.
+// The counts with no other filter active, in English.
 const EXPECTED = {
-  type: { caseStudy: 2, onePager: 3, research: 11 },
+  type: { caseStudy: 2, onePager: 3, research: 12 },
   industry: {
     cosmeticsBeauty: 2, fashionLuxury: 4, financialServices: 2, pharmaceuticals: 2,
-    professionalServices: 1, retail: 2, telecommunications: 2, crossIndustry: 2,
+    professionalServices: 1, retail: 2, telecommunications: 2, crossIndustry: 3,
   },
   usecase: {
-    hiring: 6, internalMobility: 3, learningDevelopment: 6, succession: 3,
+    hiring: 7, internalMobility: 3, learningDevelopment: 7, succession: 4,
     retention: 1, workforcePlanning: 3, compliance: 5,
   },
 };
@@ -107,4 +111,4 @@ for (const l of ['en', 'it']) {
   }
 }
 
-console.log(`[OK] Insights filters: 15 insights, every expected count, ${reachable} non-empty combinations consistent`);
+console.log(`[OK] Insights filters: 16 insights (15 in Italian), every expected count, ${reachable} non-empty combinations consistent`);

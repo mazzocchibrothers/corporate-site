@@ -1532,6 +1532,11 @@
       "description": "News and notes on talent, hiring and skills from Skillvue: monthly newsletters and in-depth articles."
     },
     "articles": {
+      "skills-data-decision-grade": {
+        "title": "Self-assessed vs objective measured skills: Most skills data isn’t decision-grade",
+        "date": "December 9, 2026",
+        "tag": "Skills Data"
+      },
       "newsletter-november-2026": {
         "title": "November at Skillvue: Skillvue Assess, ADR and events from Zurich to Milan",
         "date": "November 2026",
@@ -1601,6 +1606,1743 @@
         "title": "Talent Acquisition: What It Is, How It Works, Why It Matters",
         "date": "February 12, 2026",
         "tag": "Talent Acquisition"
+      },
+      "types-of-skills-data": {
+        "title": "Where does skills data come from? Four sources and what each one tells you",
+        "date": "December 10, 2026",
+        "tag": "Skills Data"
+      },
+      "self-assessed-skills-overrate": {
+        "title": "Why people overrate their own skills, and what self-assessment is still good for",
+        "date": "December 9, 2026",
+        "tag": "Skills Data"
+      },
+      "manager-ratings-rater-bias": {
+        "title": "Manager ratings and skills: why more than half of a rating reflects the rater",
+        "date": "December 9, 2026",
+        "tag": "Skills Data"
+      },
+      "ai-skills-inference-limits": {
+        "title": "What AI skills inference can and can't tell you",
+        "date": "December 9, 2026",
+        "tag": "Skills Data"
+      },
+      "structured-skills-assessment": {
+        "title": "How a structured skills assessment works, and why it holds up where ratings don't",
+        "date": "December 9, 2026",
+        "tag": "Skills Data"
+      },
+      "match-skills-data-to-decision": {
+        "title": "How to match skills data to the decision: a three-step check",
+        "date": "December 9, 2026",
+        "tag": "Skills Data"
+      }
+    },
+    "skills-data-decision-grade": {
+      "meta": {
+        "title": "Self-Assessed vs Measured Skills: Is Your Skills Data Decision-Grade?",
+        "description": "Self-ratings, manager ratings and AI inference fill your skills dashboard, but little of it was ever measured. Why most skills data isn’t decision-grade, and how to close the gap."
+      },
+      "tag": "Skills Data",
+      "heading": "Self-assessed vs objective measured skills: Most skills data isn’t decision-grade",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You’ve mapped your workforce."
+        },
+        {
+          "type": "p",
+          "text": "Built a skills taxonomy."
+        },
+        {
+          "type": "p",
+          "text": "Asked employees to assess themselves."
+        },
+        {
+          "type": "p",
+          "text": "Maybe you’ve even invested in AI to infer the capabilities hiding in your HR data."
+        },
+        {
+          "type": "p",
+          "text": "So why, when a critical talent decision comes around, are you still relying on gut instinct?"
+        },
+        {
+          "type": "h3",
+          "text": "In a nutshell:"
+        },
+        {
+          "type": "p",
+          "text": "Most skills data was never measured. Employees rated themselves, managers rated their teams, and AI guessed from CVs. That’s what promotions, internal moves and training budgets now run on."
+        },
+        {
+          "type": "p",
+          "text": "The [research](resources/insights/how-reliable-is-your-skills-data) shows it. Self-ratings barely track how people actually perform, and more than half of a manager’s rating reflects the manager. Decisions built on that are hard to trust and harder to defend."
+        },
+        {
+          "type": "p",
+          "text": "The fix is to measure skills against what each role needs, for everyone, not just the few who get an assessment centre."
+        },
+        {
+          "type": "p",
+          "text": "**In this article, you’ll learn:**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Why self-ratings, manager ratings and AI inference fall short",
+            "Why measuring everyone is now possible",
+            "What decision-grade skills intelligence looks like",
+            "What changes for succession, internal mobility, workforce transformation, L&D and hiring when you know what your people can do"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Imagine you’re a CHRO at a 5,000 or 10,000 person organisation. Your CEO wants to know who is ready to lead. Your CFO wants to know whether you really need to recruit externally, or whether the talent is already on the payroll."
+        },
+        {
+          "type": "p",
+          "text": "Then you open your skills dashboard. Most of those skills were self-reported, inferred from job titles and CVs, or assigned by managers with their own opinion of what good looks like. Can you trust it enough to make a decision that could change someone’s career?"
+        },
+        {
+          "type": "p",
+          "text": "**Welcome to the gap between self-assessed skills and measured skills intelligence.**"
+        },
+        {
+          "type": "p",
+          "text": "Close that gap and the same dashboard starts answering the questions your CEO, business leaders and CFO are asking:"
+        },
+        {
+          "type": "checks",
+          "items": [
+            "Who is ready to lead",
+            "Who could step into a critical role",
+            "Where training budgets will actually pay off the most"
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Companies are switching to skills-based talent management at scale"
+        },
+        {
+          "type": "p",
+          "text": "For years, HR leaders have been told to move beyond jobs and build a skills-based organisation. So companies built skills taxonomies, introduced skills platforms, rolled out self-assessments and started using AI to extract skills from CVs and HR systems."
+        },
+        {
+          "type": "p",
+          "text": "**But where did all that skills data actually come from?** If the answer is [what people say](blog/self-assessed-skills-overrate), [what managers think](blog/manager-ratings-rater-bias) or [what an algorithm assumes](blog/ai-skills-inference-limits), you’ve built a sophisticated picture of something that was never measured."
+        },
+        {
+          "type": "image",
+          "file": "skills-data-exhibit-1.avif",
+          "alt": "Exhibit 1: four sources of skills data scored on six reliability tests. Only objective assessment holds up on accuracy, consistency, level and comparability.",
+          "width": 1600,
+          "height": 1278
+        },
+        {
+          "type": "p",
+          "text": "That matters, because skills data is now the foundation for decisions about hiring, promotion, succession and internal mobility. If it’s unreliable, those decisions are on shaky ground."
+        },
+        {
+          "type": "h2",
+          "text": "What self-ratings can and can’t tell you"
+        },
+        {
+          "type": "p",
+          "text": "Asking employees to rate their own skills feels logical, but people are unreliable judges of their own abilities. Zell and Krizan (2014) combined 22 meta-analyses and found that self-ratings are only loosely connected to how well people actually perform."
+        },
+        {
+          "type": "image",
+          "file": "skills-data-exhibit-2.avif",
+          "alt": "Exhibit 2: agreement between two sources rating the same person. Structured interviews agree far more often than self or manager ratings.",
+          "width": 1600,
+          "height": 1304
+        },
+        {
+          "type": "p",
+          "text": "The gap is widest where it matters most. In Kruger and Dunning’s study, people in the bottom quarter beat only 12% of the group but believed they had beaten 62%."
+        },
+        {
+          "type": "p",
+          "text": "Manager ratings don’t close the gap. Research by Scullen, Mount and Goff, covering 360-degree ratings of more than 4,000 managers, found that 53–62% of each rating reflected the person giving it."
+        },
+        {
+          "type": "image",
+          "file": "skills-data-exhibit-3.avif",
+          "alt": "Exhibit 3: more than half of every 360 rating comes from the rater, 62% and 53% across two samples.",
+          "width": 1600,
+          "height": 810
+        },
+        {
+          "type": "p",
+          "text": "Self-assessments and manager feedback are still valuable context for development conversations. But for a promotion, a critical role or a succession appointment, you need to know what people can actually demonstrate."
+        },
+        {
+          "type": "h2",
+          "text": "AI can find the skills. But can it tell you how good someone is?"
+        },
+        {
+          "type": "p",
+          "text": "AI has made a genuine difference. It can scan thousands of profiles, CVs and HR records and build a skills inventory at a scale that was impossible a few years ago."
+        },
+        {
+          "type": "p",
+          "text": "But spotting that someone probably has a skill isn’t the same as knowing how good they are at it. A public skills-extraction benchmark found that only 53% of the top five skills an AI model suggested for a person were correct."
+        },
+        {
+          "type": "image",
+          "file": "skills-data-exhibit-4.avif",
+          "alt": "Exhibit 4: AI gets 53% of its top five skill suggestions right, and preferred White-associated names in 85% of biased tests.",
+          "width": 1600,
+          "height": 886
+        },
+        {
+          "type": "p",
+          "text": "**AI inference is useful for building the map. But a map isn’t the proof.**"
+        },
+        {
+          "type": "h2",
+          "text": "Why measuring everyone is now possible"
+        },
+        {
+          "type": "p",
+          "text": "The obvious answer is to assess everyone objectively. Historically, that meant assessment centres and [structured interviews](blog/structured-skills-assessment): reliable, but too slow and expensive to run across thousands of employees."
+        },
+        {
+          "type": "image",
+          "file": "skills-data-exhibit-6.avif",
+          "alt": "Exhibit 6: structured interviews agree far more often than unstructured ones, and more often than two managers do.",
+          "width": 1600,
+          "height": 1014
+        },
+        {
+          "type": "p",
+          "text": "So companies assessed a few people properly and collected less reliable data about everyone else. The answer isn’t to throw away the technology, the self-assessments or the manager feedback. It’s to stop expecting [every source of skills data](blog/types-of-skills-data) [to do the same job](blog/match-skills-data-to-decision)."
+        },
+        {
+          "type": "h2",
+          "text": "The difference between self-assessed vs measured skills"
+        },
+        {
+          "type": "p",
+          "text": "Imagine measuring the capabilities that matter against your own roles and your own definition of what good looks like, through structured questions scored the same way for everyone, across your entire workforce and in employees’ own languages."
+        },
+        {
+          "type": "p",
+          "text": "That’s the shift: from assumptions to measured evidence, from generic frameworks to your own model, and from skills dashboards that look impressive to skills intelligence that supports real decisions."
+        },
+        {
+          "type": "h2",
+          "text": "This is what decision-grade skills intelligence looks like"
+        },
+        {
+          "type": "image",
+          "file": "skills-data-exhibit-7.avif",
+          "alt": "Exhibit 7: the higher the stakes of the decision, the more it should rest on measured skills.",
+          "width": 1600,
+          "height": 1156
+        },
+        {
+          "type": "p",
+          "text": "**You can’t make better decisions about people’s capabilities without reliable evidence of what those capabilities are.**"
+        },
+        {
+          "type": "p",
+          "text": "Skillvue uses your own competency models to measure the skills that matter in your organisation. Employees aren’t asked what they’re good at. They’re assessed against the role, and not just the handful who get an assessment centre."
+        },
+        {
+          "type": "h2",
+          "text": "Skillvue makes measured skills intelligence accessible across the workforce, in employees’ own languages."
+        },
+        {
+          "type": "p",
+          "text": "Carrefour Italia assessed 6,000 store employees in a month and raised its hiring success rate from 65% to 85%. Aeroporti di Roma, which had only ever assessed people for promotions in rounds that took three to four months, assessed 4,000 operational staff for the first time, in days. [See customer stories.](customers)"
+        },
+        {
+          "type": "p",
+          "text": "Managers get better information, talent leaders get stronger evidence, and decision-makers get something they can trust and defend."
+        },
+        {
+          "type": "h2",
+          "text": "Imagine what changes when you actually know what your people can do"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Succession planning:** measured capabilities against future leadership roles, not just nominations and past performance.",
+            "**Internal mobility:** transferable capabilities, not just CVs that already match the job.",
+            "**Workforce transformation:** where critical capabilities really exist, and where the gaps are.",
+            "**Learning and development:** training based on measured proficiency, not on who believes they have a gap.",
+            "**Hiring:** what candidates can actually demonstrate, beyond experience and credentials."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**This is the real opportunity.**"
+        },
+        {
+          "type": "h3",
+          "text": "Knowing enough about your workforce to make better decisions about it."
+        },
+        {
+          "type": "h2",
+          "text": "What matters next is evidence you can stand behind"
+        },
+        {
+          "type": "p",
+          "text": "The skills-based organisation promised a world where people aren’t defined by their job titles. But if your skills data is based on assumptions, opinions and predictions, you haven’t solved the problem. You’ve just digitised it."
+        },
+        {
+          "type": "p",
+          "text": "**A skills-based organisation is only as good as the skills intelligence behind it.** When the stakes are people’s careers and your organisation’s future, guesswork isn’t good enough."
+        },
+        {
+          "type": "p",
+          "text": "**Score your own skills data against the six reliability tests our science team used, with every exhibit and source in the full research brief, “How reliable is your skills data?”** [Download the research brief](resources/insights/how-reliable-is-your-skills-data)"
+        },
+        {
+          "type": "p",
+          "text": "**Skillvue helps large organisations turn their own operating models & business goals into measured skills intelligence for their entire workforce, enabling talent leaders to provide decision-makers with evidence of what their people can actually do.**"
+        },
+        {
+          "type": "p",
+          "text": "Make talent decisions you can finally trust."
+        }
+      ],
+      "cta": "Back to Blog",
+      "cta2": "Book a Demo",
+      "heading7": "Want to go deeper? Talk to our team.",
+      "body9": "Book a demo and discover how Skillvue turns talent decisions into a competitive advantage."
+    },
+    "types-of-skills-data": {
+      "meta": {
+        "title": "Types of Skills Data: Self-Rated, Inferred or Measured",
+        "description": "Skills data reaches your HR system four ways: self-rating, manager rating, AI inference or measured assessment. Here is what each one tells you."
+      },
+      "tag": "Skills Data",
+      "heading": "Where does skills data come from? Four sources and what each one tells you",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Skills data reaches an HR system in one of four ways: people describe their own skills, managers and colleagues rate them, software infers them from CVs and job titles, or people complete a structured task that someone scores. **Only the last involves anyone seeing the skill in use.**"
+        },
+        {
+          "type": "figure",
+          "name": "hero",
+          "alt": "Four sources of skills data feed a talent decision; only measured skills reach it as evidence.",
+          "sources": [
+            {
+              "label": "Self-assessed",
+              "items": [
+                "An opinion of oneself"
+              ]
+            },
+            {
+              "label": "Rated",
+              "items": [
+                "An opinion of someone else"
+              ]
+            },
+            {
+              "label": "Inferred",
+              "items": [
+                "An estimate from records"
+              ]
+            },
+            {
+              "label": "Measured",
+              "items": [
+                "The skill, seen in use"
+              ]
+            }
+          ],
+          "decision": {
+            "label": "Talent decision",
+            "items": [
+              "Hiring, promotion, succession"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "That difference decides how far you can trust the data. A skill someone says they have and a skill they can show are two very different things."
+        },
+        {
+          "type": "p",
+          "text": "**You can't make objective talent decisions with subjective skills data.**"
+        },
+        {
+          "type": "h2",
+          "text": "The four sources of skills data"
+        },
+        {
+          "type": "figure",
+          "name": "sources",
+          "alt": "The four sources of skills data: who supplies each one and what it tells you.",
+          "edge": "tells you",
+          "sources": [
+            {
+              "from": {
+                "label": "Self-assessed",
+                "items": [
+                  "The person",
+                  "Profile, survey, form"
+                ]
+              },
+              "tells": {
+                "label": "How confident",
+                "items": [
+                  "people feel, and what",
+                  "they want to learn"
+                ]
+              }
+            },
+            {
+              "from": {
+                "label": "Rated",
+                "items": [
+                  "Managers, peers, team",
+                  "Reviews, 360s"
+                ]
+              },
+              "tells": {
+                "label": "The rater’s view",
+                "items": [
+                  "and the rater’s",
+                  "own standard"
+                ]
+              }
+            },
+            {
+              "from": {
+                "label": "Inferred",
+                "items": [
+                  "Software",
+                  "CVs, job titles, records"
+                ]
+              },
+              "tells": {
+                "label": "Probable skills",
+                "items": [
+                  "Traces of a skill,",
+                  "not the skill"
+                ]
+              }
+            },
+            {
+              "from": {
+                "label": "Measured",
+                "items": [
+                  "A task built for the role",
+                  "One standard for all"
+                ]
+              },
+              "tells": {
+                "label": "The skill in use",
+                "items": [
+                  "Scored the way a",
+                  "trained assessor would"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "1. Self-assessed skills"
+        },
+        {
+          "type": "p",
+          "text": "People rate or describe their own skills, in a profile, a survey or a form. It is cheap, and everyone can fill it in. It tells you **how confident people feel**, and what they want to learn next."
+        },
+        {
+          "type": "more",
+          "text": "Read more: [why people overrate their own skills](blog/self-assessed-skills-overrate)."
+        },
+        {
+          "type": "h3",
+          "text": "2. Rated skills"
+        },
+        {
+          "type": "p",
+          "text": "Managers, peers or teams rate a person. Ratings from managers are where most promotion and confirmation decisions start. The score reflects what the rater knows and **the rater's own standard**."
+        },
+        {
+          "type": "more",
+          "text": "Read more: [why more than half of a manager rating reflects the rater](blog/manager-ratings-rater-bias)."
+        },
+        {
+          "type": "h3",
+          "text": "3. Inferred skills"
+        },
+        {
+          "type": "p",
+          "text": "Software reads CVs, job titles, profiles and HR records and estimates which skills a person probably has. It keeps an inventory current without anyone filling in a form. It reads **traces of skills, not the skills themselves**."
+        },
+        {
+          "type": "more",
+          "text": "Read more: [what AI skills inference can and can’t tell you](blog/ai-skills-inference-limits)."
+        },
+        {
+          "type": "h3",
+          "text": "4. Measured skills"
+        },
+        {
+          "type": "p",
+          "text": "A person answers questions or completes a task built for the role, and it is scored against the same standard for everyone, the way a trained assessor would score it."
+        },
+        {
+          "type": "more",
+          "text": "Read more: [how a structured skills assessment works](blog/structured-skills-assessment)."
+        },
+        {
+          "type": "h2",
+          "text": "Why the type of skills data matters"
+        },
+        {
+          "type": "p",
+          "text": "When Gartner asked 190 HR leaders in 2024 whether their organisation had reliable data on its workforce's skills, **8% said yes**. The other 92% have plenty of data, in the form of profiles, competency frameworks, review scores and, increasingly, skills tags generated by AI. What they lack is data anyone would bet a promotion on."
+        },
+        {
+          "type": "p",
+          "text": "The research brief behind this series finds that the cause is **how the data is collected, not how much of it there is**. The harder a skill is to observe, the less an opinion about it is worth."
+        },
+        {
+          "type": "more",
+          "text": "The full findings are in [our research brief](resources/insights/how-reliable-is-your-skills-data)."
+        },
+        {
+          "type": "h2",
+          "text": "How to tell which type of skills data you have"
+        },
+        {
+          "type": "p",
+          "text": "Ask three questions about any skill in your system."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Did anyone see this person use the skill? If not, it is an opinion or an estimate.",
+            "Was it scored against the same standard for everyone? If not, scores are not comparable across managers, sites or countries.",
+            "Does it say how good the person is, or only that the skill probably exists? Proficiency is the part inference struggles with."
+          ]
+        },
+        {
+          "type": "figure",
+          "name": "questions",
+          "alt": "Three questions to tell which type of skills data you have: seen in use, same standard, how good.",
+          "yes": "yes",
+          "no": "no",
+          "questions": [
+            {
+              "label": "Seen in use?",
+              "items": [
+                "Did anyone see the",
+                "person use the skill?"
+              ]
+            },
+            {
+              "label": "Same standard?",
+              "items": [
+                "Scored the same way",
+                "for everyone?"
+              ]
+            },
+            {
+              "label": "How good?",
+              "items": [
+                "A level, not just",
+                "that it exists?"
+              ]
+            }
+          ],
+          "outcomes": [
+            {
+              "label": "Opinion or estimate",
+              "items": []
+            },
+            {
+              "label": "Not comparable",
+              "items": [
+                "across managers or sites"
+              ]
+            },
+            {
+              "label": "Presence only",
+              "items": [
+                "level unknown"
+              ]
+            }
+          ],
+          "result": {
+            "label": "Measured",
+            "items": [
+              "Fit for a promotion",
+              "or a critical role"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "A skill nobody has watched someone use is an opinion about that person, however neatly it sits in the system."
+        },
+        {
+          "type": "h2",
+          "text": "Each type has a use"
+        },
+        {
+          "type": "p",
+          "text": "None of these sources needs to go. Inference is a useful map of where skills probably are, and self-ratings and manager feedback belong in every development conversation."
+        },
+        {
+          "type": "p",
+          "text": "What changes is **how much each one is trusted for each decision**. For a promotion or a critical role, the decision should rest on skills measured against the same standard for everyone."
+        },
+        {
+          "type": "more",
+          "text": "[How to match skills data to the decision](blog/match-skills-data-to-decision) shows how to check it."
+        },
+        {
+          "type": "p",
+          "text": "See how Skillvue measures skills against your own roles: [Skillvue Assess](product/skillvue-assess)."
+        },
+        {
+          "type": "more",
+          "text": "The method behind every score is on [our Science page](science)."
+        }
+      ],
+      "faq": {
+        "heading": "FAQ",
+        "items": [
+          {
+            "q": "What is skills data?",
+            "a": "Skills data is the information an organisation holds about what its people can do. It comes from self-ratings, manager and peer ratings, AI inference from CVs and job titles, or structured assessments scored against a standard."
+          },
+          {
+            "q": "What is the difference between self-assessed and measured skills?",
+            "a": "A self-assessed skill is what someone says they can do. A measured skill is what they show when they answer questions or complete a task built for the role, scored against the same standard for everyone."
+          },
+          {
+            "q": "Is inferred skills data reliable?",
+            "a": "Inference is useful for finding where a skill probably exists. It is much weaker at saying how well someone uses it. Mercer describes attempts to infer proficiency as \"still in their infancy\"."
+          },
+          {
+            "q": "How common is reliable skills data?",
+            "a": "In a 2024 Gartner survey of 190 HR leaders, 8% said their organisation had reliable data on its workforce's skills."
+          },
+          {
+            "q": "Should I stop using self-assessments and manager ratings?",
+            "a": "No. Self-ratings and manager feedback are useful for development conversations. For decisions that change someone's job, pay or career, rely on skills that were measured."
+          }
+        ]
+      },
+      "cta": "Back to Blog",
+      "cta2": "Book a Demo",
+      "heading7": "Want to go deeper? Talk to our team.",
+      "body9": "Book a demo and discover how Skillvue turns talent decisions into a competitive advantage."
+    },
+    "self-assessed-skills-overrate": {
+      "meta": {
+        "title": "Self-Assessed Skills: Why People Overrate Themselves",
+        "description": "People who score lowest on a skills test rate themselves well above average. What research says on self-assessment, AI skills and its best use."
+      },
+      "tag": "Skills Data",
+      "heading": "Why people overrate their own skills, and what self-assessment is still good for",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "People are poor judges of their own skills, and **the least skilled are the most confident**. Across decades of studies, the link between how people rate their skills and how they perform when tested is weak: on a scale where 0 means no link and 1 a perfect match, it averages .29 (Zell & Krizan, 2014). Rank a team by self-rating and again by tested skill, and you get two very different lists."
+        },
+        {
+          "type": "figure",
+          "name": "flow",
+          "alt": "How people rate their own skills is only weakly linked to how they perform when tested.",
+          "steps": [
+            {
+              "label": "Self-rating",
+              "items": [
+                "How people see",
+                "their own skills"
+              ]
+            },
+            {
+              "label": "Tested result",
+              "items": [
+                "How they perform",
+                "when tested"
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "label": "weak link",
+              "dashed": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "That makes self-assessment a poor base for talent decisions. It remains useful for one thing: it shows **what someone wants to learn next**."
+        },
+        {
+          "type": "h2",
+          "text": "What the classic study found"
+        },
+        {
+          "type": "p",
+          "text": "In the study Kruger and Dunning published in 1999, people who scored in the bottom quarter of a skills test placed themselves **around the 62nd percentile**. Their results put them **around the 12th**."
+        },
+        {
+          "type": "p",
+          "text": "Self-assessment is the cheapest [source of skills data](blog/types-of-skills-data), which is why most companies still build on it. Everyone can fill in a form. The problem is what the form measures: **how people see themselves, not what they can do**."
+        },
+        {
+          "type": "p",
+          "text": "Employees also tend to rate themselves higher than [their managers do](blog/manager-ratings-rater-bias). An employee's view of themselves agrees even less with their manager's view, usually because the employee rates higher."
+        },
+        {
+          "type": "h2",
+          "text": "AI skills follow the same pattern, and AI may make it worse"
+        },
+        {
+          "type": "p",
+          "text": "The newest skills show the same gap. In one study, people who used ChatGPT overrated how well they had done, and those who knew most about AI judged themselves least accurately (Fernandes et al., 2025)."
+        },
+        {
+          "type": "h2",
+          "text": "What this means for AI readiness surveys"
+        },
+        {
+          "type": "p",
+          "text": "Many companies now measure AI readiness with a self-assessment survey. The result is **a list of the people who feel ready**. That is not the same list as the people who are ready."
+        },
+        {
+          "type": "p",
+          "text": "If the survey drives a decision, such as who joins an AI programme, who gets a role or where to invest in training, **check a sample against a measured result first**."
+        },
+        {
+          "type": "more",
+          "text": "Read [the full research brief](resources/insights/how-reliable-is-your-skills-data)."
+        },
+        {
+          "type": "h2",
+          "text": "What self-assessment is good for"
+        },
+        {
+          "type": "p",
+          "text": "Self-ratings are still useful, and the research does not say to drop them."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "They show ambition: what people want to learn and where they want to go.",
+            "They start a development conversation.",
+            "They are cheap to collect for everyone, so they work for a first picture."
+          ]
+        },
+        {
+          "type": "figure",
+          "name": "split",
+          "alt": "Self-ratings are good for development, and a weak base for decisions on someone’s job, pay or career.",
+          "source": {
+            "label": "Self-ratings",
+            "items": [
+              "How people see themselves"
+            ]
+          },
+          "branches": [
+            {
+              "label": "good for",
+              "box": {
+                "label": "Development",
+                "items": [
+                  "Ambition, what to learn next,",
+                  "a first picture for everyone"
+                ]
+              }
+            },
+            {
+              "label": "weak base for",
+              "dashed": true,
+              "box": {
+                "label": "Career decisions",
+                "items": [
+                  "A promotion, a critical role,",
+                  "job, pay or career"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**They are a weak base** for a promotion, a critical role or any decision that changes someone's job, pay or career. For those, the decision should rest on skills measured against the same standard for everyone."
+        },
+        {
+          "type": "h2",
+          "text": "How to use self-assessment well"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Label self-ratings as what they are: how people see themselves.",
+            "Use them to find development interests, not to rank people.",
+            "Compare a sample of self-ratings with a measured result to see how big the gap is in your own company.",
+            "Keep measured skills for decisions that change a career."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Skillvue measures skills against your own roles, so you can run that comparison: [Skillvue Assess](product/skillvue-assess)."
+        },
+        {
+          "type": "more",
+          "text": "The method behind every score is on [our Science page](science)."
+        }
+      ],
+      "faq": {
+        "heading": "FAQ",
+        "items": [
+          {
+            "q": "Are self-assessments accurate?",
+            "a": "Usually not very. On a scale where 0 means no link and 1 a perfect match, self-ratings and tested performance average .29 (Zell & Krizan, 2014). Rank a team both ways and you get two very different lists."
+          },
+          {
+            "q": "What is the Dunning-Kruger effect at work?",
+            "a": "It describes people with low skill who rate themselves far above their level. In the 1999 study by Kruger and Dunning, people in the bottom quarter placed themselves around the 62nd percentile, when their results put them around the 12th."
+          },
+          {
+            "q": "Can I measure AI readiness with a survey?",
+            "a": "A survey shows who feels ready. In one study, people who used ChatGPT overrated how well they had done, and those who knew most about AI judged themselves least accurately (Fernandes et al., 2025). A measured assessment gives a more reliable picture."
+          },
+          {
+            "q": "When are self-assessments still useful?",
+            "a": "For development. They show what someone wants to learn next and give a manager a starting point for a conversation."
+          }
+        ]
+      },
+      "cta": "Back to Blog",
+      "cta2": "Book a Demo",
+      "heading7": "Want to go deeper? Talk to our team.",
+      "body9": "Book a demo and discover how Skillvue turns talent decisions into a competitive advantage."
+    },
+    "manager-ratings-rater-bias": {
+      "meta": {
+        "title": "Manager Ratings: Why Most of the Score Reflects the Rater",
+        "description": "In a study of 4,000+ managers, 53% to 62% of each rating came from the rater. Why manager and 360 ratings differ, and how to make them comparable."
+      },
+      "tag": "Skills Data",
+      "heading": "Manager ratings and skills: why more than half of a rating reflects the rater",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Two managers can rate the same employee and give very different scores, even when both mean well."
+        },
+        {
+          "type": "figure",
+          "name": "split",
+          "alt": "The same employee rated by two managers gets two different scores, because each manager works to a personal standard.",
+          "source": {
+            "label": "Same employee",
+            "items": [
+              "One person, two raters"
+            ]
+          },
+          "branches": [
+            {
+              "dashed": true,
+              "box": {
+                "label": "Manager A",
+                "items": [
+                  "Rewards confidence",
+                  "Gives one score"
+                ]
+              }
+            },
+            {
+              "dashed": true,
+              "box": {
+                "label": "Manager B",
+                "items": [
+                  "Rewards reliability",
+                  "Gives a different score"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In a study of more than 4,000 managers rated by their bosses, peers and teams, **between 53% and 62% of each rating came down to the person giving it** (Scullen, Mount & Goff, 2000). The actual performance of the person being rated explained about a fifth."
+        },
+        {
+          "type": "p",
+          "text": "This does not make managers bad judges of their people. It means each of them **works to a personal standard**."
+        },
+        {
+          "type": "h2",
+          "text": "What the research found"
+        },
+        {
+          "type": "p",
+          "text": "In the study, each manager was rated by several people. The scores varied more with who was doing the rating than with how well the manager performed."
+        },
+        {
+          "type": "p",
+          "text": "One rater rewards confidence. Another rewards reliability. An employee's score depends on which of them they report to."
+        },
+        {
+          "type": "h2",
+          "text": "Managers know things no assessment will capture"
+        },
+        {
+          "type": "p",
+          "text": "Good managers know their people. They see how someone handles a bad week, a difficult customer or a new team. That knowledge belongs in every development conversation."
+        },
+        {
+          "type": "p",
+          "text": "**The issue is comparability.** When each manager grades to their own standard, you cannot compare scores across managers, sites or countries."
+        },
+        {
+          "type": "figure",
+          "name": "compare",
+          "alt": "When each manager grades to their own standard, the scores cannot be compared; when everyone is scored against one standard, they can.",
+          "panels": [
+            {
+              "title": "Each manager’s own standard",
+              "dashed": true,
+              "rows": [
+                {
+                  "from": {
+                    "label": "Manager A",
+                    "items": [
+                      "Rewards confidence"
+                    ]
+                  },
+                  "to": {
+                    "label": "A score",
+                    "items": [
+                      "On A’s scale"
+                    ]
+                  }
+                },
+                {
+                  "from": {
+                    "label": "Manager B",
+                    "items": [
+                      "Rewards reliability"
+                    ]
+                  },
+                  "to": {
+                    "label": "A score",
+                    "items": [
+                      "On B’s scale"
+                    ]
+                  }
+                }
+              ],
+              "result": {
+                "label": "Not comparable",
+                "items": [
+                  "Across managers, sites or countries"
+                ]
+              }
+            },
+            {
+              "title": "One standard for everyone",
+              "rows": [
+                {
+                  "from": {
+                    "label": "Person A",
+                    "items": [
+                      "Same questions"
+                    ]
+                  },
+                  "to": {
+                    "label": "A score",
+                    "items": [
+                      "On one scale"
+                    ]
+                  }
+                },
+                {
+                  "from": {
+                    "label": "Person B",
+                    "items": [
+                      "Same questions"
+                    ]
+                  },
+                  "to": {
+                    "label": "A score",
+                    "items": [
+                      "On one scale"
+                    ]
+                  }
+                }
+              ],
+              "result": {
+                "label": "Comparable",
+                "items": [
+                  "Across managers, sites or countries"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "The stakes change the numbers"
+        },
+        {
+          "type": "p",
+          "text": "Ratings move with what they are used for. Across 22 studies, ratings collected for pay or promotion came out **noticeably more generous** than the same ratings collected for development (Jawahar & Williams, 1997)."
+        },
+        {
+          "type": "p",
+          "text": "Gender shows up as well. In 9-box data on around 30,000 employees, women were rated lower on potential while being rated higher on performance. That gap explained **up to half of the difference in how often they were promoted** (Benson, Li & Shue)."
+        },
+        {
+          "type": "h2",
+          "text": "What this looks like in a large retailer"
+        },
+        {
+          "type": "p",
+          "text": "In a retailer with hundreds of stores, this is how careers end up depending on location. One of our retail customers put it this way:"
+        },
+        {
+          "type": "p",
+          "text": "\"Two people with the same potential could have completely different career paths, not based on merit, but on geographic luck.\""
+        },
+        {
+          "type": "h2",
+          "text": "What to do about it"
+        },
+        {
+          "type": "p",
+          "text": "In the University of Phoenix and Harris Poll report (755 US HR leaders, July 2026), most said they check skills through what managers know or through performance reviews. Fewer than half said their managers are ready to assess skills at all."
+        },
+        {
+          "type": "p",
+          "text": "**Keep manager feedback for development and context.** For decisions that change someone's job, pay or career, **add a measure that uses the same standard for everyone**."
+        },
+        {
+          "type": "p",
+          "text": "Trained assessors who score against a shared standard agree with each other far more often than two managers do."
+        },
+        {
+          "type": "p",
+          "text": "See how Skillvue measures skills against your roles: [Skillvue Assess](product/skillvue-assess), and how it serves [performance management](solutions/performance-management) and [internal mobility](solutions/internal-mobility)."
+        },
+        {
+          "type": "more",
+          "text": "The method behind every score is on [our Science page](science)."
+        }
+      ],
+      "faq": {
+        "heading": "FAQ",
+        "items": [
+          {
+            "q": "Are manager ratings reliable?",
+            "a": "They are useful but uneven. In a study of more than 4,000 managers, 53% to 62% of each rating reflected the person giving it, and about a fifth reflected the person rated."
+          },
+          {
+            "q": "What is rater bias?",
+            "a": "Rater bias is the part of a score that comes from the rater, such as personal standards, leniency or preference, rather than from the person being rated."
+          },
+          {
+            "q": "Are 360 reviews accurate?",
+            "a": "The 53% to 62% figure comes from ratings given by bosses, peers and teams. A 360 review adds viewpoints, but each rating still carries the rater's own standard."
+          },
+          {
+            "q": "Why are ratings used for pay or promotion more generous?",
+            "a": "Across 22 studies, ratings collected for pay or promotion were noticeably more generous than the same ratings collected for development (Jawahar & Williams, 1997)."
+          },
+          {
+            "q": "How can I make ratings comparable across managers and sites?",
+            "a": "Keep manager feedback for context and development. For decisions that need comparable scores, add a measure scored against the same standard for everyone, such as a structured assessment run by trained assessors."
+          }
+        ]
+      },
+      "cta": "Back to Blog",
+      "cta2": "Book a Demo",
+      "heading7": "Want to go deeper? Talk to our team.",
+      "body9": "Book a demo and discover how Skillvue turns talent decisions into a competitive advantage."
+    },
+    "ai-skills-inference-limits": {
+      "meta": {
+        "title": "AI Skills Inference: What It Can and Can't Tell You",
+        "description": "AI skills inference finds where skills probably are, not how good people are. Its accuracy, bias and EU AI Act risk, and which decisions to keep it out of."
+      },
+      "tag": "Skills Data",
+      "heading": "What AI skills inference can and can't tell you",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Skills inference estimates which skills a person probably has from traces such as job titles, CVs, profiles and keywords. It is **good at finding where a skill probably exists**. It is **poor at saying how well anyone uses it**."
+        },
+        {
+          "type": "figure",
+          "name": "hero",
+          "alt": "Inference reads traces such as job titles, CVs, profiles and keywords, and returns the skills a person probably has.",
+          "solid": -1,
+          "sources": [
+            {
+              "label": "Job titles",
+              "items": [
+                "What the role was called"
+              ]
+            },
+            {
+              "label": "CVs",
+              "items": [
+                "What someone wrote"
+              ]
+            },
+            {
+              "label": "Profiles",
+              "items": [
+                "What someone listed"
+              ]
+            },
+            {
+              "label": "Keywords",
+              "items": [
+                "Words in the records"
+              ]
+            }
+          ],
+          "decision": {
+            "label": "Probable skills",
+            "items": [
+              "Where a skill",
+              "probably exists"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "AI can tell you someone has probably used Excel. It can't tell you whether they are any good at it."
+        },
+        {
+          "type": "h2",
+          "text": "What skills inference is good for"
+        },
+        {
+          "type": "p",
+          "text": "Inference is useful, and if you employ 10,000 people you probably want it. It keeps a skills inventory for the whole company up to date without anyone filling in a form. **Think of it as a map.** It shows where to look."
+        },
+        {
+          "type": "figure",
+          "name": "flow",
+          "alt": "Inference is the map that shows where to look; measurement shows how well someone uses the skill; the decision rests on the measurement.",
+          "steps": [
+            {
+              "label": "Inference",
+              "items": [
+                "The map: where a",
+                "skill probably is"
+              ]
+            },
+            {
+              "label": "Measurement",
+              "items": [
+                "How well someone",
+                "uses the skill"
+              ]
+            },
+            {
+              "label": "Decision",
+              "items": [
+                "Promotion, critical role,",
+                "job, pay or career"
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "label": "where to look",
+              "dashed": true
+            },
+            {
+              "label": "how well",
+              "strong": true
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Where inference falls short"
+        },
+        {
+          "type": "h3",
+          "text": "It reads traces, not skills"
+        },
+        {
+          "type": "p",
+          "text": "What these tools read are traces of skills: mostly job titles and keywords. Mercer describes attempts to infer proficiency as \"still in their infancy\". On a public benchmark, **only about half of the top five skills** a model proposed for each person were correct (Decorte et al., 2023)."
+        },
+        {
+          "type": "h3",
+          "text": "Soft skills stay largely invisible"
+        },
+        {
+          "type": "p",
+          "text": "Job titles and keywords drive most of what these tools pick up. Skills like handling conflict leave few traces in a CV or a job title, so they are **largely missed**."
+        },
+        {
+          "type": "h3",
+          "text": "It learns the bias in your records"
+        },
+        {
+          "type": "p",
+          "text": "The models absorb whatever bias sits in the records they learn from. In one study of résumé screening, text models **favoured White-associated names in 85% of the tests** (Wilson & Caliskan, 2024)."
+        },
+        {
+          "type": "p",
+          "text": "The issue is not AI. It is what the AI reads: **traces of a skill, or the skill in use**."
+        },
+        {
+          "type": "h2",
+          "text": "The EU AI Act"
+        },
+        {
+          "type": "p",
+          "text": "The EU AI Act **classes AI used to promote or evaluate workers as high-risk**. For an HR team, a skills inference tool that feeds a promotion decision falls in that area. Classification as high-risk brings stricter requirements. Check what applies to your case with legal counsel."
+        },
+        {
+          "type": "h2",
+          "text": "Which decisions should inference touch?"
+        },
+        {
+          "type": "p",
+          "text": "The useful question is not whether to use inference. It is **which decisions you let it touch**."
+        },
+        {
+          "type": "table",
+          "header": [
+            "Use of skills data",
+            "Inference"
+          ],
+          "rows": [
+            [
+              "Keeping a company-wide skills inventory current",
+              "Good fit"
+            ],
+            [
+              "Finding where a skill probably exists, to know where to look",
+              "Good fit"
+            ],
+            [
+              "Judging how good someone is",
+              "Weak fit"
+            ],
+            [
+              "A promotion, a critical role or any decision on someone's job, pay or career",
+              "Pair with measured skills"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For the last row, the decision should rest on skills measured against the same standard for everyone."
+        },
+        {
+          "type": "p",
+          "text": "Skillvue measures skills against your own roles and feeds the results into the HR systems you already use: [Skillvue Assess](product/skillvue-assess) and [Skillvue Map](product/skillvue-map)."
+        },
+        {
+          "type": "more",
+          "text": "The method behind every score is on [our Science page](science)."
+        }
+      ],
+      "faq": {
+        "heading": "FAQ",
+        "items": [
+          {
+            "q": "What is AI skills inference?",
+            "a": "It is the use of software to estimate which skills a person probably has, based on CVs, job titles, profiles and HR records."
+          },
+          {
+            "q": "How accurate is skills inference?",
+            "a": "On one public benchmark, about half of the top five skills a model proposed for each person were correct (Decorte et al., 2023)."
+          },
+          {
+            "q": "Can AI infer how good someone is at a skill?",
+            "a": "Not reliably. Mercer describes attempts to infer proficiency as \"still in their infancy\". Inference finds where a skill probably exists, not the level."
+          },
+          {
+            "q": "Is AI skills inference biased?",
+            "a": "It can be. Models learn the bias in the records they train on. In one résumé study, text models favoured White-associated names in 85% of the tests (Wilson & Caliskan, 2024)."
+          },
+          {
+            "q": "Is AI used to promote or evaluate workers high-risk under the EU AI Act?",
+            "a": "Yes. The Act classes AI used to promote or evaluate workers as high-risk. Check with legal counsel what that means for your tools."
+          }
+        ]
+      },
+      "cta": "Back to Blog",
+      "cta2": "Book a Demo",
+      "heading7": "Want to go deeper? Talk to our team.",
+      "body9": "Book a demo and discover how Skillvue turns talent decisions into a competitive advantage."
+    },
+    "structured-skills-assessment": {
+      "meta": {
+        "title": "Structured Interviews for Skills Assessment: How They Work",
+        "description": "A trained assessor asks role-based questions and scores every answer to one standard. Why this beats ratings, and how companies now assess thousands."
+      },
+      "tag": "Skills Data",
+      "heading": "How a structured skills assessment works, and why it holds up where ratings don't",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A structured skills assessment works like this: a trained assessor asks questions built for the role, follows up, and **scores every answer against the same standard.** It holds up where [self-ratings](blog/self-assessed-skills-overrate) and [manager ratings](blog/manager-ratings-rater-bias) don't, and it has existed for decades."
+        },
+        {
+          "type": "figure",
+          "name": "flow",
+          "alt": "A structured assessment: questions built for the role, a conversation with follow-ups, one scoring standard, and a score with the evidence behind it.",
+          "steps": [
+            {
+              "label": "Questions",
+              "items": [
+                "Built for the role"
+              ]
+            },
+            {
+              "label": "Conversation",
+              "items": [
+                "Follow-ups",
+                "and examples"
+              ]
+            },
+            {
+              "label": "One standard",
+              "items": [
+                "The same criteria",
+                "for every person"
+              ]
+            },
+            {
+              "label": "Score",
+              "items": [
+                "With the evidence",
+                "behind it"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "It is older than your HR system. The method was never the problem. **The cost was.**"
+        },
+        {
+          "type": "h2",
+          "text": "How it works"
+        },
+        {
+          "type": "ol",
+          "items": [
+            {
+              "lead": "Questions built for the role.",
+              "text": "They come from what the job requires, not from a generic list."
+            },
+            {
+              "lead": "A conversation with follow-ups.",
+              "text": "The assessor listens, asks for examples and probes the answer."
+            },
+            {
+              "lead": "One scoring standard.",
+              "text": "Every answer is scored against the same criteria, for every person."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Why it holds up better than ratings"
+        },
+        {
+          "type": "p",
+          "text": "Assessors working this way **agree with each other far more often** than two managers rating the same person."
+        },
+        {
+          "type": "p",
+          "text": "Training them on a shared standard improved their accuracy across 57 studies (Roch et al., 2012). Assessment centres run by psychologists outperformed those run by managers (Gaugler et al., 1987)."
+        },
+        {
+          "type": "p",
+          "text": "HR leaders know it too. In this year's Harris Poll (755 US HR leaders, July 2026), a skills assessment was the most common thing that made them confident in a candidate."
+        },
+        {
+          "type": "h2",
+          "text": "Why companies kept it for the leadership team"
+        },
+        {
+          "type": "p",
+          "text": "Every assessment needed an expert in the room and took weeks. So companies kept it for **a handful of senior roles**. Everyone else was judged on a CV, a self-rating or a line in a spreadsheet."
+        },
+        {
+          "type": "figure",
+          "name": "split",
+          "alt": "Because every assessment needed an expert in the room for weeks, it reached a handful of senior roles; everyone else was judged on a CV or a self-rating.",
+          "source": {
+            "label": "Assessment by an expert",
+            "items": [
+              "In the room, for weeks"
+            ]
+          },
+          "branches": [
+            {
+              "label": "reached",
+              "strong": true,
+              "box": {
+                "label": "A handful of senior roles",
+                "items": [
+                  "Assessed on one standard"
+                ]
+              }
+            },
+            {
+              "label": "never reached",
+              "dashed": true,
+              "box": {
+                "label": "Everyone else",
+                "items": [
+                  "A CV, a self-rating or a",
+                  "line in a spreadsheet"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "What has changed"
+        },
+        {
+          "type": "p",
+          "text": "Skillvue combines psychometric science with AI: it builds the questions from a company's own roles and leadership model, and scores every answer against the same standard, **the way a trained assessor would**. In a validation study, its scores closely matched those of trained human experts."
+        },
+        {
+          "type": "p",
+          "text": "The questions are asked as a conversation, in the person's own language. Every candidate and employee can be assessed on the same standard."
+        },
+        {
+          "type": "p",
+          "text": "Every score comes with a justification and the evidence behind it, so you can see how it was reached. **The manager still makes the call.**"
+        },
+        {
+          "type": "p",
+          "text": "Two examples from Skillvue customers:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Aeroporti di Roma assessed 4,000 operational staff this way for the first time.",
+            "Carrefour Italia assessed 6,000 store employees in a single month."
+          ]
+        },
+        {
+          "type": "more",
+          "text": "See [Skillvue Assess](product/skillvue-assess), [Skillvue for talent acquisition](solutions/talent-acquisition) and [our Science page](science)."
+        },
+        {
+          "type": "h2",
+          "text": "What to look for in any structured assessment"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Questions built from the roles you are assessing.",
+            "Follow-up questions, not a fixed form.",
+            "The same scoring standard for everyone.",
+            "A score that shows how it was reached.",
+            "A person who still decides."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Which roles in your company have never been properly assessed?"
+        },
+        {
+          "type": "p",
+          "text": "For many companies the answer is **most of them**, because it cost too much. That is the cost this approach removes."
+        }
+      ],
+      "faq": {
+        "heading": "FAQ",
+        "items": [
+          {
+            "q": "What is a structured interview?",
+            "a": "A structured interview uses questions built for the role, asked in a set way and scored against the same standard for every person."
+          },
+          {
+            "q": "Is a structured assessment more reliable than a manager rating?",
+            "a": "Assessors trained on a shared standard agree with each other far more often than two managers rating the same person do."
+          },
+          {
+            "q": "Why was structured assessment kept for senior roles?",
+            "a": "It needed an expert in the room and took weeks, so companies reserved it for leadership."
+          },
+          {
+            "q": "How long does it take to assess thousands of people?",
+            "a": "Carrefour Italia assessed 6,000 store employees in a single month."
+          },
+          {
+            "q": "Does the manager still make the decision?",
+            "a": "Yes. The assessment adds a measured, comparable input. The manager still makes the call."
+          }
+        ]
+      },
+      "cta": "Back to Blog",
+      "cta2": "Book a Demo",
+      "heading7": "Want to go deeper? Talk to our team.",
+      "body9": "Book a demo and discover how Skillvue turns talent decisions into a competitive advantage."
+    },
+    "match-skills-data-to-decision": {
+      "meta": {
+        "title": "Which Skills Data Should Drive Each Talent Decision?",
+        "description": "Keep every source of skills data, but trust each one differently. A three-step check and a six-test scorecard to match your data to the decision."
+      },
+      "tag": "Skills Data",
+      "heading": "How to match skills data to the decision: a three-step check",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Keep every source of skills data you have, but **stop trusting them all equally**. Use inference to find where to look, use self-ratings and manager feedback for development conversations, and rely on measured skills for any decision that changes someone's job, pay or career."
+        },
+        {
+          "type": "figure",
+          "name": "ladder",
+          "alt": "The bigger the decision, the more measured evidence it needs: inference for the skills inventory, self-ratings and manager feedback for development, measured skills for a promotion or a critical role.",
+          "axis": "The bigger the decision, the more measured evidence it needs",
+          "steps": [
+            {
+              "label": "Skills inventory",
+              "items": [
+                "Lean on inference"
+              ]
+            },
+            {
+              "label": "Development",
+              "items": [
+                "Self-ratings and",
+                "manager feedback"
+              ]
+            },
+            {
+              "label": "Promotion, critical role",
+              "items": [
+                "Measured skills"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**The bigger the decision, the more measured evidence it needs.**"
+        },
+        {
+          "type": "h2",
+          "text": "Match the data to the decision"
+        },
+        {
+          "type": "table",
+          "header": [
+            "Decision",
+            "Data to lean on"
+          ],
+          "rows": [
+            [
+              "Keeping a skills inventory current",
+              "Inference"
+            ],
+            [
+              "Finding where to look for a skill",
+              "Inference"
+            ],
+            [
+              "A development conversation",
+              "Self-ratings and manager feedback"
+            ],
+            [
+              "A promotion, a critical role, or any decision on job, pay or career",
+              "Measured skills"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "This table is our reading of the research brief's conclusion."
+        },
+        {
+          "type": "figure",
+          "name": "flow",
+          "alt": "Three steps: score every source against six tests, use inference to find where to look, and measure properly for critical roles and career decisions.",
+          "steps": [
+            {
+              "label": "Step 1",
+              "items": [
+                "Score every source",
+                "against six tests"
+              ]
+            },
+            {
+              "label": "Step 2",
+              "items": [
+                "Use inference to",
+                "find where to look"
+              ]
+            },
+            {
+              "label": "Step 3",
+              "items": [
+                "Measure properly for",
+                "career decisions"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Step 1: score every source against six tests"
+        },
+        {
+          "type": "p",
+          "text": "Before a source of skills data feeds another decision, ask six questions about it."
+        },
+        {
+          "type": "ol",
+          "items": [
+            {
+              "lead": "Accuracy.",
+              "text": "Does the result agree with an independent measure?"
+            },
+            {
+              "lead": "Consistency.",
+              "text": "Would two raters reach the same answer?"
+            },
+            {
+              "lead": "Bias.",
+              "text": "Is it free of leniency and bias?"
+            },
+            {
+              "lead": "Proficiency level.",
+              "text": "Does it tell you how good someone is, not only that the skill exists?"
+            },
+            {
+              "lead": "Comparability.",
+              "text": "Can you compare it across managers, sites and countries?"
+            },
+            {
+              "lead": "Coverage.",
+              "text": "Can you collect it for everyone?"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The brief scores four sources on these tests: self-assessment, manager ratings, AI inference and measured assessment. In the brief, **only structured assessment holds up on every test**."
+        },
+        {
+          "type": "p",
+          "text": "What the sources tell you, in short:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Self-ratings are cheap and cover everyone, but the link to tested performance is weak. See [why people overrate their own skills](blog/self-assessed-skills-overrate).",
+            "Manager ratings carry the rater's own standard, so they are hard to compare. See [why a manager rating reflects the rater](blog/manager-ratings-rater-bias).",
+            "Inference covers everyone, but it reads traces and says little about proficiency. See [what AI skills inference can and can’t tell you](blog/ai-skills-inference-limits).",
+            "Structured assessment is accurate and consistent. It used to be costly to run at scale. See [how a structured skills assessment works](blog/structured-skills-assessment)."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Step 2: use inference to find where to look"
+        },
+        {
+          "type": "p",
+          "text": "Inference is a good map. It keeps the inventory current and points to where a skill probably exists. Use it to decide where to look closer, **not to decide who gets the job**."
+        },
+        {
+          "type": "h2",
+          "text": "Step 3: measure properly for critical roles and career decisions"
+        },
+        {
+          "type": "p",
+          "text": "For critical roles, and for every decision that changes someone's job, pay or career, measure proficiency against the same standard for everyone."
+        },
+        {
+          "type": "p",
+          "text": "Skillvue asks questions built from your own roles and shows how each score was reached: [Skillvue Assess](product/skillvue-assess)."
+        },
+        {
+          "type": "more",
+          "text": "The method behind every score is on [our Science page](science)."
+        },
+        {
+          "type": "h2",
+          "text": "The next store manager will still be picked by a person"
+        },
+        {
+          "type": "p",
+          "text": "Nothing here removes the human decision. What you choose is what the person making it looks at: **opinions about the candidates, or what the candidates have shown they can do**."
+        },
+        {
+          "type": "p",
+          "text": "Which decision in your company runs on the weakest data right now?"
+        },
+        {
+          "type": "more",
+          "text": "Read [the research brief](resources/insights/how-reliable-is-your-skills-data) or start from [the four sources of skills data](blog/types-of-skills-data)."
+        }
+      ],
+      "faq": {
+        "heading": "FAQ",
+        "items": [
+          {
+            "q": "What does decision-grade skills data mean?",
+            "a": "It means skills data that makes a talent decision defensible: you can explain it to a manager, an employee or a works council. The brief tests it on six points: accuracy, consistency, bias, proficiency level, comparability and coverage."
+          },
+          {
+            "q": "Which skills data should I use for promotions?",
+            "a": "Use skills measured against the same standard for everyone. Self-ratings and manager feedback add context, and inference helps find candidates. They should not carry the decision alone."
+          },
+          {
+            "q": "How do I check whether my skills data is reliable?",
+            "a": "Score each source against the six tests: accuracy, consistency, bias, proficiency level, comparability and coverage."
+          },
+          {
+            "q": "Do I have to drop self-assessments, manager ratings or AI inference?",
+            "a": "No. Keep them. Inference is a good map, self-ratings show ambition and manager feedback belongs in every development conversation. What changes is how much each one is trusted for each decision."
+          },
+          {
+            "q": "Where do I start?",
+            "a": "List the decisions that change someone's job, pay or career, and check what data each one rests on. Start with the one that runs on the weakest data."
+          }
+        ]
+      },
+      "cta": "Back to Blog",
+      "cta2": "Book a Demo",
+      "heading7": "Want to go deeper? Talk to our team.",
+      "body9": "Book a demo and discover how Skillvue turns talent decisions into a competitive advantage."
+    },
+    "series": {
+      "part": "Part {n} of {total}",
+      "inSeries": "The series in {total} articles",
+      "deeper": "Want to go deeper?",
+      "heading": "Most skills data isn’t decision-grade",
+      "overview": "Overview",
+      "previous": "Previous",
+      "next": "Next",
+      "research": "Read the research",
+      "short": {
+        "skills-data-decision-grade": "The overview",
+        "types-of-skills-data": "Where skills data comes from",
+        "self-assessed-skills-overrate": "Why people overrate their skills",
+        "manager-ratings-rater-bias": "What a manager rating measures",
+        "ai-skills-inference-limits": "What AI skills inference can tell you",
+        "structured-skills-assessment": "How a structured assessment works",
+        "match-skills-data-to-decision": "Which data for which decision"
       }
     }
   },
@@ -9416,6 +11158,59 @@
     },
     "insights": {
       "items": {
+        "how-reliable-is-your-skills-data": {
+          "title": "Most skills data is not decision-grade. How it is collected is the reason.",
+          "shortDesc": "Self-assessment, manager ratings, AI inference and objective assessment, scored on six reliability tests. Only objective assessment passes them all.",
+          "fullDesc": "This research brief scores self-assessment, manager and peer ratings, AI skills inference and objective assessment against six reliability tests: accuracy, consistency, freedom from bias, proficiency level, comparability and coverage. Drawing on four decades of measurement research, it shows why self- and co-assessment say more about the rater than about the skill, where inference helps and where it stops, and sets out a simple operating model: inference to scale, objective assessment to validate.",
+          "heroDesc": "Skillvue Science compared the four sources of skills data on one question: how accurate, consistent and unbiased is the data each one produces? Four decades of measurement research give a clear answer.",
+          "takeaways": {
+            "t1": "Only 8% of organisations report reliable data on their workforce’s skills (Gartner, 2024).",
+            "t2": "Of the four sources of skills data, only objective assessment passes all six reliability tests.",
+            "t3": "Over half of a manager’s rating reflects the person giving it, not the person rated (Scullen, Mount & Goff, 2000).",
+            "t4": "Self-ratings are only loosely linked to tested skill, and the least skilled overrate themselves the most."
+          },
+          "chapters": {
+            "c1": {
+              "title": "Skills data is the weak link",
+              "desc": "Four sources of skills data scored on six reliability tests, and why only 8% of organisations trust the skills data they have."
+            },
+            "c2": {
+              "title": "Self- and co-assessment measure the rater",
+              "desc": "Self-ratings drift upwards, two raters rarely agree, and ratings tied to pay or promotion grow more lenient."
+            },
+            "c3": {
+              "title": "Inference finds presence, not proficiency",
+              "desc": "AI inference maps where skills probably sit across the workforce, but it reads signals about skills and inherits the bias in its data."
+            },
+            "c4": {
+              "title": "Trained assessors set the benchmark",
+              "desc": "Structure and frame-of-reference training turn judgement into consistent data, and set the bar any scalable method has to meet."
+            },
+            "c5": {
+              "title": "Match the evidence to the stakes",
+              "desc": "An operating model in three steps: audit every data source, infer broadly, and validate what matters with objective assessment."
+            }
+          },
+          "stats": {
+            "s1": {
+              "value": "8",
+              "unit": "%",
+              "label": "of organisations say they have reliable data on their workforce’s skills (Gartner, 2024)"
+            },
+            "s2": {
+              "value": "1 in 4",
+              "label": "sources of skills data passes all six reliability tests: objective assessment"
+            },
+            "s3": {
+              "value": "Over half",
+              "label": "of a manager’s rating reflects the person giving it, not the person rated (Scullen, Mount & Goff, 2000)"
+            }
+          },
+          "meta": {
+            "title": "How Reliable Is Your Skills Data? Research Brief | Skillvue",
+            "description": "Self-assessment, manager ratings, AI inference and objective assessment scored on six reliability tests. A Skillvue Science research brief on decision-grade skills data."
+          }
+        },
         "beyond-skills": {
           "title": "Beyond Skills. Measuring Aspirations and Motivation",
           "shortDesc": "How to measure career aspirations and motivation to predict long-term job success.",

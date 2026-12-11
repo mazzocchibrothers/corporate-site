@@ -47,4 +47,9 @@ export const routing = defineRouting({
   defaultLocale: 'en',
   localePrefix: 'as-needed',
   pathnames,
+  // hreflang is stated once, in each page's HTML (i18n/metadata.ts) and in the
+  // sitemap, both of which know which pages exist in which language. The
+  // middleware's HTTP Link header does not: it named an Italian URL for
+  // English-only pages, one that 404s.
+  alternateLinks: false,
 });

@@ -115,6 +115,48 @@
     }
   },
   {
+    "id": "blog/skills-data-decision-grade",
+    "paths": {
+      "en": "/blog/skills-data-decision-grade"
+    }
+  },
+  {
+    "id": "blog/types-of-skills-data",
+    "paths": {
+      "en": "/blog/types-of-skills-data"
+    }
+  },
+  {
+    "id": "blog/self-assessed-skills-overrate",
+    "paths": {
+      "en": "/blog/self-assessed-skills-overrate"
+    }
+  },
+  {
+    "id": "blog/manager-ratings-rater-bias",
+    "paths": {
+      "en": "/blog/manager-ratings-rater-bias"
+    }
+  },
+  {
+    "id": "blog/ai-skills-inference-limits",
+    "paths": {
+      "en": "/blog/ai-skills-inference-limits"
+    }
+  },
+  {
+    "id": "blog/structured-skills-assessment",
+    "paths": {
+      "en": "/blog/structured-skills-assessment"
+    }
+  },
+  {
+    "id": "blog/match-skills-data-to-decision",
+    "paths": {
+      "en": "/blog/match-skills-data-to-decision"
+    }
+  },
+  {
     "id": "become-a-partner",
     "paths": {
       "en": "/become-a-partner",

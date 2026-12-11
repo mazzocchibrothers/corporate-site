@@ -18,7 +18,11 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useLocale } from 'next-intl';
 import { useCallback } from 'react';
 import { routes } from './routes';
-import { internalPathIn, localizePathIn, routeAt, type Locale } from './urls';
+import { whitepapers } from '@/data/whitepapers';
+import { switchTarget, type Locale } from './urls';
+
+// The languages each research paper exists in (the parent route is bilingual).
+const INSIGHT_LOCALES = Object.fromEntries(whitepapers.map((w) => [w.slug, w.languageAvailability]));
 
 export function useSwitchLocale() {
   const router = useRouter();
@@ -50,21 +54,11 @@ export function useSwitchLocale() {
       // routeAt matches against routes.json paths, which are stored without
       // the /it prefix pathFor adds for display — strip it before matching,
       // same as internalPathIn does.
-      const currentLocale = current as Locale;
-      const [prefixed] = pathname.split(/(?=[?#])/);
-      const unprefixed =
-        currentLocale === 'en' ? prefixed : prefixed.replace(/^\/it(?=\/|$)/, '') || '/';
-      const route = routeAt(routes, unprefixed, currentLocale);
-      if (route && route.paths[locale as Locale] === undefined) {
-        router.push(locale === 'en' ? '/' : '/it');
-        return;
-      }
-
-      const internal = internalPathIn(routes, pathname, current as Locale);
-      // Plain next/navigation, not i18n/navigation: the target is already
-      // localized, and localizing it a second time is exactly what this hook
-      // must not do.
-      router.push(localizePathIn(routes, internal, locale as Locale));
+      // Which page that is lives in switchTarget (i18n/urls.ts), where
+      // scripts/check-navigation.mjs tests it. Plain next/navigation, not
+      // i18n/navigation: the target is already localized, and localizing it a
+      // second time is exactly what this hook must not do.
+      router.push(switchTarget(routes, pathname, current as Locale, locale as Locale, INSIGHT_LOCALES));
     },
     [router, pathname, current],
   );
