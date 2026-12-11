@@ -10,60 +10,25 @@ type Lens = { name: string; headline: string; summary: string };
 
 /**
  * The five lenses on the figure, in the list's order, from the design: each
- * lens circle's centre and its node on the outer ring (a 540 × 560 viewBox,
- * centred on 270, 288). The dot and the label sit together at the circle's
- * centre.
+ * lens circle's centre, its node on the outer ring, and where its dot and
+ * label sit, out towards the circle's far edge (a 540 × 560 viewBox, centred
+ * on 270, 288).
  */
-const LENSES: { c: [number, number]; node: [number, number] }[] = [
-  { c: [270, 196], node: [270, 30] },
-  { c: [357.5, 259.6], node: [515.4, 208.3] },
-  { c: [324.1, 362.4], node: [421.6, 496.7] },
-  { c: [215.9, 362.4], node: [118.4, 496.7] },
-  { c: [182.5, 259.6], node: [24.6, 208.3] },
+const LENSES: { c: [number, number]; node: [number, number]; mark: [number, number] }[] = [
+  { c: [270, 196], node: [270, 30], mark: [270, 120] },
+  { c: [357.5, 259.6], node: [515.4, 208.3], mark: [410.8, 222.3] },
+  { c: [324.1, 362.4], node: [421.6, 496.7], mark: [357, 387.7] },
+  { c: [215.9, 362.4], node: [118.4, 496.7], mark: [183, 387.7] },
+  { c: [182.5, 259.6], node: [24.6, 208.3], mark: [129.2, 222.3] },
 ];
-
-/**
- * A long name ("Competenze di ruolo") would run into the profile at the centre,
- * so it breaks at the space nearest its middle.
- */
-function lines(name: string): string[] {
-  if (name.length <= 14 || !name.includes(' ')) return [name];
-  const mid = name.length / 2;
-  let at = -1;
-  for (let i = name.indexOf(' '); i !== -1; i = name.indexOf(' ', i + 1)) {
-    if (at === -1 || Math.abs(i - mid) < Math.abs(at - mid)) at = i;
-  }
-  return [name.slice(0, at), name.slice(at + 1)];
-}
-
-/** A lens's dot and label, centred as one block on its circle's centre. */
-function LensMark({ c, name, color, dot }: { c: [number, number]; name: string; color: string; dot: string }) {
-  const rows = lines(name ?? '');
-  const shift = (rows.length - 1) * 10;
-  return (
-    <>
-      <circle cx={c[0]} cy={c[1] - 11 - shift} r="5" fill={dot} />
-      <text
-        x={c[0]} y={c[1] + 17 - shift}
-        textAnchor="middle" fontSize="16" fontWeight="400"
-        stroke="#ffffff" strokeWidth="5" strokeLinejoin="round" paintOrder="stroke"
-        fill={color}
-      >
-        {rows.map((row, i) => (
-          <tspan key={i} x={c[0]} dy={i === 0 ? 0 : 20}>{row}</tspan>
-        ))}
-      </text>
-    </>
-  );
-}
 
 const FADE = 'transition-[opacity,fill,stroke] duration-300 motion-reduce:transition-none';
 
 /**
  * What we measure: the five lenses as a list, beside a figure of five
  * overlapping circles that cross into one profile. Pointing at, focusing or
- * choosing a lens lights its circle, drawn with its dot and label above the
- * other lenses; the profile at the centre sits above all of it. The figure is one image to a screen
+ * choosing a lens lights its circle, its node, dot and label; the labels sit
+ * above every circle, the profile included. The figure is one image to a screen
  * reader, named by its own label; the list carries the words.
  */
 export default function ScienceMeasure() {
@@ -128,24 +93,34 @@ export default function ScienceMeasure() {
                 <circle key={`ring-${k}`} cx={c[0]} cy={c[1]} r="118" fill="none" stroke="#121212" strokeOpacity="0.17" strokeWidth="1.3" />
               ))}
               <circle cx="270" cy="288" r="96" fill={`url(#${core})`} />
-              {LENSES.map(({ c, node }, k) => (
-                <g key={`label-${k}`}>
-                  <circle cx={node[0]} cy={node[1]} r="7" fill="#ffffff" strokeWidth="1.6" className={FADE} style={{ stroke: k === on ? '#4B4DF7' : 'rgba(18,18,18,0.25)' }} />
-                  <LensMark c={c} name={lenses[k]?.name} color="#707070" dot="rgba(18,18,18,0.28)" />
-                </g>
-              ))}
-              {/* The lit lens, above every other circle and label. */}
               {LENSES.map(({ c }, k) => (
-                <g key={`lit-${k}`} className={FADE} style={{ opacity: k === on ? 1 : 0 }}>
-                  <circle cx={c[0]} cy={c[1]} r="118" fill="#4B4DF7" fillOpacity="0.06" stroke="#4B4DF7" strokeWidth="1.6" />
-                  <LensMark c={c} name={lenses[k]?.name} color="#4B4DF7" dot="#4B4DF7" />
-                </g>
+                <circle
+                  key={`lit-${k}`} cx={c[0]} cy={c[1]} r="118" fill="#4B4DF7" fillOpacity="0.06" stroke="#4B4DF7" strokeWidth="1.6"
+                  className={FADE} style={{ opacity: k === on ? 1 : 0 }}
+                />
               ))}
-              {/* The profile, above everything, the lit lens included. */}
               <circle cx="270" cy="288" r="54" fill="#4B4DF7" fillOpacity="0.08" />
               <circle cx="270" cy="288" r="44" fill="#ffffff" stroke="#4B4DF7" strokeOpacity="0.3" strokeWidth="1" />
               <text x="270" y="284" textAnchor="middle" fontSize="15" fontWeight="600" fill="#4B4DF7">{profile[0]}</text>
               <text x="270" y="303" textAnchor="middle" fontSize="15" fontWeight="600" fill="#4B4DF7">{profile[1]}</text>
+              {/* Nodes, dots and labels, above every circle. */}
+              {LENSES.map(({ node, mark }, k) => {
+                const lit = k === on;
+                return (
+                  <g key={`mark-${k}`}>
+                    <circle cx={node[0]} cy={node[1]} r="7" fill="#ffffff" strokeWidth="1.6" className={FADE} style={{ stroke: lit ? '#4B4DF7' : 'rgba(18,18,18,0.25)' }} />
+                    <circle cx={mark[0]} cy={mark[1]} r="5" className={FADE} style={{ fill: lit ? '#4B4DF7' : 'rgba(18,18,18,0.28)' }} />
+                    <text
+                      x={mark[0]} y={mark[1] + 28}
+                      textAnchor="middle" fontSize="22" fontWeight="600"
+                      stroke="#ffffff" strokeWidth="6" strokeLinejoin="round" paintOrder="stroke"
+                      className={FADE} style={{ fill: lit ? '#4B4DF7' : '#707070' }}
+                    >
+                      {lenses[k]?.name}
+                    </text>
+                  </g>
+                );
+              })}
             </svg>
           </figure>
         </div>

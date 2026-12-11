@@ -6,7 +6,7 @@
       "solutions": "Soluzioni",
       "customers": "Clienti",
       "resources": "Risorse",
-      "bookDemo": "Prenota una Demo",
+      "bookDemo": "Prenota una demo",
       "menu": "Menu",
       "links": {
         "product": "Prodotto",
@@ -41,17 +41,17 @@
         "product": "Prodotto",
         "science": "Scienza",
         "trust": "Trust",
-        "talentAcquisition": "Hiring",
+        "talentAcquisition": "Selezione",
         "performanceManagement": "Performance Management",
         "learningDevelopment": "Learning & Development",
-        "internalMobility": "Internal Mobility",
+        "internalMobility": "Mobilità Interna",
         "projectResourcing": "Project Resourcing",
         "customers": "Storie di Successo",
         "talentPioneers": "Talent Pioneers",
         "partners": "Partner",
         "blog": "Blog",
         "insights": "Insights",
-        "press": "Press",
+        "press": "Stampa",
         "about": "Chi siamo",
         "careers": "Lavora con noi"
       },
@@ -11866,19 +11866,18 @@
   },
   "science": {
     "hero": {
-      "title": "Personalizzato come un assessment di esperti.<br></br>Scalabile come un software.",
-      "subtitle": "Ogni persona della tua azienda viene valutata in modo oggettivo, rispetto a ciò che richiede il suo ruolo. Il nostro framework si basa su decenni di ricerca ed è confrontato con esperti esterni; i nostri scienziati lo adattano ai tuoi ruoli e il nostro Skill-LLM lo porta in tutta l’organizzazione.",
+      "title": "Personalizzato come farebbe un esperto. Scalabile come un software.",
+      "subtitle": "Il nostro framework si basa su decenni di ricerca ed è confrontato con esperti esterni. I nostri scienziati lo adattano alla tua azienda, e il nostro modello AI lo declina per ogni persona e ogni ruolo.",
       "visual": {
         "windowTitle": "Dalla scienza alle tue persone",
         "science": "La scienza",
-        "note": "104 indicatori comportamentali, basati su decenni di ricerca.",
+        "note": "24 soft skill · 104 indicatori comportamentali · confrontato con esperti esterni",
         "roles": "I tuoi ruoli",
-        "model": "Modello di competenze",
-        "profile": "Profilo della persona · esempio illustrativo",
+        "model": "Competenze",
+        "profile": "Skill valutate · esempio illustrativo",
         "measured": "Livello misurato",
         "needed": "Livello richiesto",
         "gap": "Gap",
-        "footer": "24 soft skill · 104 indicatori comportamentali · confrontato con esperti esterni",
         "fit": "{count} di 5 competenze al livello richiesto",
         "roleNames": [
           "Store manager",
@@ -11890,7 +11889,7 @@
     "measure": {
       "eyebrow": "Cosa misuriamo",
       "title": "Non solo competenze:<br></br>cinque lenti su ogni persona.",
-      "body": "Una conversazione con l’AI di circa 20 minuti misura ogni persona rispetto al livello che il suo ruolo richiede.",
+      "body": "Messe insieme, le cinque lenti restituiscono per ogni persona un solo profilo, non cinque punteggi separati.",
       "tabsLabel": "Cinque lenti",
       "figureLabel": "Cinque lenti che si sovrappongono: leadership, competenze di ruolo, potenziale, AI readiness e tratti, che convergono in un unico profilo per persona",
       "profile": [
@@ -11960,7 +11959,7 @@
         },
         "simoneTavolucci": {
           "name": "Dott. Simone Tavolucci, PhD",
-          "role": "Psicologo del lavoro"
+          "role": "People Scientist"
         },
         "wamiqRaza": {
           "name": "Wamiq Raza",
@@ -12005,7 +12004,7 @@
           "label": "Esecuzione dei compiti",
           "skills": [
             {
-              "name": "Achieving Goals",
+              "name": "Raggiungere gli obiettivi",
               "def": "Setting, pursuing, and attaining personal/work objectives through focused effort, learning, and persistence.",
               "beh": [
                 "Working with Enthusiasm",
@@ -12025,7 +12024,7 @@
               ]
             },
             {
-              "name": "Thinking Strategically",
+              "name": "Pensiero strategico",
               "def": "Developing high-level plans and conceptual frameworks that align resources, capabilities, and environmental analysis to achieve long-term objectives.",
               "beh": [
                 "Anticipating Development",
@@ -12052,7 +12051,7 @@
           "label": "Relazionale e comunicativo",
           "skills": [
             {
-              "name": "Building Relations",
+              "name": "Costruire relazioni",
               "def": "Establishing and maintaining positive interpersonal connections across contexts to create mutual support, access resources, and facilitate collaboration.",
               "beh": [
                 "Building Relationship",
@@ -12061,7 +12060,7 @@
               ]
             },
             {
-              "name": "Influencing Opinion",
+              "name": "Influenzare opinioni",
               "def": "Shaping others’ attitudes, beliefs, or behaviours through strategic communication, framing, emotional appeal.",
               "beh": [
                 "Making an Impact",
@@ -12070,7 +12069,7 @@
               ]
             },
             {
-              "name": "Organising & Planning",
+              "name": "Organizzazione e pianificazione",
               "def": "Establishing objectives, developing schedules, prioritising tasks, and arranging resources to achieve goals efficiently.",
               "beh": [
                 "Setting Objectives",
@@ -12082,7 +12081,7 @@
               ]
             },
             {
-              "name": "Presenting",
+              "name": "Presentare",
               "def": "Conveying information clearly and compellingly to individuals or groups; adapting style and medium to audience needs.",
               "beh": [
                 "Speaking Fluently",
@@ -12219,7 +12218,7 @@
               ]
             },
             {
-              "name": "Cognitive Flexibility",
+              "name": "Flessibilità cognitiva",
               "def": "Adjusting thoughts, behaviours, and interpersonal approaches to align with new conditions, ideas, or cultural contexts.",
               "beh": [
                 "Adapting Situations",
@@ -12230,7 +12229,7 @@
               ]
             },
             {
-              "name": "Demonstrating Expertise",
+              "name": "Dimostrare la competenza",
               "def": "Using and developing domain-specific knowledge, physical skills, or technological tools to perform tasks efficiently.",
               "beh": [
                 "Applying Technical Expertise",
@@ -12341,11 +12340,11 @@
         "A ogni domanda e risposta modello viene assegnato un punteggio di confidenza.",
         "Il processo si estende a ogni ruolo e competenza, anche nelle organizzazioni più grandi."
       ],
-      "windowTitle": "Store Manager",
+      "windowTitle": "Store manager",
       "skillLabel": "Competenza",
-      "skill": "Cognitive Flexibility",
+      "skill": "Flessibilità cognitiva",
       "indicatorLabel": "Indicatore",
-      "indicator": "Managing Ambiguity",
+      "indicator": "Gestione ambiguità",
       "questionLabel": "Domanda",
       "question": "Il tuo negozio sta lanciando una nuova linea di prodotti, ma il fornitore non ha ancora confermato le date di consegna. Come pianificheresti le prime due settimane?",
       "answerLabel": "Risposta modello",
@@ -12390,7 +12389,7 @@
       "question": "Raccontami di una volta in cui un cliente era arrabbiato per qualcosa che non dipendeva da te. Cosa hai fatto?",
       "followNote": "Risposta troppo breve · domanda di approfondimento",
       "followUp": "Grazie. Cosa hai detto concretamente al cliente, e cosa è successo dopo?",
-      "behavioursLabel": "Comportamenti rilevati · Problem Solving",
+      "behavioursLabel": "Comportamenti rilevati · Problem solving",
       "behaviours": [
         {
           "name": "Valutare le informazioni",
@@ -12420,7 +12419,7 @@
         "Così qualsiasi punteggio può essere spiegato al dipendente, alle rappresentanze dei lavoratori o a un’autorità di vigilanza."
       ],
       "windowTitle": "Scheda di valutazione · esempio illustrativo",
-      "skill": "Problem Solving",
+      "skill": "Problem solving",
       "badge": "4/5 · Competente",
       "low": "1 · Insoddisfacente",
       "high": "5 · Eccellente",
@@ -12502,7 +12501,7 @@
         "legend": {
           "score": "Punteggio",
           "required": "Livello richiesto",
-          "gap": "Distanza"
+          "gap": "Gap"
         },
         "skill": "Leadership",
         "skillType": "Soft skill",
@@ -12590,7 +12589,7 @@
     "aria": {
       "pipeline": "Come viene addestrato e verificato Skill-LLM: dati curati valutati da esperti, fine-tuning su un modello di base, analisi delle minacce e verifica con esperti esterni, rilascio, monitoraggio e ritorno all’inizio",
       "mapping": "Una competenza del cliente, con le sue parole, mappata su soft skill e comportamenti Skillvue",
-      "generate": "Esempio di domanda generata per uno store manager di un cliente, con la risposta modello, la rubrica da 1 a 5 per l’indicatore Managing Ambiguity di Cognitive Flexibility e un punteggio di confidenza di 4 su 5",
+      "generate": "Esempio di domanda generata per uno store manager di un cliente, con la risposta modello, la rubrica da 1 a 5 per l’indicatore Gestione ambiguità di Flessibilità cognitiva e un punteggio di confidenza di 4 su 5",
       "example": "Esempio pratico: domanda, risposta, comportamenti rilevati, punteggio",
       "scoreCard": "Scheda di valutazione con ragionamento scritto, collegato alla parte evidenziata della risposta su cui si basa",
       "foundations": "Dalle fondamenta della ricerca al framework Skillvue: il modello di competenze Great Eight e O*NET portano al framework Skillvue di 24 soft skill",

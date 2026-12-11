@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Window } from '@/components/assess/visuals/frame';
-import { CARD_BG, Check, GAP, SHADES, WindowFoot } from '@/components/science/parts';
+import { CARD_BG, Check, GAP, SHADES } from '@/components/science/parts';
 
 type Group = { label: string; skills: { name: string }[] };
 
@@ -134,7 +134,7 @@ export function HeroVisual() {
               </span>
             </div>
           </div>
-          <p className="type-body-sm px-3 text-[#4B4B4B]">{t('note')}</p>
+          <p className="type-body-sm px-3 text-[#707070]">{t('note')}</p>
         </div>
 
         {/* Your roles, and the chosen role's competency model */}
@@ -162,7 +162,7 @@ export function HeroVisual() {
             );
           })}
           <div className="mt-3 border-t border-black/[0.06] p-3">
-            <span className="type-caption block font-medium text-[#121212]">{t('model')}</span>
+            <span className="type-caption block text-[#707070]">{t('model')}</span>
             <ul key={role} className="mt-2 flex flex-col">
               {model.map(([k], i) => (
                 <li key={k} className="science-swap type-body-sm flex items-center gap-[10px] py-1.5 text-[#121212]" style={{ animationDelay: `${i * 60}ms` }}>
@@ -217,9 +217,6 @@ export function HeroVisual() {
           </div>
         </div>
       </div>
-      <WindowFoot>
-        <span className="type-caption font-medium text-[#121212]">{t('footer')}</span>
-      </WindowFoot>
     </Window>
     </div>
   );
