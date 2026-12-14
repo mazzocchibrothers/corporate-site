@@ -12277,13 +12277,13 @@
     },
     "train": {
       "eyebrow": "Modello proprietario",
-      "title": "Non un chatbot generico. Skill-LLM è il nostro modello, addestrato per un solo compito: l’assessment.",
+      "title": "Non un chatbot generico. Il modello AI di Skillvue è addestrato per un solo compito: l’assessment.",
       "points": [
         "Basato su un Large Language Model di base e addestrato con fine-tuning su un dataset curato da Skillvue di risposte valutate da esperti.",
         "<b>Come viene verificato:</b> dopo il fine-tuning, un’analisi delle minacce su bias, equità e resistenza ai tentativi di manipolazione; inoltre i punteggi seguono da vicino quelli degli esperti esterni.",
         "<b>Uso dei dati:</b> addestrato solo sui dati curati da Skillvue, mai sui dati dei clienti."
       ],
-      "windowTitle": "Skill-LLM",
+      "windowTitle": "Modello AI di Skillvue",
       "pipeline": [
         "Dati curati, valutati da esperti",
         "Fine-tuning su un modello di base",
@@ -12463,7 +12463,7 @@
           "Gli esperti sono esterni, non personale Skillvue: specialisti di HR o di psicologia.",
           "Test contro l’aggiramento delle griglie di valutazione: le risposte che si limitano a ripetere la guida di valutazione ricevono il punteggio più basso.",
           "Risultati di equità per genere, età e paese.",
-          "Analisi delle minacce sul nostro Skill-LLM dopo il fine-tuning: bias, equità e resistenza ai tentativi di manipolazione."
+          "Analisi delle minacce sul modello AI di Skillvue dopo il fine-tuning: bias, equità e resistenza ai tentativi di manipolazione."
         ],
         "meta": "1.106 persone · Esperti esterni",
         "windowTitle": "Il nostro benchmark di validazione",
@@ -12492,7 +12492,7 @@
         "body": "I comportamenti di ogni soft skill si raggruppano come previsto, e tutte le 24 soft skill con dati sufficienti superano i controlli di validità.",
         "scale": "Un’unica scala per le soft skill in tutti i ruoli, non legata a un solo settore.",
         "meta": "Dati dei clienti su larga scala",
-        "windowTitle": "Studio Tavolucci",
+        "windowTitle": "Studio interno",
         "checks": "Controlli di validità",
         "checksValue": "24 su 24",
         "checksNote": "soft skill testate rispettano gli standard di validità",
@@ -12539,7 +12539,7 @@
         },
         {
           "q": "La stessa risposta otterrà lo stesso punteggio?",
-          "a": "Sì. Skill-LLM, il nostro modello proprietario, valuta le risposte secondo criteri psicometrici fissi su cui è stato addestrato. La nostra validazione pre e post mostra che, a parità di risposta, la valutazione resta stabile."
+          "a": "Sì. Il modello AI di Skillvue valuta le risposte secondo criteri psicometrici fissi su cui è stato addestrato. La nostra validazione pre e post mostra che, a parità di risposta, la valutazione resta stabile."
         },
         {
           "q": "Le persone possono usare ChatGPT per rispondere?",
@@ -12567,12 +12567,12 @@
         },
         {
           "q": "È solo ChatGPT?",
-          "a": "No. La valutazione gira su Skill-LLM, il nostro modello basato su un Large Language Model di base e addestrato con fine-tuning su dati valutati da esperti. Dopo l’addestramento è stato sottoposto a un’analisi delle minacce su bias, equità e resistenza ai tentativi di manipolazione.",
+          "a": "No. La valutazione gira sul modello AI di Skillvue, basato su un Large Language Model di base e addestrato con fine-tuning su dati valutati da esperti. Dopo l’addestramento è stato sottoposto a un’analisi delle minacce su bias, equità e resistenza ai tentativi di manipolazione.",
           "more": "Il nostro LLM proprietario"
         },
         {
           "q": "I dati della nostra azienda vengono usati per addestrare la vostra AI?",
-          "a": "No. Skill-LLM è addestrato solo su dati curati da Skillvue e valutati da esperti, mai sui dati dei clienti.",
+          "a": "No. Il modello AI di Skillvue è addestrato solo su dati curati da Skillvue e valutati da esperti, mai sui dati dei clienti.",
           "more": "Il nostro LLM proprietario"
         },
         {
@@ -12587,7 +12587,7 @@
       "body": "Scopri come la scienza si traduce in migliori decisioni sul talento"
     },
     "aria": {
-      "pipeline": "Come viene addestrato e verificato Skill-LLM: dati curati valutati da esperti, fine-tuning su un modello di base, analisi delle minacce e verifica con esperti esterni, rilascio, monitoraggio e ritorno all’inizio",
+      "pipeline": "Come viene addestrato e verificato il modello AI di Skillvue: dati curati valutati da esperti, fine-tuning su un modello di base, analisi delle minacce e verifica con esperti esterni, rilascio, monitoraggio e ritorno all’inizio",
       "mapping": "Una competenza del cliente, con le sue parole, mappata su soft skill e comportamenti Skillvue",
       "generate": "Esempio di domanda generata per uno store manager di un cliente, con la risposta modello, la rubrica da 1 a 5 per l’indicatore Gestione ambiguità di Flessibilità cognitiva e un punteggio di confidenza di 4 su 5",
       "example": "Esempio pratico: domanda, risposta, comportamenti rilevati, punteggio",

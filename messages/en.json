@@ -12277,13 +12277,13 @@
     },
     "train": {
       "eyebrow": "Proprietary model",
-      "title": "Not a generic chatbot. Skill-LLM is our model, trained for one job: assessment.",
+      "title": "Not a generic chatbot. Skillvue's AI model is trained for one job: assessment.",
       "points": [
         "Built on a base large language model and fine-tuned on Skillvue's own curated dataset of expert-rated answers.",
         "<b>How it is checked:</b> after fine-tuning, a threat analysis for bias, fairness and resistance to manipulation attempts; and its scores closely track external experts.",
         "<b>Data use:</b> trained only on Skillvue's own curated data, never on client data."
       ],
-      "windowTitle": "Skill-LLM",
+      "windowTitle": "Skillvue's AI model",
       "pipeline": [
         "Curated expert-rated data",
         "Fine-tuning on a base model",
@@ -12463,7 +12463,7 @@
           "The experts are external, not Skillvue staff: specialists in HR or psychology.",
           "Rubric-gaming tests: answers that only repeat the scoring guide score lowest.",
           "Fairness results by gender, age and country.",
-          "Threat analysis on our Skill-LLM after fine-tuning: bias, fairness and resistance to manipulation attempts."
+          "Threat analysis on Skillvue's AI model after fine-tuning: bias, fairness and resistance to manipulation attempts."
         ],
         "meta": "1,106 people · External experts",
         "windowTitle": "Our validation benchmark",
@@ -12492,7 +12492,7 @@
         "body": "Each soft skill's behaviours group together as designed, and all 24 soft skills with enough data passed validity checks.",
         "scale": "One scale for soft skills across roles, not tied to one industry.",
         "meta": "Large-scale client data",
-        "windowTitle": "Tavolucci study",
+        "windowTitle": "Internal study",
         "checks": "Validity checks",
         "checksValue": "24 of 24",
         "checksNote": "soft skills tested meet validity standards",
@@ -12539,7 +12539,7 @@
         },
         {
           "q": "Will the same answer get the same score?",
-          "a": "Yes. Skill-LLM, our in-house model, rates answers against fixed psychometric criteria it was fine-tuned on. Our pre- and post-validation shows the rating stays stable when the answer is the same."
+          "a": "Yes. Skillvue's AI model rates answers against fixed psychometric criteria it was fine-tuned on. Our pre- and post-validation shows the rating stays stable when the answer is the same."
         },
         {
           "q": "Can people use ChatGPT to answer?",
@@ -12567,12 +12567,12 @@
         },
         {
           "q": "Is this just ChatGPT?",
-          "a": "No. Scoring runs on Skill-LLM, our own model built on a base large language model and fine-tuned on expert-rated data. After training it went through a threat analysis for bias, fairness and resistance to manipulation attempts.",
+          "a": "No. Scoring runs on Skillvue's AI model, built on a base large language model and fine-tuned on expert-rated data. After training it went through a threat analysis for bias, fairness and resistance to manipulation attempts.",
           "more": "Our own proprietary LLM"
         },
         {
           "q": "Is our company's data used to train your AI?",
-          "a": "No. Skill-LLM is trained only on Skillvue's own curated, expert-rated data, never on client data.",
+          "a": "No. Skillvue's AI model is trained only on our own curated, expert-rated data, never on client data.",
           "more": "Our own proprietary LLM"
         },
         {
@@ -12587,7 +12587,7 @@
       "body": "See how science translates into better talent decisions"
     },
     "aria": {
-      "pipeline": "How Skill-LLM is trained and checked: curated expert-rated data, fine-tuning on a base model, threat analysis and check against external experts, deployed, monitored, and back to the start",
+      "pipeline": "How Skillvue's AI model is trained and checked: curated expert-rated data, fine-tuning on a base model, threat analysis and check against external experts, deployed, monitored, and back to the start",
       "mapping": "A client competency, in the client's wording, mapped onto Skillvue soft skills and behaviours",
       "generate": "Example of a generated question for a store manager at a client, with its model answer, the 1 to 5 rubric for the Managing Ambiguity indicator of Cognitive Flexibility, and a confidence score of 4 out of 5",
       "example": "Worked example: question, answer, behaviours spotted, score",
