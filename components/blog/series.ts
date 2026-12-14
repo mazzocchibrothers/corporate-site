@@ -25,6 +25,7 @@ export const SKILLS_DATA_SERIES = {
 const RELEASED: readonly string[] = [
   'types-of-skills-data',
   'self-assessed-skills-overrate',
+  'manager-ratings-rater-bias',
 ];
 
 /** False only for a series article that has not been released yet. */
