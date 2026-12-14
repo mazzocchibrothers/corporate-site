@@ -4,10 +4,14 @@ import { Illustration, Window } from '@/components/assess/visuals/frame';
 import { EASE } from '@/components/science/reveal-ease';
 import { CARD_BG, CONTAINER, Check, H2, SECTION, SHADES } from '@/components/science/parts';
 
-/** The two voice answers' waveforms (bar heights in px) and durations, from the design. */
+/**
+ * The two voice answers' waveforms (bar heights in px) and durations, from the
+ * design. The long one keeps every other bar of the design's, spaced wider, so
+ * the wave reads lighter.
+ */
 const SHORT = { bars: [8, 10, 14, 11], duration: '0:09' };
 const LONG = {
-  bars: [8, 10, 9, 12, 13, 14, 8, 9, 7, 11, 12, 8, 16, 16, 13, 12, 8, 6, 10, 8, 9, 10, 8, 11, 10, 11, 9, 11, 11, 13, 12, 10, 14, 12, 10, 11, 10, 10, 10, 9, 13, 10, 11, 9, 13, 14],
+  bars: [8, 9, 13, 8, 7, 12, 16, 13, 8, 10, 9, 8, 10, 9, 11, 12, 14, 10, 10, 10, 13, 11, 13],
   duration: '1:42',
 };
 
@@ -22,7 +26,7 @@ function Voice({ bars, duration }: { bars: number[]; duration: string }) {
   return (
     <span className={`${CARD_BG} inline-flex max-w-full items-center gap-2 self-end rounded-full px-3 py-1.5`}>
       <svg width="10" height="10" viewBox="0 0 24 24" fill="#121212" className="shrink-0"><path d="M6 4l14 8-14 8z" /></svg>
-      <span className="flex min-w-0 items-center gap-px overflow-hidden">
+      <span className="flex min-w-0 items-center gap-[3px] overflow-hidden">
         {bars.map((h, i) => (
           <i key={i} className="w-[2px] shrink-0 rounded-full bg-[#121212]" style={{ height: `${h}px` }} />
         ))}

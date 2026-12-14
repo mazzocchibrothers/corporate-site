@@ -3,19 +3,23 @@ import { Reveal } from '@/components/ui/reveal';
 import { EASE } from '@/components/science/reveal-ease';
 import { CONTAINER, H2, SECTION } from '@/components/science/parts';
 
-/** The two columns beside the lead, in alphabetical order, each with its reveal step. */
+/**
+ * The two columns beside the lead, each with its reveal step: the AI engineers
+ * and the organisational psychologist on the left, the people scientists on
+ * the right, leads first.
+ */
 const COLUMNS: [id: string, photo: string, step: number][][] = [
   [
-    ['adrianoRusso', '/team/adriano-russo.avif', 1],
-    ['graziaPiaPalmiotti', '/team/grazia-pia-palmiotti.avif', 2],
+    ['jatinBabbar', '/team/jatin-babbar-2026.avif', 1],
+    ['wamiqRaza', '/team/wamiq-raza-2026.avif', 2],
     ['ismailTatlici', '/team/ismail-tatlici.avif', 3],
-    ['jatinBabbar', '/team/jatin-babbar-2026.avif', 4],
+    ['simoneTavolucci', '/team/simone-tavolucci.avif', 4],
   ],
   [
     ['lucaSbrollini', '/team/luca-sbrollini-2026.avif', 2],
     ['serenaDolfi', '/team/serena-dolfi-2026.avif', 3],
-    ['simoneTavolucci', '/team/simone-tavolucci.avif', 4],
-    ['wamiqRaza', '/team/wamiq-raza-2026.avif', 5],
+    ['graziaPiaPalmiotti', '/team/grazia-pia-palmiotti.avif', 4],
+    ['adrianoRusso', '/team/adriano-russo.avif', 5],
   ],
 ];
 
