@@ -4,7 +4,7 @@ import { Illustration, Window } from '@/components/assess/visuals/frame';
 import { EASE } from '@/components/science/reveal-ease';
 import { CARD_BG, CONTAINER, Check, Cross, H2, Points, SECTION, SPLIT, bold } from '@/components/science/parts';
 
-// Train: Skill-LLM, our own model, and what the AI does and never does.
+// Train: Skillvue's AI model, and what the AI does and never does.
 export default async function ScienceTrain() {
   const t = await getTranslations('science');
   const pipeline = t.raw('train.pipeline') as string[];
