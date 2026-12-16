@@ -26,6 +26,7 @@ const RELEASED: readonly string[] = [
   'types-of-skills-data',
   'self-assessed-skills-overrate',
   'manager-ratings-rater-bias',
+  'ai-skills-inference-limits',
 ];
 
 /** False only for a series article that has not been released yet. */
