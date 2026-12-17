@@ -100,6 +100,8 @@ export default function Navbar() {
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const ticking = useRef(false);
   const closeTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // Whether a trigger's menu was already open when the press on it began.
+  const openAtPress = useRef(false);
   const desktopTriggerRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
@@ -299,9 +301,16 @@ export default function Navbar() {
                       desktopTriggerRef.current = event.currentTarget;
                       handleEnter(link.id);
                     }}
+                    onPointerDown={() => { openAtPress.current = openMenu === link.id; }}
                     onClick={(event) => {
                       desktopTriggerRef.current = event.currentTarget;
-                      setOpenMenu(openMenu === link.id ? null : link.id);
+                      // A tap fires mouseenter and focus before click, and both
+                      // open the menu: toggling on the current state would close
+                      // it in the same tap. A keyboard click (detail 0) has no
+                      // press before it, so it does toggle on the current state.
+                      const wasOpen = event.detail === 0 ? openMenu === link.id : openAtPress.current;
+                      if (wasOpen) setOpenMenu(null);
+                      else handleEnter(link.id);
                     }}
                   >
                     {t(`nav.${link.id}`)}
@@ -358,7 +367,7 @@ export default function Navbar() {
                     }}
                   >
                     <div
-                      className={`rounded-2xl border ${link.groups ? 'grid w-max grid-cols-2 px-3.5 py-5' : `p-2 min-w-[220px] ${link.columns === 2 ? 'grid grid-flow-col gap-x-4' : ''}`}`}
+                      className={`rounded-2xl border ${link.groups ? 'grid w-max grid-cols-[auto_auto] px-3.5 py-5' : `p-2 min-w-[220px] ${link.columns === 2 ? 'grid grid-flow-col gap-x-4' : ''}`}`}
                       style={{
                         backgroundColor: isLight ? '#ffffff' : '#1e1e1e',
                         borderColor: isLight ? 'rgba(18,18,18,0.08)' : 'rgba(255,255,255,0.08)',
