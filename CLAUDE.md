@@ -131,9 +131,11 @@ slug. Insights are served by the one dynamic route, so there is no new
 directory and no registry entry. Covers in `public/covers/`, AVIF.
 
 **A blog article or newsletter.** The route trio under `app/[locale]/blog/`,
-the route in the registry, and the card in the `ARTICLES` / `NEWSLETTERS`
-arrays in `app/[locale]/blog/body.tsx`, with its card copy under
-`blog.articles.<id>`. Covers in `public/covers/`, AVIF.
+the route in the registry, and the card: an article at the top of
+`ALL_ARTICLES` in `components/blog/articles.ts` (newest first), a newsletter in
+`NEWSLETTERS` in `app/[locale]/blog/body.tsx`, with its card copy under
+`blog.articles.<id>`. Covers in `public/covers/`, AVIF, 16:9 and about 1650px
+wide: the article's hero shows the same file through `coverOf(id)`.
 
 **A demo dashboard.** Data in `data/demo/`, route marked `noindex`.
 `check:demo-anonymity` fails on any personal data — names, store codes,
@@ -267,6 +269,13 @@ it now applies only to the sections that stay dark.
   the `secondary` variant is a solid white outline that fills white with a
   `#121212` label on hover — use `<Button variant="secondary" mode="dark">`,
   never a hand-rolled outline pill.
+- **Article heroes** — every blog article and every insight — are
+  `components/shared/ArticleHero.tsx`: white, copy on the left, the listing
+  card's cover on the right at 4:3 (below the copy, 16:9, on tablet), never a
+  photo behind the text. Below `md` its h1 is
+  `text-[clamp(32px,calc((100vw-64px)/7.3),48px)]` in both languages, because
+  the titles hold words like "Representative". Newsletters keep their own
+  text-only light hero.
 - **Resources page heroes:** Insights is a `lg:grid-cols-12` grid, copy on the
   left, a `<HeroVideo>` on the right (webm + mp4 + poster in `public/videos/`).
   Press and Blog are text only (their animated visuals were removed):

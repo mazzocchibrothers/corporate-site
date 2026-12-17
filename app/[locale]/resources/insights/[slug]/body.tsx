@@ -6,14 +6,14 @@ import { useLocale, useTranslations } from 'next-intl';
 import Footer from '@/components/Footer';
 import { useRouter } from '@/i18n/navigation';
 import Navbar from '@/components/landing/Navbar';
-import { ArrowRight, ArrowLeft, FileText, Download, BookOpen, Users, Brain, Zap, TrendingUp } from 'lucide-react';
+import { ArrowRight, FileText, Download, BookOpen, Users, Brain, Zap, TrendingUp } from 'lucide-react';
 import { whitepapers } from '@/data/whitepapers';
 import { Button } from '@/components/ui/button';
 import { href, localizePath } from '@/i18n/routes';
 import Link from 'next/link';
 import { trackLead } from '@/components/shared/track-lead';
 import { PHONE_COUNTRY, setPhoneCountry, styleHubspotForm } from '@/components/shared/hubspot-form-theme';
-import { HeroCopy } from '@/components/ui/hero-copy';
+import { ArticleHero } from '@/components/shared/ArticleHero';
 import { ClosingPanel } from '@/components/shared/ClosingPanel';
 
 // The one dynamic route on the site. Its paths come from the same array the
@@ -167,68 +167,28 @@ export default function WhitepaperDetailPage({ slug }: { slug: string }) {
       <Navbar />
       <main>
         {/* 1. Hero */}
-        <section className="relative pt-[80px] tablet:min-h-0 tablet:pt-[168px] tablet:pb-[88px] min-h-screen flex items-end">
-          {wp.coverBg && (
-            <>
-              <img src={wp.coverBg} alt="" className="absolute inset-0 w-full h-full object-cover opacity-50" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/40" />
-            </>
-          )}
-          <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8 w-full pb-20 lg:pb-28 pt-32 tablet:py-0">
-            <Button
-              onClick={() => { router.push('/resources/insights'); window.scrollTo(0, 0); }}
-              variant="tertiary"
-              mode="dark"
-              icon={<ArrowLeft aria-hidden />}
-              iconPosition="left"
-              className="mb-12"
-            >{t('detail.cta')}</Button>
-            <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-end">
-              <div className="lg:col-span-8">
-                <Reveal hero duration={0.7}>
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {[
-                      ...wp.industries.map(id => t(`filters.industries.${id}`)),
-                      ...wp.useCases.map(id => t(`filters.useCases.${id}`)),
-                    ].map(tag => (
-                      <span key={tag} className="type-caption inline-flex px-4 py-1.5 rounded-full font-semibold text-[#4B4DF7] border border-[#4B4DF7]/[0.2] bg-[#4B4DF7]/[0.08]">{tag}</span>
-                    ))}
-                    <span className="type-caption inline-flex px-4 py-1.5 rounded-full font-semibold text-white/40 border border-white/[0.08]">{t('badge')}</span>
-                  </div>
-                  <HeroCopy>
-                    <h1 className="font-semibold text-white/95 mb-6 text-[48px] md:text-[58px]" style={{ lineHeight: 1.1, letterSpacing: '-0.02em' }}>
-                      {t(`items.${slug}.title`)}
-                    </h1>
-                    <p className="type-body-lg hero-subtitle text-white/[0.5]">
-                      {t(`items.${slug}.heroDesc`)}
-                    </p>
-                  </HeroCopy>
-                </Reveal>
-              </div>
-              <Reveal hero y={20} duration={0.7} delay={0.3} className="lg:col-span-4">
-                <Button
-                  asChild
-                  variant="secondary"
-                  mode="dark"
-                  icon={null}
-                  className="justify-start gap-4 px-7 py-5 rounded-2xl border-[#4B4DF7]/[0.2] bg-[#4B4DF7]/[0.08] hover:bg-[#4B4DF7]/[0.15]"
-                >
-                  <a
-                    href="#download-form"
-                    onClick={(e) => { e.preventDefault(); document.getElementById('download-form')?.scrollIntoView({ behavior: 'smooth' }); }}
-                    className="group"
-                  >
-                    <Download className="h-6 w-6 text-[#4B4DF7] shrink-0" />
-                    <div>
-                      <span className="type-body-bold text-white/90 block">{t('detail.cta2')}</span>
-                    </div>
-                    <ArrowRight className="h-4 w-4 text-white/20 group-hover:text-[#4B4DF7] group-hover:translate-x-1 transition-all duration-300 ml-auto" />
-                  </a>
-                </Button>
-              </Reveal>
-            </div>
-          </div>
-        </section>
+        <ArticleHero
+          back={{ href: href('resources/insights', lang), label: t('detail.cta') }}
+          tags={[
+            t('badge'),
+            ...wp.industries.map(id => t(`filters.industries.${id}`)),
+            ...wp.useCases.map(id => t(`filters.useCases.${id}`)),
+          ]}
+          title={t(`items.${slug}.title`)}
+          subtitle={t(`items.${slug}.heroDesc`)}
+          cover={wp.coverBg ?? wp.coverImage}
+          action={
+            <Button asChild variant="primary" mode="light">
+              <a
+                href="#download-form"
+                onClick={(e) => { e.preventDefault(); document.getElementById('download-form')?.scrollIntoView({ behavior: 'smooth' }); }}
+              >
+                <Download aria-hidden />
+                {t('detail.cta2')}
+              </a>
+            </Button>
+          }
+        />
 
         {/* 2. Key Stats */}
         <section className="section-light relative py-20 lg:py-24">

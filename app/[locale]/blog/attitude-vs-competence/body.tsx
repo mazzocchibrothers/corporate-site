@@ -3,10 +3,10 @@ import { Reveal } from '@/components/ui/reveal';
 import { getLocale, getTranslations } from 'next-intl/server';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/landing/Navbar';
-import { Button } from '@/components/ui/button';
-import { ArrowLeft, Clock, BookOpen } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import { href } from '@/i18n/routes';
-import { HeroCopy } from '@/components/ui/hero-copy';
+import { ArticleHero } from '@/components/shared/ArticleHero';
+import { coverOf } from '@/components/blog/articles';
 import { ClosingPanel } from '@/components/shared/ClosingPanel';
 
 
@@ -50,34 +50,15 @@ export default async function BlogArticle1() {
       <Navbar />
       <main>
         {/* Hero */}
-        <section className="relative pt-[80px]">
-          <img src="https://images.unsplash.com/photo-1713865469900-d12502a39875?w=1400&h=600&fit=crop" alt="" className="absolute inset-0 w-full h-full object-cover opacity-[0.12]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/30" />
-          <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8 w-full py-20 lg:py-28">
-            <Button asChild
-              variant="tertiary"
-              mode="dark"
-              className="mb-10"
-            >
-              <a href={href('blog', locale)}><ArrowLeft aria-hidden />{t('cta')}</a>
-            </Button>
-            <Reveal hero duration={0.7} className="max-w-3xl">
-              <div className="flex items-center gap-3 mb-6">
-                <span className="type-caption inline-flex px-4 py-1.5 rounded-full font-semibold text-[#4B4DF7] border border-[#4B4DF7]/[0.2] bg-[#4B4DF7]/[0.08]">{t('tag')}</span>
-                <span className="type-body-sm text-white/35">{t('text')}</span>
-                <span className="type-body-sm text-white/25 flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> {t('text2')}</span>
-              </div>
-              <HeroCopy>
-                <h1 className="font-semibold text-white/95 mb-6 text-[48px] md:text-[58px]" style={{ lineHeight: 1.1, letterSpacing: '-0.02em' }}>
-                  {t('heading')}
-                </h1>
-                <p className="type-body-lg hero-subtitle text-white/[0.5]">
-                  {t('body')}
-                </p>
-              </HeroCopy>
-            </Reveal>
-          </div>
-        </section>
+        <ArticleHero
+          back={{ href: href('blog', locale), label: t('cta') }}
+          tags={[t('tag')]}
+          date={t('text')}
+          readTime={t('text2')}
+          title={t('heading')}
+          subtitle={t('body')}
+          cover={coverOf('attitude-vs-competence')}
+        />
 
         {/* Intro */}
         <section className="section-breathe">
