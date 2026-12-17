@@ -131,9 +131,11 @@ slug. Insights are served by the one dynamic route, so there is no new
 directory and no registry entry. Covers in `public/covers/`, AVIF.
 
 **A blog article or newsletter.** The route trio under `app/[locale]/blog/`,
-the route in the registry, and the card in the `ARTICLES` / `NEWSLETTERS`
-arrays in `app/[locale]/blog/body.tsx`, with its card copy under
-`blog.articles.<id>`. Covers in `public/covers/`, AVIF.
+the route in the registry, and the card: an article at the top of
+`ALL_ARTICLES` in `components/blog/articles.ts` (newest first), a newsletter in
+`NEWSLETTERS` in `app/[locale]/blog/body.tsx`, with its card copy under
+`blog.articles.<id>`. Covers in `public/covers/`, AVIF, 16:9 and about 1650px
+wide: the article's hero shows the same file through `coverOf(id)`.
 
 **A demo dashboard.** Data in `data/demo/`, route marked `noindex`.
 `check:demo-anonymity` fails on any personal data — names, store codes,
@@ -199,7 +201,8 @@ The bullets below predate the switch. Where one describes a dark surface,
 it now applies only to the sections that stay dark.
 
 - **H1 hero:** `font-semibold text-[48px] md:text-[58px]`, `lineHeight: 1.1`,
-  `letterSpacing: '-0.02em'`. Every h1 on the site is 58px from `md` up.
+  `letterSpacing: '-0.02em'`. Every h1 on the site is 58px from `md` up, except
+  on article pages (below).
   **Exception — Italian /resources/insights:** "Ricerche e approfondimenti di
   settore" has a word ("approfondimenti") wider than a phone's column at 48px,
   so in Italian only the heading scales below `md` —
@@ -267,6 +270,21 @@ it now applies only to the sections that stay dark.
   the `secondary` variant is a solid white outline that fills white with a
   `#121212` label on hover — use `<Button variant="secondary" mode="dark">`,
   never a hand-rolled outline pill.
+- **Article pages** — every blog article and every insight opens with
+  `components/shared/ArticleHero.tsx`: white, one 780px column (gutters
+  included), the listing card's cover under the title at 16:9, never a photo
+  behind the text. **Its h1 is the exception to the 58px rule:** 48px, line
+  height 1, −0.04em, and below `md`
+  `text-[clamp(32px,calc((100vw-64px)/7.3),48px)]` in both languages, because
+  the titles hold words like "Representative". The subtitle fills the column,
+  so there is no `<HeroCopy>`. A blog article is white (`.section-light`) all
+  the way down, its cards `bg-[#f7f7f7]` with a `#e5e7eb` edge and its diagrams
+  `#f5f3f1` boxes with a `#d3d3d3` edge (`components/blog/BlockDiagram.tsx`).
+  An insight is the same white column all the way down to the closing: its
+  stats are 40px Mona Sans medium in `#121212`, its h2s take the hero's 1 /
+  −0.04em (48px, "What's Inside" 32px), its chapters are a borderless two-up
+  list with a 36px grey icon tile, and only the form sits in a `#f7f7f7` card.
+  Newsletters keep their own text-only light hero on a grey body.
 - **Resources page heroes:** Insights is a `lg:grid-cols-12` grid, copy on the
   left, a `<HeroVideo>` on the right (webm + mp4 + poster in `public/videos/`).
   Press and Blog are text only (their animated visuals were removed):

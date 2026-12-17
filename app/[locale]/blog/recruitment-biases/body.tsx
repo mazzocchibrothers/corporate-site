@@ -3,10 +3,10 @@ import { Reveal } from '@/components/ui/reveal';
 import { getLocale, getTranslations } from 'next-intl/server';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/landing/Navbar';
-import { Button } from '@/components/ui/button';
-import { ArrowLeft, Clock, AlertTriangle, Shield, Eye, Anchor, UserCheck, Zap, ThumbsUp, Brain } from 'lucide-react';
+import { AlertTriangle, Eye, Anchor, UserCheck, Zap, ThumbsUp, Brain } from 'lucide-react';
 import { href } from '@/i18n/routes';
-import { HeroCopy } from '@/components/ui/hero-copy';
+import { ArticleHero } from '@/components/shared/ArticleHero';
+import { coverOf } from '@/components/blog/articles';
 import { ClosingPanel } from '@/components/shared/ClosingPanel';
 
 
@@ -36,37 +36,18 @@ export default async function BlogArticle2() {
       <Navbar />
       <main>
         {/* Hero */}
-        <section className="relative pt-[80px]">
-          <img src="https://images.unsplash.com/photo-1758519288480-1489c17b1519?w=1400&h=600&fit=crop" alt="" className="absolute inset-0 w-full h-full object-cover opacity-[0.12]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/30" />
-          <div className="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8 w-full py-20 lg:py-28">
-            <Button asChild
-              variant="tertiary"
-              mode="dark"
-              className="mb-10"
-            >
-              <a href={href('blog', locale)}><ArrowLeft aria-hidden />{t('cta')}</a>
-            </Button>
-            <Reveal hero duration={0.7} className="max-w-3xl">
-              <div className="flex items-center gap-3 mb-6">
-                <span className="type-caption inline-flex px-4 py-1.5 rounded-full font-semibold text-[#4B4DF7] border border-[#4B4DF7]/[0.2] bg-[#4B4DF7]/[0.08]">{t('tag')}</span>
-                <span className="type-body-sm text-white/35">{t('text')}</span>
-                <span className="type-body-sm text-white/25 flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> {t('text2')}</span>
-              </div>
-              <HeroCopy>
-                <h1 className="font-semibold text-white/95 mb-6 text-[48px] md:text-[58px]" style={{ lineHeight: 1.1, letterSpacing: '-0.02em' }}>
-                  {t('heading')}
-                </h1>
-                <p className="type-body-lg hero-subtitle text-white/[0.5]">
-                  {t('body')}
-                </p>
-              </HeroCopy>
-            </Reveal>
-          </div>
-        </section>
+        <ArticleHero
+          back={{ href: href('blog', locale), label: t('cta') }}
+          tags={[t('tag')]}
+          date={t('text')}
+          readTime={t('text2')}
+          title={t('heading')}
+          subtitle={t('body')}
+          cover={coverOf('recruitment-biases')}
+        />
 
         {/* Intro */}
-        <section className="section-breathe">
+        <section className="section-light">
           <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal y={20} duration={0.6}>
               <p className="type-body text-[#121212]/[0.65] mb-6">
@@ -94,12 +75,12 @@ export default async function BlogArticle2() {
         </section>
 
         {/* The 8 Biases — Minimal accordion */}
-        <section className="section-breathe">
+        <section className="section-light">
           <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal as="h2" y={20} duration={0.6} className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-4 tracking-[-0.02em] leading-[1.15]">
               {t('heading3')}
             </Reveal>
-            <p className="max-w-[880px] type-body text-[#121212]/[0.5] mb-12">
+            <p className="max-w-[880px] type-body text-[#707070] mb-12">
               {t('body7')}
             </p>
 
@@ -114,15 +95,15 @@ export default async function BlogArticle2() {
                   className="group border-b border-[#121212]/[0.06] last:border-b-0"
                 >
                   <summary className="flex items-center gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none">
-                    <span className="font-display text-[24px] font-bold text-[#4B4DF7]/25 leading-none w-8 shrink-0">{t(`biases.${b.id}.num`)}</span>
+                    <span className="font-display text-[24px] font-bold text-[#4B4DF7] leading-none w-8 shrink-0">{t(`biases.${b.id}.num`)}</span>
                     <span className="type-body-bold text-[#121212]/80 flex-1">{t(`biases.${b.id}.title`)}</span>
-                    <span className="font-display text-[#4B4DF7]/40 text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+                    <span className="font-display text-[#4B4DF7] text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
                   </summary>
                   <div className="pl-12 pb-6">
-                    <p className="type-body text-[#121212]/[0.55] mb-4">{t(`biases.${b.id}.desc`)}</p>
+                    <p className="type-body text-[#707070] mb-4">{t(`biases.${b.id}.desc`)}</p>
                     <div className="flex flex-wrap gap-2">
                       {t.raw(`biases.${b.id}.mitigation`).map((m, j) => (
-                        <span key={j} className="type-caption inline-flex px-3 py-1.5 rounded-full text-[#4B4DF7]/70 border border-[#4B4DF7]/[0.1] bg-[#4B4DF7]/[0.03]">
+                        <span key={j} className="type-caption inline-flex px-3 py-1.5 rounded-full text-[#4B4DF7] border border-[#4B4DF7]/[0.1] bg-[#4B4DF7]/[0.03]">
                           {m}
                         </span>
                       ))}
@@ -135,7 +116,7 @@ export default async function BlogArticle2() {
         </section>
 
         {/* How to Reduce */}
-        <section className="section-breathe">
+        <section className="section-light">
           <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal y={20} duration={0.6}>
               <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-5 tracking-[-0.02em] leading-[1.15]">{t('heading4')}</h2>
@@ -144,7 +125,7 @@ export default async function BlogArticle2() {
               </p>
               <div className="space-y-3 my-8">
                 {(['defineJobProfiles', 'structureInterviewsConsistent', 'evaluateUniformCriteria', 'separateDataCollection', 'compareDecisionsAcross']).map((item, i) => (
-                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl border border-[#4B4DF7]/[0.06] bg-white">
+                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl border border-[#e5e7eb] bg-[#f7f7f7]">
                     <span className="w-6 h-6 rounded-full bg-[#4B4DF7]/[0.08] flex items-center justify-center shrink-0 mt-0.5">
                       <span className="type-caption font-bold text-[#4B4DF7]">{i + 1}</span>
                     </span>
