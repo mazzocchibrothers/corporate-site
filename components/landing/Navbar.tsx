@@ -435,14 +435,14 @@ export default function Navbar() {
                         // flat on/off color instead of blending with the panel.
                         const solidColor = isLight ? 'text-[#121212]' : 'text-white';
                         const mutedColor = isLight ? 'text-[#707070]' : 'text-[#888888]';
-                        const hoverColor = isLight ? 'group-hover:text-[#121212]' : 'group-hover:text-white';
+                        const hoverColor = isLight ? 'group-hover:text-[#121212] group-focus-visible:text-[#121212]' : 'group-hover:text-white group-focus-visible:text-white';
                         const itemColorClass = isActive ? solidColor : `${mutedColor} ${hoverColor}`;
                         return (
                           <a
                             key={id}
                             href={href(id, lang)}
                             data-testid={`mega-${key}`}
-                            className={`group flex items-center gap-3 px-4 py-3 rounded-xl transition-colors duration-200 ${isLight ? 'hover:bg-black/[0.04]' : 'hover:bg-white/[0.05]'}`}
+                            className={`group flex items-center gap-3 px-4 py-3 rounded-xl transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 ${ring} ${isLight ? 'hover:bg-black/[0.04] focus-visible:bg-black/[0.04]' : 'hover:bg-white/[0.05] focus-visible:bg-white/[0.05]'}`}
                             onClick={(e) => {
                               e.preventDefault();
                               setOpenMenu(null);
