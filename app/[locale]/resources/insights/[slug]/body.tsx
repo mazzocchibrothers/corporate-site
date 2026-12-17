@@ -262,31 +262,31 @@ export default function WhitepaperDetailPage({ slug }: { slug: string }) {
 
         {/* 6. Related */}
         {related.length > 0 && (
-          <section className="section-light border-t border-[#e5e7eb] relative pt-8 pb-2 lg:pt-10 lg:pb-2">
+          <section className="section-light relative pt-8 pb-2 lg:pt-10 lg:pb-2">
             <div className="max-w-[1400px] mx-auto px-8 lg:px-12 tablet:px-8">
               <h2 className="max-w-[880px] text-[clamp(1.5rem,4vw,3rem)] font-semibold text-[#121212] mb-10 tracking-[-0.02em]">{t('detail.heading2')}</h2>
               <div className="grid md:grid-cols-2 gap-6">
                 {related.map((rw, i) => {
                   return (
-                    <Reveal
-                      y={15}
-                      delay={i * 0.1}
-                      key={rw.slug}
-                      className="group flex gap-6 items-center p-5 rounded-2xl border border-[#e5e7eb] bg-[#f7f7f7] hover:border-[#121212]/20 focus-visible:border-[#121212]/20 hover:bg-[#f1f5f9] focus-visible:bg-[#f1f5f9] transition-all duration-500 cursor-pointer"
-                      as={Link}
-                      href={localizePath(`/resources/insights/${rw.slug}`, lang)}
-                      prefetch={false}
-                    >
-                      {rw.coverBg && (
-                        <div className="w-24 h-24 rounded-xl overflow-hidden shrink-0 relative">
-                          <img loading="lazy" decoding="async" src={rw.coverBg} alt="" className="absolute inset-0 w-full h-full object-cover" />
+                    // The link is inside <Reveal>, whose inline transition would
+                    // replace the hover's own.
+                    <Reveal y={15} delay={i * 0.1} key={rw.slug}>
+                      <Link
+                        href={localizePath(`/resources/insights/${rw.slug}`, lang)}
+                        prefetch={false}
+                        className="group flex h-full gap-6 items-center p-5 rounded-2xl border border-[#e5e7eb] bg-white hover:bg-[#f7f7f7] focus-visible:bg-[#f7f7f7] transition-colors duration-300"
+                      >
+                        {rw.coverBg && (
+                          <div className="w-24 h-24 rounded-xl overflow-hidden shrink-0 relative">
+                            <img loading="lazy" decoding="async" src={rw.coverBg} alt="" className="absolute inset-0 w-full h-full object-cover" />
+                          </div>
+                        )}
+                        <div className="flex-1">
+                          <h3 className="text-[16px] font-semibold text-[#121212] mb-1">{t(`items.${rw.slug}.title`)}</h3>
+                          <p className="type-body-sm text-[#707070] line-clamp-1">{t(`items.${rw.slug}.shortDesc`)}</p>
                         </div>
-                      )}
-                      <div className="flex-1">
-                        <h3 className="text-[16px] font-semibold text-[#121212] mb-1">{t(`items.${rw.slug}.title`)}</h3>
-                        <p className="type-body-sm text-[#707070] line-clamp-1">{t(`items.${rw.slug}.shortDesc`)}</p>
-                      </div>
-                      <ArrowRight className="h-4 w-4 text-[#121212]/30 group-hover:text-[#4B4DF7] group-focus-visible:text-[#4B4DF7] group-hover:translate-x-1 group-focus-visible:translate-x-1 transition-all duration-300 shrink-0" />
+                        <ArrowRight className="h-4 w-4 text-[#4B4DF7] opacity-0 -translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 group-hover:translate-x-0 group-focus-visible:translate-x-0 transition-all duration-300 shrink-0" />
+                      </Link>
                     </Reveal>
                   );
                 })}
@@ -295,13 +295,10 @@ export default function WhitepaperDetailPage({ slug }: { slug: string }) {
           </section>
         )}
 
-        {/* 7. Bottom CTA: the shared light closing, ruled off the white section
-            above it (the related insights, or the download form when there are
-            none). The button keeps its client-side navigation, hence `action`. */}
+        {/* 7. Bottom CTA: the shared light closing. The button keeps its client-side navigation, hence `action`. */}
         <ClosingPanel
           heading={t('detail.heading3')}
           body={t('detail.body3')}
-          rule
           action={
             <Button
               onClick={() => { router.push(href('book-meeting', lang)); window.scrollTo(0, 0); }}
