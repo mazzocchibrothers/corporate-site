@@ -58,7 +58,11 @@ export function useSwitchLocale() {
       // scripts/check-navigation.mjs tests it. Plain next/navigation, not
       // i18n/navigation: the target is already localized, and localizing it a
       // second time is exactly what this hook must not do.
-      router.push(switchTarget(routes, pathname, current as Locale, locale as Locale, INSIGHT_LOCALES));
+      //
+      // The hash goes along, so a visitor at /product#decide stays on that
+      // section: anchor ids are the same in both languages. usePathname leaves
+      // it out, and switchTarget drops it when it falls back to another page.
+      router.push(switchTarget(routes, pathname + window.location.hash, current as Locale, locale as Locale, INSIGHT_LOCALES));
     },
     [router, pathname, current],
   );
