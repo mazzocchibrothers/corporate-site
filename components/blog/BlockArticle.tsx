@@ -199,10 +199,10 @@ export default async function BlockArticle({ id }: { id: string }) {
                     <details key={i} className="group border-b border-[#121212]/[0.06] last:border-b-0">
                       <summary className="flex items-center gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none">
                         <h3 className="type-body-bold text-[#121212]/80 flex-1">{item.q}</h3>
-                        <span aria-hidden="true" className="font-display text-[#4B4DF7]/40 text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+                        <span aria-hidden="true" className="font-display text-[#4B4DF7] text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
                       </summary>
                       <div className="pb-6">
-                        <p className="type-body text-[#121212]/[0.55]">{item.a}</p>
+                        <p className="type-body text-[#707070]">{item.a}</p>
                       </div>
                     </details>
                   ))}

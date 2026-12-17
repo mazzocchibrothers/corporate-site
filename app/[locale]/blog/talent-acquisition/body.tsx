@@ -81,16 +81,16 @@ export default async function BlogArticle9() {
                 <table className="w-full text-left">
                   <thead>
                     <tr className="border-b border-[#121212]/[0.08]">
-                      <th className="type-eyebrow py-3 pr-4 text-[#121212]/40">{t('columnHeader')}</th>
-                      <th className="type-eyebrow py-3 pr-4 text-[#121212]/40">{t('colRecruiting')}</th>
-                      <th className="type-eyebrow py-3 text-[#4B4DF7]/60">{t('colTalentAcquisition')}</th>
+                      <th className="type-eyebrow py-3 pr-4 text-[#707070]">{t('columnHeader')}</th>
+                      <th className="type-eyebrow py-3 pr-4 text-[#707070]">{t('colRecruiting')}</th>
+                      <th className="type-eyebrow py-3 text-[#4B4DF7]">{t('colTalentAcquisition')}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {DIFFERENCES.map((d, i) => (
                       <tr key={i} className="border-b border-[#121212]/[0.04]">
                         <td className="type-body-sm py-4 pr-4 font-semibold text-[#121212]/70">{t(`differences.${d.id}.dimension`)}</td>
-                        <td className="type-body-sm py-4 pr-4 text-[#121212]/[0.45]">{t(`differences.${d.id}.recruiting`)}</td>
+                        <td className="type-body-sm py-4 pr-4 text-[#707070]">{t(`differences.${d.id}.recruiting`)}</td>
                         <td className="type-body-sm py-4 text-[#121212]/[0.65] font-medium">{t(`differences.${d.id}.ta`)}</td>
                       </tr>
                     ))}
@@ -117,12 +117,12 @@ export default async function BlogArticle9() {
                       className="group border-b border-[#121212]/[0.06] last:border-b-0"
                     >
                       <summary className="flex items-center gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none">
-                        <span className="font-display text-[24px] font-bold text-[#4B4DF7]/25 leading-none w-8 shrink-0">0{i + 1}</span>
+                        <span className="font-display text-[24px] font-bold text-[#4B4DF7] leading-none w-8 shrink-0">0{i + 1}</span>
                         <span className="type-body-bold text-[#121212]/80 flex-1">{t(`strategySteps.${s.id}.title`)}</span>
-                        <span className="font-display text-[#4B4DF7]/40 text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+                        <span className="font-display text-[#4B4DF7] text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
                       </summary>
                       <div className="pl-12 pb-6">
-                        <p className="type-body text-[#121212]/[0.55]">{t(`strategySteps.${s.id}.desc`)}</p>
+                        <p className="type-body text-[#707070]">{t(`strategySteps.${s.id}.desc`)}</p>
                       </div>
                     </Reveal>
                   );

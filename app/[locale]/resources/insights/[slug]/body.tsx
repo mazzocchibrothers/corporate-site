@@ -173,8 +173,9 @@ export default function WhitepaperDetailPage({ slug }: { slug: string }) {
           </div>
         </section>
 
-        {/* 4. Download form */}
-        <section id="download-form" className="section-light py-12 lg:pt-24 lg:pb-[60px]">
+        {/* 4. Download form. The scroll margin keeps the heading clear of the
+            fixed navbar when the hero's button scrolls here. */}
+        <section id="download-form" className="section-light scroll-mt-16 lg:scroll-mt-4 py-12 lg:pt-24 lg:pb-[60px]">
           <div className={COLUMN}>
             <Reveal duration={0.7}>
               <h2 className={H2} style={TIGHT}>{t.rich('detail.heading', {

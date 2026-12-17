@@ -87,15 +87,15 @@ export default async function BlogArticle1() {
               <div className="grid md:grid-cols-3 gap-3 my-8">
                 <div className="rounded-xl border border-[#e5e7eb] bg-[#f7f7f7] p-5 text-center">
                   <h3 className="text-[14px] font-semibold text-[#121212] mb-2">{t('heading3')}</h3>
-                  <p className="type-body-sm text-[#121212]/[0.45]">{t('body6')}</p>
+                  <p className="type-body-sm text-[#707070]">{t('body6')}</p>
                 </div>
                 <div className="rounded-xl border border-[#121212]/[0.04] bg-[#121212]/[0.02] p-5 text-center">
-                  <h3 className="text-[14px] font-semibold text-[#121212]/50 mb-2">{t('versus')}</h3>
-                  <p className="type-body-sm text-[#121212]/[0.35]">{t('body7')}</p>
+                  <h3 className="text-[14px] font-semibold text-[#707070] mb-2">{t('versus')}</h3>
+                  <p className="type-body-sm text-[#707070]">{t('body7')}</p>
                 </div>
                 <div className="rounded-xl border border-[#4B4DF7]/[0.12] bg-[#4B4DF7]/[0.03] p-5 text-center">
                   <h3 className="text-[14px] font-semibold text-[#4B4DF7]">{t('heading4')}</h3>
-                  <p className="type-body-sm text-[#121212]/[0.55]">{t('body8')}</p>
+                  <p className="type-body-sm text-[#707070]">{t('body8')}</p>
                 </div>
               </div>
             </Reveal>
@@ -109,7 +109,7 @@ export default async function BlogArticle1() {
               <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-4 tracking-[-0.02em] leading-[1.15]">
                 {t('heading5')}
               </h2>
-              <p className="max-w-[880px] type-body text-[#121212]/[0.5] mb-10">
+              <p className="max-w-[880px] type-body text-[#707070] mb-10">
                 {t.rich('body9', {
     b: (chunks) => <strong className="text-[#121212]/80">{chunks}</strong>,
   })}
@@ -118,14 +118,14 @@ export default async function BlogArticle1() {
               <div className="space-y-0">
                 <Reveal as="details" y={0} duration={0.3} className="group border-b border-[#121212]/[0.06]">
                   <summary className="flex items-center gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none">
-                    <span className="font-display text-[24px] font-bold text-[#4B4DF7]/25 leading-none w-8 shrink-0">01</span>
+                    <span className="font-display text-[24px] font-bold text-[#4B4DF7] leading-none w-8 shrink-0">01</span>
                     <span className="type-body-bold text-[#121212]/80 flex-1">{t('text3')}</span>
-                    <span className="font-display text-[#4B4DF7]/40 text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+                    <span className="font-display text-[#4B4DF7] text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
                   </summary>
                   <div className="pl-12 pb-6">
                     <ul className="space-y-2">
                       {WHEN_ATTITUDE.map((item, j) => (
-                        <li key={j} className="type-list text-[#121212]/[0.55] flex items-start gap-2">
+                        <li key={j} className="type-list text-[#707070] flex items-start gap-2">
                           <span className="w-1.5 h-1.5 rounded-full bg-green-500 mt-2.5 shrink-0" />{t(`whenAttitude.${item}`)}
                         </li>
                       ))}
@@ -135,14 +135,14 @@ export default async function BlogArticle1() {
 
                 <Reveal as="details" y={0} duration={0.3} delay={0.05} className="group border-b border-[#121212]/[0.06]">
                   <summary className="flex items-center gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none">
-                    <span className="font-display text-[24px] font-bold text-[#4B4DF7]/25 leading-none w-8 shrink-0">02</span>
+                    <span className="font-display text-[24px] font-bold text-[#4B4DF7] leading-none w-8 shrink-0">02</span>
                     <span className="type-body-bold text-[#121212]/80 flex-1">{t('text4')}</span>
-                    <span className="font-display text-[#4B4DF7]/40 text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+                    <span className="font-display text-[#4B4DF7] text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
                   </summary>
                   <div className="pl-12 pb-6">
                     <ul className="space-y-2">
                       {WHEN_COMPETENCE.map((item, j) => (
-                        <li key={j} className="type-list text-[#121212]/[0.55] flex items-start gap-2">
+                        <li key={j} className="type-list text-[#707070] flex items-start gap-2">
                           <span className="w-1.5 h-1.5 rounded-full bg-red-400 mt-2.5 shrink-0" />{t(`whenCompetence.${item}`)}
                         </li>
                       ))}
@@ -167,7 +167,7 @@ export default async function BlogArticle1() {
               <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-4 tracking-[-0.02em] leading-[1.15]">
                 {t('heading6')}
               </h2>
-              <p className="max-w-[880px] type-body text-[#121212]/[0.5] mb-10">
+              <p className="max-w-[880px] type-body text-[#707070] mb-10">
                 {t('body11')}
               </p>
 
@@ -182,12 +182,12 @@ export default async function BlogArticle1() {
                     className="group border-b border-[#121212]/[0.06] last:border-b-0"
                   >
                     <summary className="flex items-center gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none">
-                      <span className="font-display text-[24px] font-bold text-[#4B4DF7]/25 leading-none w-8 shrink-0">{t(`methods.${m.id}.num`)}</span>
+                      <span className="font-display text-[24px] font-bold text-[#4B4DF7] leading-none w-8 shrink-0">{t(`methods.${m.id}.num`)}</span>
                       <span className="type-body-bold text-[#121212]/80 flex-1">{t(`methods.${m.id}.title`)}</span>
-                      <span className="font-display text-[#4B4DF7]/40 text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+                      <span className="font-display text-[#4B4DF7] text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
                     </summary>
                     <div className="pl-12 pb-6">
-                      <p className="type-body text-[#121212]/[0.55]">{t(`methods.${m.id}.desc`)}</p>
+                      <p className="type-body text-[#707070]">{t(`methods.${m.id}.desc`)}</p>
                     </div>
                   </Reveal>
                 ))}
@@ -217,11 +217,11 @@ export default async function BlogArticle1() {
               <div className="grid md:grid-cols-2 gap-4 my-8">
                 <div className="rounded-xl border border-[#e5e7eb] bg-[#f7f7f7] p-6">
                   <h3 className="text-[15px] font-semibold text-[#121212] mb-2">{t('heading8')}</h3>
-                  <p className="type-body-sm text-[#121212]/[0.55]">{t('body14')}</p>
+                  <p className="type-body-sm text-[#707070]">{t('body14')}</p>
                 </div>
                 <div className="rounded-xl border border-[#e5e7eb] bg-[#f7f7f7] p-6">
                   <h3 className="text-[15px] font-semibold text-[#121212] mb-2">{t('heading9')}</h3>
-                  <p className="type-body-sm text-[#121212]/[0.55]">{t('body15')}</p>
+                  <p className="type-body-sm text-[#707070]">{t('body15')}</p>
                 </div>
               </div>
               <p className="type-body text-[#121212]/[0.65] mb-6">

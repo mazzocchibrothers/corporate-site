@@ -67,15 +67,15 @@ export default async function BlogArticle4() {
               <div className="grid md:grid-cols-3 gap-3 my-8">
                 <div className="rounded-xl border border-[#e5e7eb] bg-[#f7f7f7] p-5 text-center">
                   <h3 className="text-[14px] font-semibold text-[#121212] mb-2">{t('heading3')}</h3>
-                  <p className="type-body-sm text-[#121212]/[0.45]">{t('body3')}</p>
+                  <p className="type-body-sm text-[#707070]">{t('body3')}</p>
                 </div>
                 <div className="rounded-xl border border-[#e5e7eb] bg-[#f7f7f7] p-5 text-center">
                   <h3 className="text-[14px] font-semibold text-[#121212] mb-2">{t('ownership')}</h3>
-                  <p className="type-body-sm text-[#121212]/[0.45]">{t('body4')}</p>
+                  <p className="type-body-sm text-[#707070]">{t('body4')}</p>
                 </div>
                 <div className="rounded-xl border border-[#4B4DF7]/[0.12] bg-[#4B4DF7]/[0.03] p-5 text-center">
                   <h3 className="text-[14px] font-semibold text-[#4B4DF7]">{t('accountability')}</h3>
-                  <p className="type-body-sm text-[#121212]/[0.55]">{t('body5')}</p>
+                  <p className="type-body-sm text-[#707070]">{t('body5')}</p>
                 </div>
               </div>
 
@@ -103,7 +103,7 @@ export default async function BlogArticle4() {
               <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-4 tracking-[-0.02em]">
                 {t('heading5')}
               </h2>
-              <p className="max-w-[880px] type-body text-[#121212]/[0.5] mb-10">
+              <p className="max-w-[880px] type-body text-[#707070] mb-10">
                 {t('body8')}
               </p>
 
@@ -118,22 +118,22 @@ export default async function BlogArticle4() {
                     className="group border-b border-[#121212]/[0.06] last:border-b-0"
                   >
                     <summary className="flex items-center gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none">
-                      <span className="font-display text-[24px] font-bold text-[#4B4DF7]/25 leading-none w-8 shrink-0">0{i + 1}</span>
+                      <span className="font-display text-[24px] font-bold text-[#4B4DF7] leading-none w-8 shrink-0">0{i + 1}</span>
                       <span className="type-body-bold text-[#121212]/80 flex-1">{t(`scenarios.${s.id}.context`)}</span>
-                      <span className="font-display text-[#4B4DF7]/40 text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+                      <span className="font-display text-[#4B4DF7] text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
                     </summary>
                     <div className="pl-12 pb-6 space-y-3">
                       <div className="rounded-xl border border-[#121212]/[0.04] bg-[#121212]/[0.02] p-4">
-                        <span className="type-eyebrow text-[#121212]/30 mb-1.5 block">
+                        <span className="type-eyebrow text-[#707070] mb-1.5 block">
                           {t('text3')}
                         </span>
-                        <p className="type-body-sm text-[#121212]/[0.45] italic">{t(`scenarios.${s.id}.low`)}</p>
+                        <p className="type-body-sm text-[#707070] italic">{t(`scenarios.${s.id}.low`)}</p>
                       </div>
                       <div className="rounded-xl border border-[#4B4DF7]/[0.08] bg-[#4B4DF7]/[0.03] p-4">
-                        <span className="type-eyebrow text-[#4B4DF7]/50 mb-1.5 block">
+                        <span className="type-eyebrow text-[#4B4DF7] mb-1.5 block">
                           {t('text4')}
                         </span>
-                        <p className="type-body-sm text-[#121212]/[0.55] italic">{t(`scenarios.${s.id}.high`)}</p>
+                        <p className="type-body-sm text-[#707070] italic">{t(`scenarios.${s.id}.high`)}</p>
                       </div>
                     </div>
                   </Reveal>
@@ -163,7 +163,7 @@ export default async function BlogArticle4() {
                       </div>
                       <div>
                         <h3 className="text-[15px] font-semibold text-[#121212] mb-1.5">{t(`levers.${l.id}.title`)}</h3>
-                        <p className="type-body-sm text-[#121212]/[0.55]">{t(`levers.${l.id}.desc`)}</p>
+                        <p className="type-body-sm text-[#707070]">{t(`levers.${l.id}.desc`)}</p>
                       </div>
                     </div>
                   );

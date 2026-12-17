@@ -80,7 +80,7 @@ export default async function BlogArticle2() {
             <Reveal as="h2" y={20} duration={0.6} className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-4 tracking-[-0.02em] leading-[1.15]">
               {t('heading3')}
             </Reveal>
-            <p className="max-w-[880px] type-body text-[#121212]/[0.5] mb-12">
+            <p className="max-w-[880px] type-body text-[#707070] mb-12">
               {t('body7')}
             </p>
 
@@ -95,15 +95,15 @@ export default async function BlogArticle2() {
                   className="group border-b border-[#121212]/[0.06] last:border-b-0"
                 >
                   <summary className="flex items-center gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none">
-                    <span className="font-display text-[24px] font-bold text-[#4B4DF7]/25 leading-none w-8 shrink-0">{t(`biases.${b.id}.num`)}</span>
+                    <span className="font-display text-[24px] font-bold text-[#4B4DF7] leading-none w-8 shrink-0">{t(`biases.${b.id}.num`)}</span>
                     <span className="type-body-bold text-[#121212]/80 flex-1">{t(`biases.${b.id}.title`)}</span>
-                    <span className="font-display text-[#4B4DF7]/40 text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+                    <span className="font-display text-[#4B4DF7] text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
                   </summary>
                   <div className="pl-12 pb-6">
-                    <p className="type-body text-[#121212]/[0.55] mb-4">{t(`biases.${b.id}.desc`)}</p>
+                    <p className="type-body text-[#707070] mb-4">{t(`biases.${b.id}.desc`)}</p>
                     <div className="flex flex-wrap gap-2">
                       {t.raw(`biases.${b.id}.mitigation`).map((m, j) => (
-                        <span key={j} className="type-caption inline-flex px-3 py-1.5 rounded-full text-[#4B4DF7]/70 border border-[#4B4DF7]/[0.1] bg-[#4B4DF7]/[0.03]">
+                        <span key={j} className="type-caption inline-flex px-3 py-1.5 rounded-full text-[#4B4DF7] border border-[#4B4DF7]/[0.1] bg-[#4B4DF7]/[0.03]">
                           {m}
                         </span>
                       ))}

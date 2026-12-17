@@ -74,11 +74,11 @@ export default async function BlogArticle3() {
               <div className="grid md:grid-cols-2 gap-4 my-8">
                 <div className="rounded-xl border border-[#e5e7eb] bg-[#f7f7f7] p-6">
                   <h3 className="text-[15px] font-semibold text-[#121212] mb-2">{t('heading4')}</h3>
-                  <p className="type-body-sm text-[#121212]/[0.55]">{t('body6')}</p>
+                  <p className="type-body-sm text-[#707070]">{t('body6')}</p>
                 </div>
                 <div className="rounded-xl border border-[#e5e7eb] bg-[#f7f7f7] p-6">
                   <h3 className="text-[15px] font-semibold text-[#121212] mb-2">{t('heading5')}</h3>
-                  <p className="type-body-sm text-[#121212]/[0.55]">{t('body7')}</p>
+                  <p className="type-body-sm text-[#707070]">{t('body7')}</p>
                 </div>
               </div>
             </Reveal>
@@ -91,7 +91,7 @@ export default async function BlogArticle3() {
             <Reveal as="h2" y={20} duration={0.6} className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-4 tracking-[-0.02em] leading-[1.15]">
               {t('heading6')}
             </Reveal>
-            <p className="max-w-[880px] type-body text-[#121212]/[0.5] mb-10">
+            <p className="max-w-[880px] type-body text-[#707070] mb-10">
               {t('body8')}
             </p>
 
@@ -108,15 +108,15 @@ export default async function BlogArticle3() {
                     className="group border-b border-[#121212]/[0.06] last:border-b-0"
                   >
                     <summary className="flex items-center gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none">
-                      <span className="font-display text-[24px] font-bold text-[#4B4DF7]/25 leading-none w-8 shrink-0">{t(`techniques.${technique.id}.num`)}</span>
+                      <span className="font-display text-[24px] font-bold text-[#4B4DF7] leading-none w-8 shrink-0">{t(`techniques.${technique.id}.num`)}</span>
                       <span className="type-body-bold text-[#121212]/80 flex-1">{t(`techniques.${technique.id}.title`)}</span>
-                      <span className="font-display text-[#4B4DF7]/40 text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+                      <span className="font-display text-[#4B4DF7] text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
                     </summary>
                     <div className="pl-12 pb-6">
-                      <p className="type-body text-[#121212]/[0.55] mb-4">{t(`techniques.${technique.id}.summary`)}</p>
+                      <p className="type-body text-[#707070] mb-4">{t(`techniques.${technique.id}.summary`)}</p>
                       <div className="rounded-xl bg-[#121212]/[0.03] p-5 mt-3">
-                        <span className="type-eyebrow text-[#4B4DF7]/50 mb-2 block">{t('text3')}</span>
-                        <p className="type-body-sm text-[#121212]/[0.55] italic">{t(`techniques.${technique.id}.example`)}</p>
+                        <span className="type-eyebrow text-[#4B4DF7] mb-2 block">{t('text3')}</span>
+                        <p className="type-body-sm text-[#707070] italic">{t(`techniques.${technique.id}.example`)}</p>
                       </div>
                     </div>
                   </Reveal>

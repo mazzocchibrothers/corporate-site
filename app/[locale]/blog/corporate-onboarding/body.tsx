@@ -66,7 +66,7 @@ export default async function BlogArticle6() {
             <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-4 mt-12 tracking-[-0.02em]">
               {t('heading3')}
             </h2>
-            <p className="max-w-[880px] type-body text-[#121212]/[0.5] mb-8">
+            <p className="max-w-[880px] type-body text-[#707070] mb-8">
               {t('body4')}
             </p>
 
@@ -83,19 +83,19 @@ export default async function BlogArticle6() {
                     className="group border-b border-[#121212]/[0.06] last:border-b-0"
                   >
                     <summary className="flex items-center gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none">
-                      <span className="font-display text-[24px] font-bold text-[#4B4DF7]/25 leading-none w-8 shrink-0">{t(`phases.${p.id}.num`)}</span>
+                      <span className="font-display text-[24px] font-bold text-[#4B4DF7] leading-none w-8 shrink-0">{t(`phases.${p.id}.num`)}</span>
                       <div className="flex-1">
                         <span className="type-body-bold text-[#121212]/80 block">{t(`phases.${p.id}.title`)}</span>
-                        <span className="type-caption text-[#121212]/30">{t(`phases.${p.id}.timing`)}</span>
+                        <span className="type-caption text-[#707070]">{t(`phases.${p.id}.timing`)}</span>
                       </div>
-                      <span className="font-display text-[#4B4DF7]/40 text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+                      <span className="font-display text-[#4B4DF7] text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
                     </summary>
                     <div className="pl-12 pb-6">
                       <div className="space-y-2">
                         {t.raw(`phases.${p.id}.points`).map((point, j) => (
                           <div key={j} className="flex items-start gap-2.5">
                             <CheckCircle className="h-3.5 w-3.5 text-[#4B4DF7]/40 mt-1 shrink-0" />
-                            <p className="type-body-sm text-[#121212]/[0.55]">{point}</p>
+                            <p className="type-body-sm text-[#707070]">{point}</p>
                           </div>
                         ))}
                       </div>

@@ -91,12 +91,12 @@ export default async function BlogArticle7() {
                       className="group border-b border-[#121212]/[0.06] last:border-b-0"
                     >
                       <summary className="flex items-center gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none">
-                        <span className="font-display text-[24px] font-bold text-[#4B4DF7]/25 leading-none w-8 shrink-0">0{i + 1}</span>
+                        <span className="font-display text-[24px] font-bold text-[#4B4DF7] leading-none w-8 shrink-0">0{i + 1}</span>
                         <span className="type-body-bold text-[#121212]/80 flex-1">{t(`skills.${s.id}.title`)}</span>
-                        <span className="font-display text-[#4B4DF7]/40 text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+                        <span className="font-display text-[#4B4DF7] text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
                       </summary>
                       <div className="pl-12 pb-6">
-                        <p className="type-body text-[#121212]/[0.55]">{t(`skills.${s.id}.desc`)}</p>
+                        <p className="type-body text-[#707070]">{t(`skills.${s.id}.desc`)}</p>
                       </div>
                     </Reveal>
                   );
@@ -125,14 +125,14 @@ export default async function BlogArticle7() {
                   className="group border-b border-[#121212]/[0.06] last:border-b-0"
                 >
                   <summary className="flex items-center gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none">
-                    <span className="font-display text-[24px] font-bold text-[#4B4DF7]/25 leading-none w-8 shrink-0">0{i + 1}</span>
+                    <span className="font-display text-[24px] font-bold text-[#4B4DF7] leading-none w-8 shrink-0">0{i + 1}</span>
                     <span className="type-body-bold text-[#121212]/80 flex-1">{t(`observables.${obs.id}.context`)}</span>
-                    <span className="font-display text-[#4B4DF7]/40 text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+                    <span className="font-display text-[#4B4DF7] text-[20px] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
                   </summary>
                   <div className="pl-12 pb-6">
                     <ul className="space-y-2">
                       {t.raw(`observables.${obs.id}.signs`).map((sign, j) => (
-                        <li key={j} className="type-list text-[#121212]/[0.55] flex items-start gap-2">
+                        <li key={j} className="type-list text-[#707070] flex items-start gap-2">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#4B4DF7]/40 mt-2.5 shrink-0" />{sign}
                         </li>
                       ))}
