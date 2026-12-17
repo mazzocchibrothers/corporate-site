@@ -280,6 +280,10 @@ it now applies only to the sections that stay dark.
   so there is no `<HeroCopy>`. A blog article is white (`.section-light`) all
   the way down, its cards `bg-[#f7f7f7]` with a `#e5e7eb` edge and its diagrams
   `#f5f3f1` boxes with a `#d3d3d3` edge (`components/blog/BlockDiagram.tsx`).
+  An insight is the same white column all the way down to the closing: its
+  stats are 40px Mona Sans medium in `#121212`, its h2s take the hero's 1 /
+  −0.04em (48px, "What's Inside" 32px), its chapters are a borderless two-up
+  list with a 36px grey icon tile, and only the form sits in a `#f7f7f7` card.
   Newsletters keep their own text-only light hero on a grey body.
 - **Resources page heroes:** Insights is a `lg:grid-cols-12` grid, copy on the
   left, a `<HeroVideo>` on the right (webm + mp4 + poster in `public/videos/`).
