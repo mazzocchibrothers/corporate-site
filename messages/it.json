@@ -8,8 +8,23 @@
       "resources": "Risorse",
       "bookDemo": "Prenota una demo",
       "menu": "Menu",
+      "groups": {
+        "products": "Products",
+        "foundations": "Foundations"
+      },
+      "descriptions": {
+        "product": "One platform for full talent lifecycle",
+        "skillvueMap": "Define the skills each role needs",
+        "skillvueAssess": "Measure the skills each person has",
+        "decide": "Turn evidence into talent decisions",
+        "science": "The research behind every score",
+        "trust": "Security, privacy and compliance"
+      },
       "links": {
         "product": "Prodotto",
+        "skillvueMap": "Skillvue Map",
+        "skillvueAssess": "Skillvue Assess",
+        "decide": "Skillvue Decide",
         "science": "Scienza",
         "trust": "Trust",
         "talentAcquisition": "Selezione",
