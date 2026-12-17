@@ -130,7 +130,9 @@ export default function WhitepaperDetailPage({ slug }: { slug: string }) {
         {/* 2. Key stats */}
         <section className="section-light pt-5 pb-14">
           <div className={COLUMN}>
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-20">
+            {/* 1fr, not grid-cols-3: a column may grow to fit "12-18 months", so
+                the gap stays 40px. */}
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-[repeat(3,1fr)] md:gap-10">
               {Array.from({ length: stats }, (_, i) => i + 1).map((n, i) => {
                 const unit = t.has(`items.${slug}.stats.s${n}.unit`) ? t(`items.${slug}.stats.s${n}.unit`) : '';
                 return (
