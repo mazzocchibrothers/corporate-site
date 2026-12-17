@@ -34,7 +34,7 @@ export const whitepapers: Whitepaper[] = [
     contentType: 'research',
     industries: ['crossIndustry'],
     useCases: ['hiring', 'succession', 'learningDevelopment'],
-    coverImage: '/covers/skills-data-series.avif',
+    coverImage: '/covers/insight-how-reliable-is-your-skills-data.avif',
     hubspotFormEN: '5462aaef-b621-4e89-b762-091f0e1aba6e',
     takeawayCount: 4,
     relatedSlugs: ['beyond-skills', 'future-leaders'],
