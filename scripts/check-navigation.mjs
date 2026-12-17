@@ -118,6 +118,10 @@ assert.equal(
 assert.equal(switchTo('/about', 'en', 'it'), '/it/chi-siamo');
 assert.equal(switchTo('/it/chi-siamo', 'it', 'en'), '/about');
 assert.equal(switchTo('/it/clienti/adr?utm_source=nl', 'it', 'en'), '/customers/adr?utm_source=nl');
+// A section's anchor goes along, and is dropped when the switch falls back to another page.
+assert.equal(switchTo('/product#decide', 'en', 'it'), '/it/prodotto#decide');
+assert.equal(switchTo('/it/prodotto#decide', 'it', 'en'), '/product#decide');
+assert.equal(switchTo('/resources/insights/how-reliable-is-your-skills-data#download-form', 'en', 'it'), '/it/risorse/insights');
 // A research paper in English only: its Italian switch is the Italian Insights
 // index, not the paper's Italian URL, which 404s. A bilingual one switches as usual.
 assert.equal(switchTo('/resources/insights/how-reliable-is-your-skills-data', 'en', 'it'), '/it/risorse/insights');

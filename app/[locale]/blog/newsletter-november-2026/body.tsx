@@ -41,9 +41,12 @@ const LINKS = {
   measuredVsInferred: '/lp/measured-vs-inferred-v2',
 };
 // Section anchors, in the order of `sections` in the catalogue. The email links
-// to them, so they are part of the URL, not copy: the events anchor is
-// localized because the Italian email links to #eventi.
-const ANCHORS = ['assess', 'forum', 'adr', { en: 'events', it: 'eventi' }];
+// to them, so they are part of the URL, not copy. They are the same in both
+// languages, so the language switcher can keep the visitor on the section.
+const ANCHORS = ['assess', 'forum', 'adr', 'events'];
+// The Italian email was sent with links to #eventi: a second anchor for the
+// events section, in both languages so a switch from that URL works too.
+const ANCHOR_ALIASES = { events: 'eventi' };
 // ────────────────────────────────────────────────────────────────────────────
 
 
@@ -92,7 +95,6 @@ export default async function NovemberNewsletter() {
   // An IMAGES entry is either one shared file or { en, it } when the artwork
   // carries baked-in copy.
   const imgSrc = (key) => { const v = IMAGES[key]; return typeof v === 'string' ? v : (v[lang] ?? v.en); };
-  const anchor = (i) => { const a = ANCHORS[i]; return typeof a === 'string' ? a : a?.[lang] ?? a?.en; };
   // A raw <a href> (unlike next/link) does not add the locale prefix, and the
   // Italian slug is the registry's to know.
   const localize = (href) => localizePath(href, lang);
@@ -151,7 +153,9 @@ export default async function NovemberNewsletter() {
 
             {/* Sections */}
             {t.raw('sections').map((s, i) => (
-              <Reveal y={20} key={i} id={anchor(i)} className="mt-16 pt-10 border-t border-[#121212]/[0.06] scroll-mt-24">
+              <Reveal y={20} key={i} id={ANCHORS[i]} className="mt-16 pt-10 border-t border-[#121212]/[0.06] scroll-mt-24">
+                {/* scroll-mt-24 plus the section's own padding and border, so both anchors stop at the same place. */}
+                {ANCHOR_ALIASES[ANCHORS[i]] && <span id={ANCHOR_ALIASES[ANCHORS[i]]} className="block scroll-mt-[137px]" />}
                 <h2 className={`max-w-[880px] text-[26px] font-semibold text-[#121212] tracking-[-0.02em] ${s.img ? 'mb-1' : 'mb-5'}`}>{s.heading}</h2>
                 {s.img && <Img src={imgSrc(s.img)} label={t.raw('imgLabels')[s.img]} soon={t('imgSoon')} />}
                 <div className="space-y-5">
