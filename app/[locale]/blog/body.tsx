@@ -36,10 +36,10 @@ const NEWSLETTERS = [
 type ArticleCard = { id: string; image?: string; enOnly?: boolean };
 
 const ALL_ARTICLES: ArticleCard[] = [
-  { id: 'skills-data-decision-grade', image: '/covers/skills-data-series.avif', enOnly: true },
-  { id: 'types-of-skills-data', image: '/covers/skills-data-series.avif', enOnly: true },
-  { id: 'self-assessed-skills-overrate', image: '/covers/skills-data-series.avif', enOnly: true },
-  { id: 'manager-ratings-rater-bias', image: '/covers/skills-data-series.avif', enOnly: true },
+  { id: 'skills-data-decision-grade', image: '/covers/blog-skills-data-decision-grade.avif', enOnly: true },
+  { id: 'types-of-skills-data', image: '/covers/blog-types-of-skills-data.avif', enOnly: true },
+  { id: 'self-assessed-skills-overrate', image: '/covers/blog-self-assessed-skills-overrate.avif', enOnly: true },
+  { id: 'manager-ratings-rater-bias', image: '/covers/blog-manager-ratings-rater-bias.avif', enOnly: true },
   { id: 'ai-skills-inference-limits', image: '/covers/skills-data-series.avif', enOnly: true },
   { id: 'structured-skills-assessment', image: '/covers/skills-data-series.avif', enOnly: true },
   { id: 'match-skills-data-to-decision', image: '/covers/skills-data-series.avif', enOnly: true },
