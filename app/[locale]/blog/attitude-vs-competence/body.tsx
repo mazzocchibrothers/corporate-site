@@ -61,7 +61,7 @@ export default async function BlogArticle1() {
         />
 
         {/* Intro */}
-        <section className="section-breathe">
+        <section className="section-light">
           <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal y={20} duration={0.6}>
               <p className="type-body text-[#121212]/[0.65] mb-6">
@@ -85,7 +85,7 @@ export default async function BlogArticle1() {
               </p>
 
               <div className="grid md:grid-cols-3 gap-3 my-8">
-                <div className="rounded-xl border border-[#4B4DF7]/[0.06] bg-white p-5 text-center">
+                <div className="rounded-xl border border-[#e5e7eb] bg-[#f7f7f7] p-5 text-center">
                   <h3 className="text-[14px] font-semibold text-[#121212] mb-2">{t('heading3')}</h3>
                   <p className="type-body-sm text-[#121212]/[0.45]">{t('body6')}</p>
                 </div>
@@ -103,7 +103,7 @@ export default async function BlogArticle1() {
         </section>
 
         {/* When to prioritize */}
-        <section className="section-breathe">
+        <section className="section-light">
           <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal y={20} duration={0.6}>
               <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-4 tracking-[-0.02em] leading-[1.15]">
@@ -161,7 +161,7 @@ export default async function BlogArticle1() {
         </section>
 
         {/* How to evaluate — accordions */}
-        <section className="section-breathe">
+        <section className="section-light">
           <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal y={20} duration={0.6}>
               <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-4 tracking-[-0.02em] leading-[1.15]">
@@ -205,7 +205,7 @@ export default async function BlogArticle1() {
         </section>
 
         {/* Skill Verification */}
-        <section className="section-breathe">
+        <section className="section-light">
           <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal y={20} duration={0.6}>
               <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-5 tracking-[-0.02em] leading-[1.15]">
@@ -215,11 +215,11 @@ export default async function BlogArticle1() {
                 {t('body13')}
               </p>
               <div className="grid md:grid-cols-2 gap-4 my-8">
-                <div className="rounded-xl border border-[#4B4DF7]/[0.08] bg-white p-6">
+                <div className="rounded-xl border border-[#e5e7eb] bg-[#f7f7f7] p-6">
                   <h3 className="text-[15px] font-semibold text-[#121212] mb-2">{t('heading8')}</h3>
                   <p className="type-body-sm text-[#121212]/[0.55]">{t('body14')}</p>
                 </div>
-                <div className="rounded-xl border border-[#4B4DF7]/[0.08] bg-white p-6">
+                <div className="rounded-xl border border-[#e5e7eb] bg-[#f7f7f7] p-6">
                   <h3 className="text-[15px] font-semibold text-[#121212] mb-2">{t('heading9')}</h3>
                   <p className="type-body-sm text-[#121212]/[0.55]">{t('body15')}</p>
                 </div>
@@ -230,7 +230,7 @@ export default async function BlogArticle1() {
   })}
               </p>
 
-              <div className="rounded-2xl border border-[#4B4DF7]/[0.12] bg-white p-8 my-10">
+              <div className="rounded-2xl border border-[#e5e7eb] bg-[#f7f7f7] p-8 my-10">
                 <div className="flex items-center gap-3 mb-4">
                   <BookOpen className="h-5 w-5 text-[#4B4DF7]" />
                   <h3 className="text-[16px] font-semibold text-[#121212]">{t('takeaway')}</h3>

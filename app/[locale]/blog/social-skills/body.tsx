@@ -47,7 +47,7 @@ export default async function BlogArticle8() {
           cover={coverOf('social-skills')}
         />
 
-        <section className="section-breathe">
+        <section className="section-light">
           <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal y={20} duration={0.6}>
               <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-5 tracking-[-0.02em]">{t('heading2')}</h2>
@@ -68,7 +68,7 @@ export default async function BlogArticle8() {
           </div>
         </section>
 
-        <section className="section-breathe">
+        <section className="section-light">
           <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal y={20} duration={0.6}>
               <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-5 tracking-[-0.02em]">{t('heading3')}</h2>
@@ -103,7 +103,7 @@ export default async function BlogArticle8() {
           </div>
         </section>
 
-        <section className="section-breathe">
+        <section className="section-light">
           <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal y={20} duration={0.6}>
               <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-5 tracking-[-0.02em]">{t('heading4')}</h2>
@@ -116,7 +116,7 @@ export default async function BlogArticle8() {
                 {t('body7')}
               </p>
 
-              <div className="rounded-2xl border border-[#4B4DF7]/[0.12] bg-white p-8 my-10">
+              <div className="rounded-2xl border border-[#e5e7eb] bg-[#f7f7f7] p-8 my-10">
                 <div className="flex items-center gap-3 mb-4">
                   <BookOpen className="h-5 w-5 text-[#4B4DF7]" />
                   <h3 className="text-[16px] font-semibold text-[#121212]">{t('takeaway')}</h3>

@@ -14,7 +14,7 @@ import { isReleased } from '@/components/blog/series';
 
 // A blog article whose body is an ordered list of blocks in the catalogue
 // (blog.<id>.blocks) rather than one key per paragraph. The layout is the
-// blog/social-skills page's: the shared light hero, section-breathe content, the light
+// blog/social-skills page's: the shared light hero, white content, the light
 // closing panel.
 //
 // The blocks are read with t.raw, not t() or t.rich: they are plain strings,
@@ -185,7 +185,7 @@ export default async function BlockArticle({ id }: { id: string }) {
           cover={coverOf(id)}
         />
 
-        <section className="section-breathe">
+        <section className="section-light">
           <article className="max-w-[780px] mx-auto px-8 tablet:px-8 lg:px-12 py-16 lg:py-24">
             {blocks.map((block, i) => renderBlock(block, i, locale))}
 

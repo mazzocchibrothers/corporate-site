@@ -47,7 +47,7 @@ export default async function BlogArticle2() {
         />
 
         {/* Intro */}
-        <section className="section-breathe">
+        <section className="section-light">
           <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal y={20} duration={0.6}>
               <p className="type-body text-[#121212]/[0.65] mb-6">
@@ -75,7 +75,7 @@ export default async function BlogArticle2() {
         </section>
 
         {/* The 8 Biases — Minimal accordion */}
-        <section className="section-breathe">
+        <section className="section-light">
           <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal as="h2" y={20} duration={0.6} className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-4 tracking-[-0.02em] leading-[1.15]">
               {t('heading3')}
@@ -116,7 +116,7 @@ export default async function BlogArticle2() {
         </section>
 
         {/* How to Reduce */}
-        <section className="section-breathe">
+        <section className="section-light">
           <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-16 lg:py-20">
             <Reveal y={20} duration={0.6}>
               <h2 className="max-w-[880px] text-[26px] font-semibold text-[#121212] mb-5 tracking-[-0.02em] leading-[1.15]">{t('heading4')}</h2>
@@ -125,7 +125,7 @@ export default async function BlogArticle2() {
               </p>
               <div className="space-y-3 my-8">
                 {(['defineJobProfiles', 'structureInterviewsConsistent', 'evaluateUniformCriteria', 'separateDataCollection', 'compareDecisionsAcross']).map((item, i) => (
-                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl border border-[#4B4DF7]/[0.06] bg-white">
+                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl border border-[#e5e7eb] bg-[#f7f7f7]">
                     <span className="w-6 h-6 rounded-full bg-[#4B4DF7]/[0.08] flex items-center justify-center shrink-0 mt-0.5">
                       <span className="type-caption font-bold text-[#4B4DF7]">{i + 1}</span>
                     </span>

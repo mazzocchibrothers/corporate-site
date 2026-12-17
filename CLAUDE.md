@@ -201,7 +201,8 @@ The bullets below predate the switch. Where one describes a dark surface,
 it now applies only to the sections that stay dark.
 
 - **H1 hero:** `font-semibold text-[48px] md:text-[58px]`, `lineHeight: 1.1`,
-  `letterSpacing: '-0.02em'`. Every h1 on the site is 58px from `md` up.
+  `letterSpacing: '-0.02em'`. Every h1 on the site is 58px from `md` up, except
+  on article pages (below).
   **Exception — Italian /resources/insights:** "Ricerche e approfondimenti di
   settore" has a word ("approfondimenti") wider than a phone's column at 48px,
   so in Italian only the heading scales below `md` —
@@ -269,13 +270,17 @@ it now applies only to the sections that stay dark.
   the `secondary` variant is a solid white outline that fills white with a
   `#121212` label on hover — use `<Button variant="secondary" mode="dark">`,
   never a hand-rolled outline pill.
-- **Article heroes** — every blog article and every insight — are
-  `components/shared/ArticleHero.tsx`: white, copy on the left, the listing
-  card's cover on the right at 4:3 (below the copy, 16:9, on tablet), never a
-  photo behind the text. Below `md` its h1 is
+- **Article pages** — every blog article and every insight opens with
+  `components/shared/ArticleHero.tsx`: white, one 780px column (gutters
+  included), the listing card's cover under the title at 16:9, never a photo
+  behind the text. **Its h1 is the exception to the 58px rule:** 48px, line
+  height 1, −0.04em, and below `md`
   `text-[clamp(32px,calc((100vw-64px)/7.3),48px)]` in both languages, because
-  the titles hold words like "Representative". Newsletters keep their own
-  text-only light hero.
+  the titles hold words like "Representative". The subtitle fills the column,
+  so there is no `<HeroCopy>`. A blog article is white (`.section-light`) all
+  the way down, its cards `bg-[#f7f7f7]` with a `#e5e7eb` edge and its diagrams
+  `#f5f3f1` boxes with a `#d3d3d3` edge (`components/blog/BlockDiagram.tsx`).
+  Newsletters keep their own text-only light hero on a grey body.
 - **Resources page heroes:** Insights is a `lg:grid-cols-12` grid, copy on the
   left, a `<HeroVideo>` on the right (webm + mp4 + poster in `public/videos/`).
   Press and Blog are text only (their animated visuals were removed):

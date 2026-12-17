@@ -44,7 +44,7 @@ export default async function BlogArticle6() {
         />
 
         {/* All article content in one continuous light section */}
-        <section className="section-breathe">
+        <section className="section-light">
           <div className="max-w-[780px] mx-auto px-8 lg:px-12 tablet:px-8 py-14 lg:py-16">
 
             {/* What Is Onboarding */}
@@ -115,7 +115,7 @@ export default async function BlogArticle6() {
   })}
             </p>
 
-            <div className="rounded-2xl border border-[#4B4DF7]/[0.12] bg-white p-8 mt-8">
+            <div className="rounded-2xl border border-[#e5e7eb] bg-[#f7f7f7] p-8 mt-8">
               <div className="flex items-center gap-3 mb-4">
                 <BookOpen className="h-5 w-5 text-[#4B4DF7]" />
                 <h3 className="text-[16px] font-semibold text-[#121212]">{t('takeaway')}</h3>
