@@ -20,8 +20,17 @@ import { Button } from '@/components/ui/button';
 // declared in the registry once and every link in the site follows it.
 // `columns: 2` lays a dropdown out as a grid filled column by column, so the
 // first half of `items` is the left column and the rest the right.
-const navLinks: { id: string; route?: string; items: string[] | null; columns?: 2 }[] = [
-  { id: 'platform', items: ['product', 'science', 'trust'] },
+// `groups` lays it out as titled columns instead, each item with a description;
+// the mobile menu still lists `items`. An item may end in a section's anchor
+// ('product#decide'): Decide has no page of its own yet.
+type NavGroup = { id: string; items: string[] };
+const PLATFORM_GROUPS: NavGroup[] = [
+  { id: 'products', items: ['product', 'product/skillvue-map', 'product/skillvue-assess', 'product#decide'] },
+  { id: 'foundations', items: ['science', 'trust'] },
+];
+
+const navLinks: { id: string; route?: string; items: string[] | null; columns?: 2; groups?: NavGroup[] }[] = [
+  { id: 'platform', items: PLATFORM_GROUPS.flatMap((g) => g.items), groups: PLATFORM_GROUPS },
   {
     id: 'solutions',
     items: [
@@ -61,9 +70,22 @@ const ICONS: Record<string, React.ComponentType<{ className?: string; style?: Re
   careers: Briefcase,
 };
 
+// The three products carry their own symbol, in colour, instead of a line icon.
+const PRODUCT_ICONS: Record<string, string> = {
+  skillvueMap: '/logos/skillvue-map-icon.svg',
+  skillvueAssess: '/logos/skillvue-assess-icon.svg',
+  decide: '/logos/skillvue-decide-icon.svg',
+};
+
 /** 'solutions/talent-acquisition' -> 'talentAcquisition', the label's key. */
 const labelKey = (id: string) =>
-  id.split('/').pop()!.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+  id.split(/[/#]/).pop()!.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+
+/** An item's URL: its route's, plus the section anchor when it has one. */
+const itemHref = (id: string, locale: string) => {
+  const [route, anchor] = id.split('#');
+  return href(route, locale) + (anchor ? `#${anchor}` : '');
+};
 
 /** Drops a trailing slash so '/customers/adr' and '/customers/adr/' compare equal. */
 const withoutTrailingSlash = (path: string) => path.length > 1 ? path.replace(/\/$/, '') : path;
@@ -78,6 +100,8 @@ export default function Navbar() {
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const ticking = useRef(false);
   const closeTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // Whether a trigger's menu was already open when the press on it began.
+  const openAtPress = useRef(false);
   const desktopTriggerRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
@@ -201,7 +225,11 @@ export default function Navbar() {
     setMobileExpanded(null);
     setOpenMenu(null);
     router.push(path);
-    window.scrollTo(0, 0);
+    // The router scrolls to a section's anchor itself, except when the URL
+    // already ends in it: choosing Decide again after scrolling away.
+    const [, anchor] = path.split('#');
+    if (!anchor) window.scrollTo(0, 0);
+    else if (window.location.pathname + window.location.hash === path) document.getElementById(anchor)?.scrollIntoView();
   };
 
   return (
@@ -273,9 +301,16 @@ export default function Navbar() {
                       desktopTriggerRef.current = event.currentTarget;
                       handleEnter(link.id);
                     }}
+                    onPointerDown={() => { openAtPress.current = openMenu === link.id; }}
                     onClick={(event) => {
                       desktopTriggerRef.current = event.currentTarget;
-                      setOpenMenu(openMenu === link.id ? null : link.id);
+                      // A tap fires mouseenter and focus before click, and both
+                      // open the menu: toggling on the current state would close
+                      // it in the same tap. A keyboard click (detail 0) has no
+                      // press before it, so it does toggle on the current state.
+                      const wasOpen = event.detail === 0 ? openMenu === link.id : openAtPress.current;
+                      if (wasOpen) setOpenMenu(null);
+                      else handleEnter(link.id);
                     }}
                   >
                     {t(`nav.${link.id}`)}
@@ -312,11 +347,14 @@ export default function Navbar() {
                     role="region"
                     aria-labelledby={`desktop-trigger-${link.id}`}
                     aria-hidden={openMenu !== link.id}
-                    className="absolute left-1/2 -translate-x-1/2 top-full pt-3"
+                    // The two-column panel is wide: centred under its trigger it
+                    // would leave the screen below xl, where the nav sits by the
+                    // logo, so there it opens from the trigger's left edge.
+                    className={`absolute top-full pt-3 ${link.groups ? 'left-0 [--menu-x:0%] xl:left-1/2 xl:[--menu-x:-50%]' : 'left-1/2 [--menu-x:-50%]'}`}
                     style={{
                       opacity: openMenu === link.id ? 1 : 0,
                       visibility: openMenu === link.id ? 'visible' : 'hidden',
-                      transform: openMenu === link.id ? 'translate(-50%, 0)' : 'translate(-50%, -6px)',
+                      transform: openMenu === link.id ? 'translate(var(--menu-x), 0)' : 'translate(var(--menu-x), -6px)',
                       // visibility flips instantly when opening, but only
                       // after the fade finishes when closing — otherwise the
                       // browser stops painting the card the instant openMenu
@@ -329,7 +367,7 @@ export default function Navbar() {
                     }}
                   >
                     <div
-                      className={`rounded-2xl border p-2 min-w-[220px] ${link.columns === 2 ? 'grid grid-flow-col gap-x-4' : ''}`}
+                      className={`rounded-2xl border ${link.groups ? 'grid w-max grid-cols-[auto_auto] px-3.5 py-5' : `p-2 min-w-[220px] ${link.columns === 2 ? 'grid grid-flow-col gap-x-4' : ''}`}`}
                       style={{
                         backgroundColor: isLight ? '#ffffff' : '#1e1e1e',
                         borderColor: isLight ? 'rgba(18,18,18,0.08)' : 'rgba(255,255,255,0.08)',
@@ -337,7 +375,58 @@ export default function Navbar() {
                         ...(link.columns === 2 && { gridTemplateRows: `repeat(${Math.ceil(link.items.length / 2)}, auto)` }),
                       }}
                     >
-                      {link.items.map((id) => {
+                      {link.groups?.map((group, i) => (
+                        <div
+                          key={group.id}
+                          role="group"
+                          aria-labelledby={`desktop-group-${group.id}`}
+                          className={i === 0 ? 'pr-[18px]' : `border-l pl-[18px] ${isLight ? 'border-[#e5e7eb]' : 'border-white/[0.08]'}`}
+                        >
+                          <div
+                            id={`desktop-group-${group.id}`}
+                            className={`type-caption px-3.5 pt-1 pb-2 ${isLight ? 'text-[#707070]' : 'text-[#a9a9a9]'}`}
+                          >
+                            {t(`nav.groups.${group.id}`)}
+                          </div>
+                          {group.items.map((id) => {
+                            const key = labelKey(id);
+                            const Icon = ICONS[key];
+                            const isActive = withoutTrailingSlash(pathname) === withoutTrailingSlash(itemHref(id, lang));
+                            const tone = (active: string, idle: string) => (isActive ? active : idle);
+                            const titleColor = isLight
+                              ? tone('text-[#121212]', 'text-[#4B4B4B] group-hover:text-[#121212] group-focus-visible:text-[#121212]')
+                              : tone('text-white', 'text-[#d3d3d3] group-hover:text-white group-focus-visible:text-white');
+                            const mutedColor = isLight
+                              ? tone('text-[#4B4B4B]', 'text-[#707070] group-hover:text-[#4B4B4B] group-focus-visible:text-[#4B4B4B]')
+                              : tone('text-[#a9a9a9]', 'text-[#888888] group-hover:text-[#a9a9a9] group-focus-visible:text-[#a9a9a9]');
+                            const descriptionColor = isLight
+                              ? tone('text-[#707070]', 'text-[#a3a3a3] group-hover:text-[#707070] group-focus-visible:text-[#707070]')
+                              : 'text-[#a3a3a3]';
+                            return (
+                              <a
+                                key={id}
+                                href={itemHref(id, lang)}
+                                data-testid={`mega-${key}`}
+                                aria-current={isActive ? 'page' : undefined}
+                                className={`group flex items-center gap-3 rounded-lg px-3.5 py-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 ${ring} ${isLight ? 'hover:bg-black/[0.04] focus-visible:bg-black/[0.04]' : 'hover:bg-white/[0.05] focus-visible:bg-white/[0.05]'}`}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  navigateTo(itemHref(id, lang));
+                                }}
+                              >
+                                {PRODUCT_ICONS[key]
+                                  ? <img src={PRODUCT_ICONS[key]} alt="" width={20} height={20} className="h-5 w-5 shrink-0" />
+                                  : <Icon className={`h-5 w-5 shrink-0 transition-colors duration-200 ${mutedColor}`} />}
+                                <span className="whitespace-nowrap">
+                                  <span className={`type-body block transition-colors duration-200 ${isLight ? '' : 'font-medium'} ${titleColor}`}>{t(`nav.links.${key}`)}</span>
+                                  <span className={`type-caption block transition-colors duration-200 ${descriptionColor}`}>{t(`nav.descriptions.${key}`)}</span>
+                                </span>
+                              </a>
+                            );
+                          })}
+                        </div>
+                      ))}
+                      {!link.groups && link.items.map((id) => {
                         const key = labelKey(id);
                         const Icon = ICONS[key];
                         const isActive = withoutTrailingSlash(pathname) === withoutTrailingSlash(href(id, lang));
@@ -487,7 +576,7 @@ export default function Navbar() {
                         <button
                           key={id}
                           className={`type-body w-full text-left py-3 ${isLight ? 'text-[#4B4B4B] hover:text-[#121212]' : 'text-white/60 hover:text-white'} transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 ${ring} rounded`}
-                          onClick={() => navigateTo(href(id, lang))}
+                          onClick={() => navigateTo(itemHref(id, lang))}
                         >
                           {t(`nav.links.${labelKey(id)}`)}
                         </button>

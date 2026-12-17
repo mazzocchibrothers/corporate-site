@@ -295,7 +295,9 @@ it now applies only to the sections that stay dark.
   follow the same rule: white with `#121212` text and a `#4B4DF7` ring over a
   light section, black over a dark one. Its **dropdown panels** are `#ffffff` on light sections
   too, but `#1e1e1e` on dark — a dark-mode dropdown flush against the navbar's
-  own `#000000` reads as invisible but for its border. The customer stories
+  own `#000000` reads as invisible but for its border. The Platform panel is two
+  titled columns (`groups` in `Navbar.tsx`); its item descriptions are `#A3A3A3`,
+  a design decision that is below AA on white and stays in that panel. The customer stories
   filter dropdowns sit on page content, not the navbar; on the (now light)
   Explore section they are white with a `#e5e7eb` edge, like the partners filter.
 - **Closing banners** have equal space above and below. On a light page
